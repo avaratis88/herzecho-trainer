@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<radialGradient id="bg" cx="50%" cy="20%" r="95%"><stop offset="0" stop-color="#17365c"/><stop offset="1" stop-color="#060c18"/></radialGradient>
+<linearGradient id="fan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3e0" stop-opacity=".55"/><stop offset="1" stop-color="#7fe3e0" stop-opacity=".08"/></linearGradient>
+<linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a85"/><stop offset="1" stop-color="#d6244a"/></linearGradient>
+<clipPath id="s"><path d="M256 62 L456 363 A361 361 0 0 1 56 363 Z"/></clipPath>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<path d="M256 62 L456 363 A361 361 0 0 1 56 363 Z" fill="url(#fan)"/>
+<g clip-path="url(#s)" fill="none" stroke="#b9f4f1" stroke-opacity=".28" stroke-width="5"><circle cx="256" cy="62" r="105"/><circle cx="256" cy="62" r="185"/><circle cx="256" cy="62" r="315"/></g>
+<path d="M256 368 C214 338 148 290 148 232 C148 196 174 172 207 172 C229 172 247 184 256 203 C265 184 283 172 305 172 C338 172 364 196 364 232 C364 290 298 338 256 368Z" fill="url(#heart)"/>
+<path d="M76 268 H196 L218 268 236 224 264 318 286 250 298 268 H436" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256" cy="62" r="13" fill="#d9fffd"/>
+</svg>
