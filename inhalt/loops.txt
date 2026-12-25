@@ -1,0 +1,934 @@
+# Loops. Neuer Loop: Video nach v/ legen und hier einen Block ergänzen.
+# schnitt und befund sind Kürzel aus schnitte.txt und befunde.txt. markiert: ja, falls Pfeile/Beschriftung im Bild.
+
+[PMC8434702_3_1]
+datei: v/PMC8434702_3_1.mp4
+schnitt: plax
+befund: normal
+notiz: Verlaufsecho nach Erholung eines Takotsubo-Syndroms: keine regionale Wandbewegungsstörung.
+bildunterschrift: Additional file 3 . Follow up echocardiography exam: parasternal long axis view showing full recovery with no regional wall motion abnormality.
+titel: Takotsubo syndrome as an overlooked and elusive cause of a single episode of dyspnea in young women: a case report
+autor: Lee et al.
+zitat: BMC Cardiovasc Disord. 2021 Sep 10;21:430. doi: 10.1186/s12872-021-02239-4
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8434702
+
+[PMC8434702_4_1]
+datei: v/PMC8434702_4_1.mp4
+schnitt: a4c
+befund: normal
+notiz: Verlaufsecho nach Erholung eines Takotsubo-Syndroms: keine regionale Wandbewegungsstörung.
+bildunterschrift: Additional file 4 . Follow up echocardiography exam: apical four chamber view showing full recovery with no regional wall motion abnormality.
+titel: Takotsubo syndrome as an overlooked and elusive cause of a single episode of dyspnea in young women: a case report
+autor: Lee et al.
+zitat: BMC Cardiovasc Disord. 2021 Sep 10;21:430. doi: 10.1186/s12872-021-02239-4
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8434702
+
+[PMC4409610_1_1]
+datei: v/PMC4409610_1_1.mp4
+schnitt: psax_av
+befund: normal
+notiz: Trikuspide Aortenklappe mit zarten Taschen und weiter Öffnung.
+bildunterschrift: Cine clip of normal aortic valves in the PSSA view. PSSA view of a patient with no aortic stenosis on comprehensive echocardiography. Note that the aortic valve leaflets are thin with no calcification. In the parasternal short axis view, all three aortic valve cusps are visualized and all three have normal cusp excursion.
+titel: Can severe aortic stenosis be identified by emergency physicians when interpreting a simplified two-view echocardiogram obtained by trained echocardiographers?
+autor: Alzahrani et al.
+zitat: Crit Ultrasound J. 2015 Apr 18;7:5. doi: 10.1186/s13089-015-0022-8
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC4409610
+
+[PMC4409610_2_1]
+datei: v/PMC4409610_2_1.mp4
+schnitt: plax
+befund: normal
+notiz: Zarte Aortentaschen ohne Kalk, weite Separation in der Systole. Beurteile hier gezielt die Klappe.
+bildunterschrift: Cine clip of normal aortic valves in the PSLA view. PSLA view of a patient with no aortic stenosis on comprehensive echocardiography. Note that the aortic valve leaflets are thin with no calcification. In the parasternal long axis view, two aortic valve cusps can be visualized, and each has normal cusp opening.
+titel: Can severe aortic stenosis be identified by emergency physicians when interpreting a simplified two-view echocardiogram obtained by trained echocardiographers?
+autor: Alzahrani et al.
+zitat: Crit Ultrasound J. 2015 Apr 18;7:5. doi: 10.1186/s13089-015-0022-8
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC4409610
+
+[PMC10317044_1_1]
+datei: v/PMC10317044_1_1.mp4
+schnitt: a4c
+befund: lv_global
+notiz: Fulminante Myokarditis, LVEF 30–35 % mit führender Hypokinesie mittventrikulär und apikal.
+bildunterschrift: Apical four-chamber view.
+titel: A Rare Case of Fulminant Myocarditis Caused by COVID-19 and Influenza B Co-infection
+autor: Muacevic et al.
+zitat: Cureus. 2023 Jun 3;15(6):e39905. doi: 10.7759/cureus.39905
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/3.0/
+pmc: PMC10317044
+
+[PMC10317044_2_1]
+datei: v/PMC10317044_2_1.mp4
+schnitt: psax
+befund: lv_global
+notiz: Fulminante Myokarditis, LVEF 30–35 %.
+bildunterschrift: Parasternal short-axis view.
+titel: A Rare Case of Fulminant Myocarditis Caused by COVID-19 and Influenza B Co-infection
+autor: Muacevic et al.
+zitat: Cureus. 2023 Jun 3;15(6):e39905. doi: 10.7759/cureus.39905
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/3.0/
+pmc: PMC10317044
+
+[PMC10317044_3_1]
+datei: v/PMC10317044_3_1.mp4
+schnitt: plax
+befund: lv_global
+notiz: Fulminante Myokarditis, LVEF 30–35 %.
+bildunterschrift: Parasternal long-axis view.
+titel: A Rare Case of Fulminant Myocarditis Caused by COVID-19 and Influenza B Co-infection
+autor: Muacevic et al.
+zitat: Cureus. 2023 Jun 3;15(6):e39905. doi: 10.7759/cureus.39905
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/3.0/
+pmc: PMC10317044
+
+[PMC7434274_1_1]
+datei: v/PMC7434274_1_1.mp4
+schnitt: plax
+befund: lv_global
+notiz: Dilatative Kardiomyopathie: dilatierter, global hypokinetischer LV, geringe Mitralöffnung.
+bildunterschrift: Dilated cardiomyopathy (DCM) with left ventricular (LV) apical thrombus. In this brief, narrated video, the findings of a DCM are seen, including a dilated, globally hypokinetic LV, with poor mitral opening, as well as a rounded mobile mass in the LV apex consistent with thrombus.
+titel: Point-of-care Echocardiogram as the Key to Rapid Diagnosis of a Unique Presentation of Dyspnea: A Case Report
+autor: Moore et al.
+zitat: Clin Pract Cases Emerg Med. 2020 Jul 30;4(3):424–7. doi: 10.5811/cpcem.2020.5.47012
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC7434274
+
+[PMC5965118_1_1]
+datei: v/PMC5965118_1_1.mp4
+schnitt: plax
+befund: takotsubo
+notiz: Apikales Ballooning bei hyperkontraktiler Basis.
+bildunterschrift: Echocardiogram parasternal long-axis and apical 4-chamber views, both with and without color, displaying the systolic basal pinch points and apical ballooning. Parasternal short-axis and subxiphoid views show reduced left ventricular systolic function.
+titel: Takotsubo Cardiomyopathy in the Emergency Department: A FOCUS Heart Breaker
+autor: Meigh et al.
+zitat: Clin Pract Cases Emerg Med. 2018 Apr 5;2(2):158–62. doi: 10.5811/cpcem.2018.2.37291
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC5965118
+
+[PMC5965118_1_2]
+datei: v/PMC5965118_1_2.mp4
+schnitt: a4c
+befund: takotsubo
+notiz: Apikales Ballooning bei hyperkontraktiler Basis.
+bildunterschrift: Echocardiogram parasternal long-axis and apical 4-chamber views, both with and without color, displaying the systolic basal pinch points and apical ballooning. Parasternal short-axis and subxiphoid views show reduced left ventricular systolic function.
+titel: Takotsubo Cardiomyopathy in the Emergency Department: A FOCUS Heart Breaker
+autor: Meigh et al.
+zitat: Clin Pract Cases Emerg Med. 2018 Apr 5;2(2):158–62. doi: 10.5811/cpcem.2018.2.37291
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC5965118
+
+[PMC8434702_1_1]
+datei: v/PMC8434702_1_1.mp4
+schnitt: plax
+befund: takotsubo
+notiz: Mittventrikuläre und apikale Akinesie, basale Hyperkinesie. Im Verlauf vollständig erholt.
+bildunterschrift: Additional file 1 . Initial echocardiography exam: parasternal long axis view showing mid-ventricular and apical akinesia with basal hyperkinesia.
+titel: Takotsubo syndrome as an overlooked and elusive cause of a single episode of dyspnea in young women: a case report
+autor: Lee et al.
+zitat: BMC Cardiovasc Disord. 2021 Sep 10;21:430. doi: 10.1186/s12872-021-02239-4
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8434702
+
+[PMC8434702_2_1]
+datei: v/PMC8434702_2_1.mp4
+schnitt: a4c
+befund: takotsubo
+notiz: Mittventrikuläre und apikale Akinesie, basale Hyperkinesie. Im Verlauf vollständig erholt.
+bildunterschrift: Additional file 2 . Initial echocardiography exam: apical four chamber view showing mid-ventricular and apical akinesia with basal hyperkinesia.
+titel: Takotsubo syndrome as an overlooked and elusive cause of a single episode of dyspnea in young women: a case report
+autor: Lee et al.
+zitat: BMC Cardiovasc Disord. 2021 Sep 10;21:430. doi: 10.1186/s12872-021-02239-4
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8434702
+
+[PMC12120535_2_1]
+datei: v/PMC12120535_2_1.mp4
+schnitt: a4c
+befund: takotsubo
+notiz: Takotsubo mit hyperkontraktiler Basis und SAM der Mitralklappe, also LVOT-Obstruktion. Katecholamine verschlechtern das.
+titel: A Dynamic Cause of Cardiogenic Shock Identified on Point-of-Care Ultrasound: A Case Report
+autor: Gonuguntla et al.
+zitat: Ther Adv Pulm Crit Care Med. 2025 May 21;20:29768675251344037. doi: 10.1177/29768675251344037
+lizenz: CC BY-NC
+lizenzurl: https://creativecommons.org/licenses/by-nc/4.0/
+pmc: PMC12120535
+
+[PMC5496147_1_1]
+datei: v/PMC5496147_1_1.mp4
+schnitt: a4c
+befund: lv_thrombus
+notiz: Apikales Ballooning mit Thrombus in der Spitze am ersten Krankheitstag.
+bildunterschrift: Additional file 1: Movie S1. TTE performed 18 h after the onset of chest pain, revealing hypokinesia of the mid and apical segments of the left ventricle with typical LV apical ballooning. Ejection fraction was 40% and a 2.5 cm × 2 cm apical thrombus was detected. (AVI 17890 kb)
+titel: Takotsubo cardiomyopathy complicated with apical thrombus formation on first day of the illness: a case report and literature review
+autor: Herath et al.
+zitat: BMC Cardiovasc Disord. 2017 Jul 3;17:176. doi: 10.1186/s12872-017-0616-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC5496147
+
+[PMC6366381_1_1]
+datei: v/PMC6366381_1_1.mp4
+schnitt: plax
+befund: lv_thrombus
+notiz: Mobile echoreiche Struktur im LV. Dieselbe Person in drei Schnitten.
+bildunterschrift: A hyperechoic mobile structure within the left ventricle is seen using point-of-care ultrasound through the parasternal long axis, parasternal short axis, and apical four-chamber views of the heart.
+titel: Left Ventricular Thrombus in a 34-year-old Female Seen on Point-of-care Ultrasound
+autor: Khan et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Jan 22;3(1):65–6. doi: 10.5811/cpcem.2019.1.40801
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6366381
+
+[PMC6366381_1_2]
+datei: v/PMC6366381_1_2.mp4
+schnitt: psax
+befund: lv_thrombus
+notiz: Mobile echoreiche Struktur im LV.
+bildunterschrift: A hyperechoic mobile structure within the left ventricle is seen using point-of-care ultrasound through the parasternal long axis, parasternal short axis, and apical four-chamber views of the heart.
+titel: Left Ventricular Thrombus in a 34-year-old Female Seen on Point-of-care Ultrasound
+autor: Khan et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Jan 22;3(1):65–6. doi: 10.5811/cpcem.2019.1.40801
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6366381
+
+[PMC6366381_1_3]
+datei: v/PMC6366381_1_3.mp4
+schnitt: a4c
+befund: lv_thrombus
+notiz: Großer Thrombus apikal/septal im LV.
+bildunterschrift: A hyperechoic mobile structure within the left ventricle is seen using point-of-care ultrasound through the parasternal long axis, parasternal short axis, and apical four-chamber views of the heart.
+titel: Left Ventricular Thrombus in a 34-year-old Female Seen on Point-of-care Ultrasound
+autor: Khan et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Jan 22;3(1):65–6. doi: 10.5811/cpcem.2019.1.40801
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6366381
+
+[PMC7434274_1_2]
+datei: v/PMC7434274_1_2.mp4
+schnitt: a4c
+befund: lv_thrombus
+notiz: Mobile Masse in der Spitze bei dilatativer Kardiomyopathie.
+bildunterschrift: Dilated cardiomyopathy (DCM) with left ventricular (LV) apical thrombus. In this brief, narrated video, the findings of a DCM are seen, including a dilated, globally hypokinetic LV, with poor mitral opening, as well as a rounded mobile mass in the LV apex consistent with thrombus.
+titel: Point-of-care Echocardiogram as the Key to Rapid Diagnosis of a Unique Presentation of Dyspnea: A Case Report
+autor: Moore et al.
+zitat: Clin Pract Cases Emerg Med. 2020 Jul 30;4(3):424–7. doi: 10.5811/cpcem.2020.5.47012
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC7434274
+
+[PMC6682241_1_1]
+datei: v/PMC6682241_1_1.mp4
+schnitt: a4c
+befund: rv
+notiz: RV größer als LV bei einer 18-jährigen Person mit Dyspnoe.
+bildunterschrift: Ultrasound video clip of parasternal short view of the heart, demonstrating bowing of the interventricular septum away from the right ventricle (RV) into the left ventricle (LV) (the “D-sign”).
+titel: Dyspnea in an Otherwise Healthy 18-year-old: The Importance of Point-of-care Ultrasonography
+autor: Cleveland Manchanda et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Jul 1;3(3):271–4. doi: 10.5811/cpcem.2018.9.39218
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6682241
+
+[PMC6682241_2_1]
+datei: v/PMC6682241_2_1.mp4
+schnitt: psax
+befund: rv
+notiz: D-Zeichen: das abgeflachte Septum macht den LV D-förmig.
+bildunterschrift: Ultrasound video clip of apical four-chamber view of the heart, demonstrating an enlarged right ventricle (RV), greater in size than the left (LV).
+titel: Dyspnea in an Otherwise Healthy 18-year-old: The Importance of Point-of-care Ultrasonography
+autor: Cleveland Manchanda et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Jul 1;3(3):271–4. doi: 10.5811/cpcem.2018.9.39218
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6682241
+
+[PMC9697878_2_1]
+datei: v/PMC9697878_2_1.mp4
+schnitt: psax
+befund: rv
+markiert: ja
+notiz: Septumabflachung und RV-Hypertrophie bei Fallot-Tetralogie: chronische Drucklast, keine akute LAE.
+bildunterschrift: Interventricular septal flattening due to right ventricular pressure overload (*); right ventricular hypertrophy (arrow); left ventricle (LV) right ventricle (RV).
+titel: Point-of-Care Ultrasound Diagnosis of Tetralogy of Fallot Causing Cyanosis: A Case Report
+autor: Addepalli et al.
+zitat: Clin Pract Cases Emerg Med. 2022 Oct 22;6(4):280–3. doi: 10.5811/cpcem.2022.8.56297
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9697878
+
+[PMC8639882_10_1]
+datei: v/PMC8639882_10_1.mp4
+schnitt: sub
+befund: rv
+notiz: Dilatierter rechter Ventrikel bei Lungenembolie.
+bildunterschrift: Additional file 7: Video S7. Pulmonar embolism—SUBX.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC8639882_11_1]
+datei: v/PMC8639882_11_1.mp4
+schnitt: a4c
+befund: mcconnell
+notiz: Hypokinetische freie RV-Wand bei erhaltener Spitze, Lungenembolie.
+bildunterschrift: Additional file 8: Video S8. Pulmonar embolism—McConnell sign A4C.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC8301283_1_1]
+datei: v/PMC8301283_1_1.mp4
+schnitt: a4c
+befund: mcconnell
+notiz: McConnell-Zeichen bei Schock.
+bildunterschrift: McConnell sign.
+titel: McConnell in Shock
+autor: Muacevic et al.
+zitat: Cureus. 2021 Jun 21;13(6):e15819. doi: 10.7759/cureus.15819
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/3.0/
+pmc: PMC8301283
+
+[PMC6935337_1_1]
+datei: v/PMC6935337_1_1.mp4
+schnitt: a4c
+befund: mcconnell
+notiz: Akinesie der mittleren und basalen RV-Wand, Spitze kontrahiert.
+titel: McConnell’s Sign Still Holds Its Value: A Lesson Learned from Two Cases
+autor: Muacevic et al.
+zitat: Cureus. 2019 Nov 26;11(11):e6240. doi: 10.7759/cureus.6240
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/3.0/
+pmc: PMC6935337
+
+[PMC6935337_2_1]
+datei: v/PMC6935337_2_1.mp4
+schnitt: a4c
+befund: mcconnell
+notiz: Hyperkinetische RV-Spitze, hypokinetische freie Wand.
+titel: McConnell’s Sign Still Holds Its Value: A Lesson Learned from Two Cases
+autor: Muacevic et al.
+zitat: Cureus. 2019 Nov 26;11(11):e6240. doi: 10.7759/cureus.6240
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/3.0/
+pmc: PMC6935337
+
+[PMC13283737_1_1]
+datei: v/PMC13283737_1_1.mp4
+schnitt: a4c
+befund: mcconnell
+notiz: McConnell-Muster bei Myoperikarditis ohne Lungenembolie im CT: das Zeichen ist nicht beweisend.
+bildunterschrift: Two-dimensional TTE, apical RV focused view The initial TTE demonstrated a dilated right ventricle with severe hypokinesis of the basal-to-mid free wall and preserved contractility of the apex consistent with McConnell's sign. TTE: Transthoracic echocardiogram; RV: right ventricular
+titel: Myopericarditis Presenting With McConnell's Sign: A Case Report and Literature Review
+autor: Muacevic et al.
+zitat: Cureus. 2026 May 22;18(5):e109436. doi: 10.7759/cureus.109436
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC13283737
+
+[PMC12441496_1_1]
+datei: v/PMC12441496_1_1.mp4
+schnitt: a4c
+befund: mcconnell
+notiz: Stark dilatierter RV, FAC 12,7 %, Spitze hyperkontraktil. Ursache hier kratomassoziiert, keine Lungenembolie.
+titel: Kratom-Associated Acute Right Ventricular Dysfunction: Diagnostic and Management Insights
+autor: Alameh et al.
+zitat: JACC Case Rep. 2025 Jul 23;30(20):104206. doi: 10.1016/j.jaccas.2025.104206
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC12441496
+
+[PMC10864725_2_1]
+datei: v/PMC10864725_2_1.mp4
+schnitt: sub
+befund: rv
+notiz: „Reverse McConnell“: hypokinetische RV-Spitze bei hyperkinetischer Basis (ARDS, septischer Schock).
+bildunterschrift: Additional subxiphoid view on TTE. This second subxiphoid TTE better captures this patient's RV dysfunction and normal/hyperdynamic LV function. TTE: transthoracic echocardiography
+titel: A Case of Reverse McConnell’s Sign Associated With Acute Respiratory Distress Syndrome and Septic Shock
+autor: Muacevic et al.
+zitat: Cureus. 2024 Jan 12;16(1):e52166. doi: 10.7759/cureus.52166
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC10864725
+
+[PMC6366382_1_1]
+datei: v/PMC6366382_1_1.mp4
+schnitt: a4c
+befund: transit
+markiert: ja
+notiz: Mobiler Thrombus zwischen RA und RV, RA dilatiert, McConnell-Zeichen.
+bildunterschrift: Apical four-chamber view of the heart shows mobile thrombus in transit between the right atrium and right ventricle. There is right atrial dilation and evidence of McConnell’s sign.
+titel: Point-of-care Ultrasound Diagnosis of Pulmonary Embolism with Thrombus in Transit
+autor: Kahl et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Jan 4;3(1):11–2. doi: 10.5811/cpcem.2018.11.40377
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6366382
+
+[PMC13557427_1_1]
+datei: v/PMC13557427_1_1.mp4
+schnitt: a4c
+befund: transit
+notiz: Schwer dilatierter RV mit mobilem Thrombus, vom Bildschirm abgefilmt.
+bildunterschrift: Initial transthoracic echocardiography showing severe right ventricular dilatation and a mobile thrombus in transit Two-dimensional transthoracic echocardiography demonstrating severe right ventricular dilatation, McConnell's sign, and a mobile right heart thrombus in transit measuring 0.69×0.66 cm.
+titel: Thrombus in Transit Following Hemodynamic Stabilization in Acute Pulmonary Embolism: A Therapeutic Dilemma
+autor: Muacevic et al.
+zitat: Cureus. 2026 Aug 10;18(8):e114271. doi: 10.7759/cureus.114271
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC13557427
+
+[PMC4307712_1_1]
+datei: v/PMC4307712_1_1.mp4
+schnitt: a4c
+befund: transit
+notiz: Thrombus im rechten Herzen bei unklarer Hypotonie.
+titel: Bedside Echocardiography for Undifferentiated Hypotension: Diagnosis of a Right Heart Thrombus
+autor: Kenny et al.
+zitat: West J Emerg Med. 2014 Dec 11;16(1):178–80. doi: 10.5811/westjem.2014.12.23262
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0
+pmc: PMC4307712
+
+[PMC5472639_1_1]
+datei: v/PMC5472639_1_1.mp4
+schnitt: a4c
+befund: transit
+notiz: Großer mobiler Thrombus von RA nach RV, RV schwer vergrößert.
+titel: Right heart thrombus in transit: a series of two cases
+autor: Otoupalova et al.
+zitat: Crit Ultrasound J. 2017 Jun 15;9:14. doi: 10.1186/s13089-017-0069-9
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC5472639
+
+[PMC5472639_2_1]
+datei: v/PMC5472639_2_1.mp4
+schnitt: rvin
+befund: transit
+notiz: Thrombus prolabiert durch die Trikuspidalklappe.
+titel: Right heart thrombus in transit: a series of two cases
+autor: Otoupalova et al.
+zitat: Crit Ultrasound J. 2017 Jun 15;9:14. doi: 10.1186/s13089-017-0069-9
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC5472639
+
+[PMC5472639_4_1]
+datei: v/PMC5472639_4_1.mp4
+schnitt: psax_av
+befund: transit
+notiz: Großer mobiler Thrombus im rechten Vorhof.
+bildunterschrift: Additional file 4. Parasternal short axis view of large mobile thrombus in the right atrium.
+titel: Right heart thrombus in transit: a series of two cases
+autor: Otoupalova et al.
+zitat: Crit Ultrasound J. 2017 Jun 15;9:14. doi: 10.1186/s13089-017-0069-9
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC5472639
+
+[PMC9979900_1_1]
+datei: v/PMC9979900_1_1.mp4
+schnitt: plax
+befund: effusion
+notiz: Mäßiger bis großer Erguss (Handheld-Gerät).
+bildunterschrift: Parasternal long axis view by point of care cardiac ultrasonography revealing moderate to large pericardial effusion.
+titel: A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea
+autor: Sundberg et al.
+zitat: POCUS J. 2022 Apr 21;7(1):124–6. doi: 10.24908/pocus.v7i1.15162
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9979900
+
+[PMC9979900_2_1]
+datei: v/PMC9979900_2_1.mp4
+schnitt: psax
+befund: effusion
+notiz: Mäßiger bis großer Erguss.
+bildunterschrift: Parasternal short axis view by point of care cardiac ultrasonography revealing moderate to large pericardial effusion.
+titel: A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea
+autor: Sundberg et al.
+zitat: POCUS J. 2022 Apr 21;7(1):124–6. doi: 10.24908/pocus.v7i1.15162
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9979900
+
+[PMC9979900_3_1]
+datei: v/PMC9979900_3_1.mp4
+schnitt: a4c
+befund: effusion
+notiz: Mäßiger bis großer Erguss. Der Schnitt ist verkürzt, die Vorhöfe fehlen teilweise.
+bildunterschrift: Apical four chamber view by point of care cardiac ultrasonography revealing moderate to large pericardial effusion. This view is foreshortened and unable to completely visualize the atria therefore limiting interpretation.
+titel: A Brisk and Life-Saving Diagnosis of Pericardial Effusion as the Cause for Recurrent Dyspnea
+autor: Sundberg et al.
+zitat: POCUS J. 2022 Apr 21;7(1):124–6. doi: 10.24908/pocus.v7i1.15162
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9979900
+
+[PMC8639882_7_1]
+datei: v/PMC8639882_7_1.mp4
+schnitt: a4c
+befund: effusion
+notiz: Zirkulärer Erguss.
+bildunterschrift: Additional file 4: Video S4. Pericardial efussion A4C.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC5965413_1_1]
+datei: v/PMC5965413_1_1.mp4
+schnitt: plax
+befund: effusion
+markiert: ja
+notiz: Fibrinöser Erguss, zusätzlich verdicktes posteriores Mitralsegel (Endokarditis).
+bildunterschrift: Parasternal long-axis transthoracic view showing fibrinous pericardial effusion and thickened posterior mitral valve leaflet.
+titel: Acute ST Segment Elevation Myocardial Infarction and Massive Pericardial Effusion Due to Infective Endocarditis
+autor: Thompson et al.
+zitat: Clin Pract Cases Emerg Med. 2017 Mar 16;1(2):126–8. doi: 10.5811/cpcem.2016.12.32674
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC5965413
+
+[PMC8639882_4_1]
+datei: v/PMC8639882_4_1.mp4
+schnitt: sub
+befund: tamponade
+notiz: Erguss mit Kollaps des rechten Ventrikels.
+bildunterschrift: Additional file 1: Video S1. SUBX Pericardial efussion, right ventricule colapse.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC9124248_1_1]
+datei: v/PMC9124248_1_1.mp4
+schnitt: a4c
+befund: tamponade
+notiz: Massiver Erguss, hyperdynamer LV, diastolischer RV-Kollaps, Tachykardie.
+titel: A novel in-plane technique ultrasound-guided pericardiocentesis via subcostal approach
+autor: Osman et al.
+zitat: Ultrasound J. 2022 May 21;14:20. doi: 10.1186/s13089-022-00271-9
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9124248
+
+[PMC9815488_1_1]
+datei: v/PMC9815488_1_1.mp4
+schnitt: plax
+befund: tamponade
+notiz: Massiver Erguss mit subakuter Tamponade.
+bildunterschrift: Massive pericardial effusion with subacute tamponade Massive pericardial effusion and swinging heart.
+titel: Subacute Cardiac Tamponade With Massive Pericardial Effusion
+autor: Muacevic et al.
+zitat: Cureus. 2022 Dec 6;14(12):e32250. doi: 10.7759/cureus.32250
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/3.0/
+pmc: PMC9815488
+
+[PMC9815488_1_2]
+datei: v/PMC9815488_1_2.mp4
+schnitt: a4c
+befund: tamponade
+notiz: Massiver Erguss mit „swinging heart“.
+bildunterschrift: Massive pericardial effusion with subacute tamponade Massive pericardial effusion and swinging heart.
+titel: Subacute Cardiac Tamponade With Massive Pericardial Effusion
+autor: Muacevic et al.
+zitat: Cureus. 2022 Dec 6;14(12):e32250. doi: 10.7759/cureus.32250
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/3.0/
+pmc: PMC9815488
+
+[PMC9815488_1_3]
+datei: v/PMC9815488_1_3.mp4
+schnitt: ivc
+befund: ivc_full
+notiz: Gestaute VCI bei massivem Perikarderguss.
+bildunterschrift: Massive pericardial effusion with subacute tamponade Massive pericardial effusion and swinging heart.
+titel: Subacute Cardiac Tamponade With Massive Pericardial Effusion
+autor: Muacevic et al.
+zitat: Cureus. 2022 Dec 6;14(12):e32250. doi: 10.7759/cureus.32250
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/3.0/
+pmc: PMC9815488
+
+[PMC8639882_1_1]
+datei: v/PMC8639882_1_1.mp4
+schnitt: sub
+befund: hypovol
+notiz: Kleine, hyperdyne Ventrikel.
+bildunterschrift: Additional file 10: Video S10. Hyperdinamic_ hypovolemic SUBX.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC8639882_2_1]
+datei: v/PMC8639882_2_1.mp4
+schnitt: a4c
+befund: hypovol
+notiz: Hyperdyner LV mit nahezu vollständiger systolischer Obliteration.
+bildunterschrift: Additional file 11: Video S11. Hyperdinamic_ hypovolemic A4C.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC8639882_3_1]
+datei: v/PMC8639882_3_1.mp4
+schnitt: ivc
+befund: ivc_flat
+notiz: Schmale VCI bei Hypovolämie.
+bildunterschrift: Additional file 12: Video S12. Flattened ICV.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC8639882_9_1]
+datei: v/PMC8639882_9_1.mp4
+schnitt: ivc
+befund: ivc_full
+notiz: Dilatierte VCI.
+bildunterschrift: Additional file 6: Video S6. Dilated ICV.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC4409610_5_1]
+datei: v/PMC4409610_5_1.mp4
+schnitt: psax_av
+befund: as_severe
+notiz: Stark verkalkte Taschen, kaum Öffnung.
+bildunterschrift: Cine clip of severe aortic stenosis in the PSSA view. PSSA view of a patient with severe aortic stenosis on comprehensive echocardiograpy. The short axis view permits visualization of all three aortic valve cusps, none of which has normal cusps excursion, highly suggestive of severe aortic valve stenosis.
+titel: Can severe aortic stenosis be identified by emergency physicians when interpreting a simplified two-view echocardiogram obtained by trained echocardiographers?
+autor: Alzahrani et al.
+zitat: Crit Ultrasound J. 2015 Apr 18;7:5. doi: 10.1186/s13089-015-0022-8
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC4409610
+
+[PMC4409610_6_1]
+datei: v/PMC4409610_6_1.mp4
+schnitt: plax
+befund: as_severe
+notiz: Verkalkte, kaum bewegliche Taschen.
+bildunterschrift: Cine clip of severe aortic stenosis in the PSLA view. PSLA view of a patient with severe aortic stenosis on comprehensive echocardiograpy. Note that in the parasternal long axis view, two aortic valve cusps are visualized and each is heavily calcified. Very limited cusp excursion of both cusps is concerning for severe aortic stenosis.
+titel: Can severe aortic stenosis be identified by emergency physicians when interpreting a simplified two-view echocardiogram obtained by trained echocardiographers?
+autor: Alzahrani et al.
+zitat: Crit Ultrasound J. 2015 Apr 18;7:5. doi: 10.1186/s13089-015-0022-8
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC4409610
+
+[PMC4409610_3_1]
+datei: v/PMC4409610_3_1.mp4
+schnitt: psax_av
+befund: as_mod
+notiz: Laut Autoren mittelgradig. In 2D allein lässt sich das nicht graduieren.
+bildunterschrift: Cine clip of non severe aortic stenosis in the PSSA view. PSSA view of a patient with moderate aortic valve stenosis on comprehensive echocardiography. The parasternal short axis view permits visualization of all three aortic valve cusps, two of which are heavily calcified. Again, the right coronary cusp (upper most cusp) has normal excursion, suggesting that the degree of aortic stenosis is unlik
+titel: Can severe aortic stenosis be identified by emergency physicians when interpreting a simplified two-view echocardiogram obtained by trained echocardiographers?
+autor: Alzahrani et al.
+zitat: Crit Ultrasound J. 2015 Apr 18;7:5. doi: 10.1186/s13089-015-0022-8
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC4409610
+
+[PMC4409610_4_1]
+datei: v/PMC4409610_4_1.mp4
+schnitt: plax
+befund: as_mod
+notiz: Laut Autoren mittelgradig.
+bildunterschrift: Cine clip of non severe aortic stenosis in the PSLA view. PSLA view with moderate aortic valve stenosis on comprehensive echocardiography. Note that in the parasternal long axis view, two aortic valve cusps are visualized. One of the cusps has heavy calcification indicating some degree of aortic valve stenosis may be present. However, this cusp has normal excursion, suggesting that severe aortic s
+titel: Can severe aortic stenosis be identified by emergency physicians when interpreting a simplified two-view echocardiogram obtained by trained echocardiographers?
+autor: Alzahrani et al.
+zitat: Crit Ultrasound J. 2015 Apr 18;7:5. doi: 10.1186/s13089-015-0022-8
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC4409610
+
+[PMC9613824_1_1]
+datei: v/PMC9613824_1_1.mp4
+schnitt: plax
+befund: vegetation
+notiz: Große Vegetation auf der Vorhofseite des anterioren Mitralsegels.
+bildunterschrift: Additional file 1 : Video S1 Parasternal long axis (PLAX) view depicting a large vegetation attached to the atrial side of the anterior leaflet of the mitral valve.
+titel: Native-valve endocarditis detected by point-of-care echocardiography
+autor: Blanco et al.
+zitat: Ultrasound J. 2022 Oct 27;14:42. doi: 10.1186/s13089-022-00294-2
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9613824
+
+[PMC9613824_2_1]
+datei: v/PMC9613824_2_1.mp4
+schnitt: plax
+befund: mr
+notiz: Schwere Mitralinsuffizienz durch die Vegetation.
+bildunterschrift: Additional file 2 : Video S2 PLAX showing a severe mitral regurgitation triggered by the vegetation.
+titel: Native-valve endocarditis detected by point-of-care echocardiography
+autor: Blanco et al.
+zitat: Ultrasound J. 2022 Oct 27;14:42. doi: 10.1186/s13089-022-00294-2
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9613824
+
+[PMC4899075_1_1]
+datei: v/PMC4899075_1_1.mp4
+schnitt: plax
+befund: vegetation
+notiz: Oszillierende Vegetation an der Aortenklappe.
+titel: Point-of-Care Ultrasound Diagnosis of Left-Sided Endocarditis
+autor: Bugg et al.
+zitat: West J Emerg Med. 2016 May 2;17(3):383. doi: 10.5811/westjem.2016.2.29921
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC4899075
+
+[PMC4899075_1_2]
+datei: v/PMC4899075_1_2.mp4
+schnitt: a4c
+befund: vegetation
+notiz: Vegetation an der Mitralklappe.
+titel: Point-of-Care Ultrasound Diagnosis of Left-Sided Endocarditis
+autor: Bugg et al.
+zitat: West J Emerg Med. 2016 May 2;17(3):383. doi: 10.5811/westjem.2016.2.29921
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC4899075
+
+[PMC13135436_1_1]
+datei: v/PMC13135436_1_1.mp4
+schnitt: a4c
+befund: vegetation
+markiert: ja
+notiz: Echoreiche Struktur an der Trikuspidalklappe (Pfeil).
+bildunterschrift: Hyperechoic structure seen in right atria attached to the tricuspid valve in apical four view of a point-of-care ultrasound.
+titel: Catching Silent Heart Killers—How Bedside Ultrasound Revealed Hidden Endocarditis: A Case Report
+autor: Dhillon et al.
+zitat: Clin Pract Cases Emerg Med. 2026 Mar 10;10(2):132–6. doi: 10.5811/cpcem.49037
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC13135436
+
+[PMC9979955_3_1]
+datei: v/PMC9979955_3_1.mp4
+schnitt: a4c
+befund: vegetation
+notiz: Trikuspidalklappen-Endokarditis bei einem Kind.
+bildunterschrift: Apical four chamber view of the heart.
+titel: Seven Year Old Male with Tricuspid Endocarditis
+autor: Damji et al.
+zitat: POCUS J. 2021 Apr 22;6(1):10–2. doi: 10.24908/pocus.v6i1.14755
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9979955
+
+[PMC7676781_1_1]
+datei: v/PMC7676781_1_1.mp4
+schnitt: plax
+befund: mac
+markiert: ja
+notiz: Mitralanulusverkalkung am posterioren Segel, LA vergrößert.
+bildunterschrift: Cardiac point-of-care ultrasound revealing a hyperechoic structure on the posterior leaflet of the mitral valve representing calcification (black arrow) and left atrial enlargement (yellow star).
+titel: Point-of-care Ultrasound in the Evaluation of Mitral Valve Regurgitation and Mitral Annular Calcification
+autor: Schoenberg et al.
+zitat: Clin Pract Cases Emerg Med. 2020 Sep 17;4(4):628–9. doi: 10.5811/cpcem.2020.7.48117
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC7676781
+
+[PMC4251250_1_1]
+datei: v/PMC4251250_1_1.mp4
+schnitt: a4c
+befund: myxoma
+markiert: ja
+notiz: Myxom im linken Vorhof (Pfeil).
+titel: A Woman with Dyspnea and Hemoptysis
+autor: Schauer et al.
+zitat: West J Emerg Med. 2014 Oct 21;15(7):897–8. doi: 10.5811/westjem.2014.9.23744
+lizenz: CC BY-NC
+lizenzurl: http://creativecommons.org/licenses/by-nc/4.0
+pmc: PMC4251250
+
+[PMC7747612_1_1]
+datei: v/PMC7747612_1_1.mp4
+schnitt: a4c
+befund: myxoma
+notiz: Myxom prolabiert in die Mitralöffnung: funktionelle Mitralstenose.
+titel: Severe functional mitral stenosis due to a left atrial myxoma masquerading as asthma
+autor: Zuwasti et al.
+zitat: BMJ Case Rep. 2020 Dec 17;13(12):e236876. doi: 10.1136/bcr-2020-236876
+lizenz: CC BY-NC
+lizenzurl: http://creativecommons.org/licenses/by-nc/4.0/
+pmc: PMC7747612
+
+[PMC7747612_2_1]
+datei: v/PMC7747612_2_1.mp4
+schnitt: a4c
+befund: myxoma
+notiz: Dasselbe Myxom mit Farbdoppler: turbulenter Einstrom.
+titel: Severe functional mitral stenosis due to a left atrial myxoma masquerading as asthma
+autor: Zuwasti et al.
+zitat: BMJ Case Rep. 2020 Dec 17;13(12):e236876. doi: 10.1136/bcr-2020-236876
+lizenz: CC BY-NC
+lizenzurl: http://creativecommons.org/licenses/by-nc/4.0/
+pmc: PMC7747612
+
+[PMC9280523_1_1]
+datei: v/PMC9280523_1_1.mp4
+schnitt: plax
+befund: la_thrombus
+notiz: Frei flottierender Kugelthrombus im linken Vorhof.
+titel: Left atrial ‘pinball’ thrombus
+autor: Nifong et al.
+zitat: Eur Heart J Case Rep. 2022 Jul 1;6(7):ytac282. doi: 10.1093/ehjcr/ytac282
+lizenz: CC BY-NC
+lizenzurl: https://creativecommons.org/licenses/by-nc/4.0/
+pmc: PMC9280523
+
+[PMC9197749_1_1]
+datei: v/PMC9197749_1_1.mp4
+schnitt: plax
+befund: mass_lvot
+markiert: ja
+notiz: Raumforderung zwischen Aortenwurzel und LV im Ausflusstrakt (Pfeil).
+bildunterschrift: Parasternal long axis view visualizing left atrium (LA), left ventricle (LV), aortic root (AR), and right ventricle (RV). White arrow indicates location of mass between aortic root and left ventricle in the left ventricular outflow tract.
+titel: A Rare Cause of Chest Pain Identified on Point-of-care Echocardiography: A Case Report
+autor: Chin et al.
+zitat: Clin Pract Cases Emerg Med. 2022 Mar 7;6(2):121–4. doi: 10.5811/cpcem.2021.9.53553
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9197749
+
+[PMC6861016_1_1]
+datei: v/PMC6861016_1_1.mp4
+schnitt: a5c
+befund: dissection
+markiert: ja
+notiz: Dissektionsmembran in der Aorta ascendens bei akutem Thoraxschmerz. Die Autoren blenden später einen Pfeil ein.
+bildunterschrift: Transthoracic echocardiography apical 5-chamber view of a patient with acute chest pain with a dissection flap visualized in the ascending aorta.
+titel: Importance of Multiple-window Assessment for the Diagnosis of Ascending Aortic Dissection Using Point-of-care Ultrasound: Report of Three Cases
+autor: Zarama et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Aug 5;3(4):333–7. doi: 10.5811/cpcem.2019.6.43245
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6861016
+
+[PMC6861016_3_1]
+datei: v/PMC6861016_3_1.mp4
+schnitt: sub
+befund: dissection
+markiert: ja
+notiz: Dissektionsmembran nach Kreislaufstillstand. Die Autoren blenden später einen Pfeil ein.
+bildunterschrift: Transthoracic echocardiography subxyphoid view of a patient in post-cardiac arrest with a dissection flap visualized in the ascending aorta.
+titel: Importance of Multiple-window Assessment for the Diagnosis of Ascending Aortic Dissection Using Point-of-care Ultrasound: Report of Three Cases
+autor: Zarama et al.
+zitat: Clin Pract Cases Emerg Med. 2019 Aug 5;3(4):333–7. doi: 10.5811/cpcem.2019.6.43245
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC6861016
+
+[PMC8639882_5_1]
+datei: v/PMC8639882_5_1.mp4
+schnitt: sub
+befund: pea_motion
+notiz: PEA mit sichtbarer Herzaktion (Pseudo-PEA).
+bildunterschrift: Additional file 2: Video S2. PEA -Cardiac Activity.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC8639882_6_1]
+datei: v/PMC8639882_6_1.mp4
+schnitt: sub
+befund: standstill
+notiz: Kein mechanischer Herzschlag.
+bildunterschrift: Additional file 3: Video S3. PEA_Asytole non cardiac activity- dilated ICV.
+titel: Point-of-care ultrasound in cardiorespiratory arrest (POCUS-CA): narrative review article
+autor: Ávila-Reyes et al.
+zitat: Ultrasound J. 2021 Dec 2;13:46. doi: 10.1186/s13089-021-00248-0
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC8639882
+
+[PMC5965233_1_1]
+datei: v/PMC5965233_1_1.mp4
+schnitt: plax
+befund: hernia
+notiz: Fallstrick: Eine Hiatushernie hinter dem LA imitiert ein Aortenaneurysma bzw. eine Raumforderung. Die Aorta descendens liegt tiefer.
+titel: Hiatal Hernia Mimicking Aortic Aneurysm on Point-of-care Echocardiography
+autor: Langberg et al.
+zitat: Clin Pract Cases Emerg Med. 2017 Oct 3;1(4):419–20. doi: 10.5811/cpcem.2017.6.33450
+lizenz: CC BY
+lizenzurl: http://creativecommons.org/licenses/by/4.0/
+pmc: PMC5965233
+
+[PMC4162738_1_1]
+datei: v/PMC4162738_1_1.mp4
+schnitt: a4c
+befund: iasa
+markiert: ja
+notiz: Vorhofseptumaneurysma, ragt in den RA.
+bildunterschrift: Normal systolic cardiac function and a large bicornuate interatrial septal aneurysm (IASA) projecting into the right atrium (RA).
+titel: From the Heart: Interatrial Septal Aneurysm Identified on Bedside Ultrasound
+autor: Butterfield et al.
+zitat: West J Emerg Med. 2014 Sep;15(6):719–20. doi: 10.5811/westjem.2014.7.22972
+lizenz: CC BY-NC
+lizenzurl: http://creativecommons.org/licenses/by-nc/4.0
+pmc: PMC4162738
+
+[PMC9697878_1_1]
+datei: v/PMC9697878_1_1.mp4
+schnitt: plax
+befund: tof
+markiert: ja
+notiz: Ventrikelseptumdefekt mit reitender Aorta und RV-Hypertrophie.
+bildunterschrift: Parasternal long-axis view of the heart. Ventricular septal defect (*); overriding aorta (Ao); right ventricular hypertrophy (arrow); left atrium (LA); left ventricle (LV) right ventricle (RV).
+titel: Point-of-Care Ultrasound Diagnosis of Tetralogy of Fallot Causing Cyanosis: A Case Report
+autor: Addepalli et al.
+zitat: Clin Pract Cases Emerg Med. 2022 Oct 22;6(4):280–3. doi: 10.5811/cpcem.2022.8.56297
+lizenz: CC BY
+lizenzurl: https://creativecommons.org/licenses/by/4.0/
+pmc: PMC9697878
