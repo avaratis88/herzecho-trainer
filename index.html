@@ -44,6 +44,7 @@ figcaption .probe{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:13
 #atlas section>h2{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 #data section{max-width:720px;margin-bottom:24px}#data button:disabled{opacity:.4;cursor:default}#data textarea{width:100%;height:50vh;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
 #jump{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0006}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px;margin-bottom:8px}.cats button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:56px}#atlas h3{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header><h1>Herzecho-Trainer</h1>
@@ -132,11 +133,20 @@ const hay=c=>[D[c.dx][0],D[c.dx][1],D[c.dx][2],V[c.view],VS[c.view],S[c.dx],c.no
 // short terms (as, mi, ef) must match a whole word
 // English captions and titles would turn "as" into noise, so short terms skip them
 const match=(c,q)=>{const t=hay(c),w=new Set(hay({...c,cap:'',title:''}).split(/[^a-z0-9äöüß]+/));return q.every(x=>x.length<4?w.has(x):t.includes(x))};
+let sel=null; // no category chosen: the atlas is a short overview
 function drawAtlas(){
  io.disconnect();
  const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),hits=pool().filter(c=>!q.length||match(c,q));
  const g={};hits.forEach(c=>(g[c.dx]??=[]).push(c));
- $('atlas').innerHTML=Object.keys(D).filter(k=>g[k]).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption><b>${h(V[c.view])}</b>${probe(c.view)}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')||'<p>Keine Loops in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length} Treffer</p>`:'')+probeNote);
+ const keys=Object.keys(D).filter(k=>g[k]);
+ if(!g[sel])sel=null;
+ if(!q.length&&!sel){
+  const themes=[...new Set(keys.map(k=>D[k][1]))];
+  $('atlas').innerHTML=themes.map(x=>`<h3>${h(x)}</h3><div class="cats">${keys.filter(k=>D[k][1]===x).map(k=>`<button data-k="${h(k)}"><span>${h(D[k][0])}</span><span class="mut">${g[k].length}</span></button>`).join('')}</div>`).join('')||'<p>Keine Loops in dieser Auswahl.</p>';
+  $('atlas').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;drawAtlas();scrollTo(0,0)});
+  return}
+ $('atlas').innerHTML=(q.length?keys:[sel]).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption><b>${h(V[c.view])}</b>${probe(c.view)}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')||'<p>Keine Loops in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length} Treffer</p>`:'')+probeNote);
+ if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=null;drawAtlas();scrollTo(0,0)}}
  $('atlas').querySelectorAll('video').forEach(v=>io.observe(v));
 }
 const FILES={loops:['Loops',['datei','schnitt']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
@@ -164,9 +174,9 @@ function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a
  for(const x of 'qapd')$('t'+x).ariaPressed=x===m;
  io.disconnect();$('atlas').innerHTML='';
  if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else if(m==='p')drawProbe();else drawData()}}
-$('tq').onclick=()=>mode('q');$('ta').onclick=()=>mode('a');$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
+$('tq').onclick=()=>mode('q');$('ta').onclick=()=>{sel=null;mode('a');scrollTo(0,0)};$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
 let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(drawAtlas,200)};
-$('topic').onchange=()=>{fill();atlas?drawAtlas():next()};
+$('topic').onchange=()=>{sel=null;fill();atlas?drawAtlas():next()};
 $('play').onclick=()=>{const v=$('vid');if(v.paused){v.play();$('play').textContent='Pause'}else{v.pause();$('play').textContent='Abspielen'}};
 $('slow').onclick=()=>{const b=$('slow'),on=b.ariaPressed!=='true';b.ariaPressed=on;$('vid').playbackRate=on?.5:1};
 const step=d=>{const v=$('vid');v.pause();$('play').textContent='Abspielen';v.currentTime=Math.max(0,v.currentTime+d/25)};
