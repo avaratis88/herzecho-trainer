@@ -42,10 +42,11 @@ details{margin-top:6px}summary{cursor:pointer;min-height:32px}
 figcaption .probe{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:13px;margin:6px 0}figcaption .probe p{margin:0 0 4px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important}
 #q{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;width:100%}#q:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #atlas section>h2{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+#data section{max-width:720px;margin-bottom:24px}#data button:disabled{opacity:.4;cursor:default}#data textarea{width:100%;height:50vh;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header><h1>Herzecho-Trainer</h1>
-<div class="row"><button id="ta" aria-pressed="true">Atlas</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button></div>
+<div class="row"><button id="ta" aria-pressed="true">Atlas</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button><button id="td" aria-pressed="false">Daten</button></div>
 <select id="topic" aria-label="Thema"></select><input id="q" type="search" placeholder="Suchen, z. B. Tamponade, PLAX, LAE" aria-label="Loops durchsuchen" autocomplete="off"></header>
 <main>
 <div id="quiz" class="quiz" hidden>
@@ -56,6 +57,7 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </div>
 <div id="atlas">Lade Loops …</div>
 <div id="probe" hidden></div>
+<div id="data" hidden></div>
 <footer class="mut"><p id="stat"></p>
 <p>Lernhilfe, kein Befundungswerkzeug. Die Diagnosen stammen aus den Bildunterschriften bzw. Fallberichten der Autoren, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p>
 <button id="reset">Lernstand löschen</button></footer>
@@ -73,7 +75,10 @@ function drawProbe(){$('probe').innerHTML=probeNote+Object.keys(P).map(k=>`<sect
 // content lives in inhalt/*.txt: "[id]" starts a block, then one "key: value" per line, "#" is a comment
 const V={},D={},P={},S={},VS={};
 function parse(t){const out=[];let o;for(const raw of t.split('\n')){const l=raw.trim();if(!l||l[0]==='#')continue;const m=l.match(/^\[(.+)\]$/);if(m){out.push(o={id:m[1]});continue}const i=l.indexOf(':');if(o&&i>0)o[l.slice(0,i).trim()]=l.slice(i+1).trim()}return out}
-const txt=n=>fetch('inhalt/'+n+'.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(n);return r.text()}).then(parse);
+// an own version saved under "Daten" replaces the file from the server, in this browser only
+const own=n=>{try{return localStorage.getItem('echo-data-'+n)}catch{return null}};
+const raw=async n=>own(n)??fetch('inhalt/'+n+'.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(n);return r.text()});
+const txt=n=>raw(n).then(parse);
 async function load(){
  const [b,s,l]=await Promise.all(['befunde','schnitte','loops'].map(txt));
  for(const d of b){D[d.id]=[d.name,d.thema,d.kriterien,d.quelle,(d.falsch||'').split(',').map(x=>x.trim()).filter(Boolean)];S[d.id]=d.suche||''}
@@ -132,11 +137,32 @@ function drawAtlas(){
  $('atlas').innerHTML=Object.keys(D).filter(k=>g[k]).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption><b>${h(V[c.view])}</b>${probe(c.view)}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')||'<p>Keine Loops in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length} Treffer</p>`:'')+probeNote);
  $('atlas').querySelectorAll('video').forEach(v=>io.observe(v));
 }
-function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('topic').hidden=m==='p';$('q').hidden=m!=='a';
- for(const x of 'qap')$('t'+x).ariaPressed=x===m;
+const FILES={loops:['Loops',['datei','schnitt']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
+function check(n,t){const x=parse(t);if(!x.length)return 'Keine Blöcke „[id]“ gefunden.';
+ for(const o of x){const miss=FILES[n][1].filter(k=>!o[k]);if(miss.length)return `[${o.id}]: es fehlt ${miss.join(', ')}.`;if(n==='schnitte'&&o.skizze.split(',').map(Number).filter(Number.isFinite).length!==3)return `[${o.id}]: skizze braucht drei Zahlen.`}
+ if(n==='loops'&&Object.keys(V).length&&!x.some(o=>V[o.schnitt]))return 'Kein Loop hat einen bekannten Schnitt.';return ''}
+const reopen=()=>{try{sessionStorage.setItem('echo-tab','d')}catch{}location.reload()};
+function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeichert. '+e;return}try{localStorage.setItem('echo-data-'+n,t)}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
+function drawData(){
+ $('data').innerHTML='<p>Änderungen gelten nur in diesem Browser auf diesem Gerät. Das Original auf dem Server bleibt, wie es ist. Löschst du die Browserdaten, sind sie weg, also sichere sie mit „Herunterladen“. Neue Videos lassen sich hier nicht hochladen; <code>datei:</code> muss auf ein Video auf dem Server oder eine https-Adresse zeigen.</p>'+Object.entries(FILES).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Original':'Eigene Version'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Eigene Version löschen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ $('data').querySelectorAll('section').forEach(s=>{
+  const n=s.dataset.n,msg=s.querySelector('[role=status]'),file=s.querySelector('input');
+  const get=()=>raw(n).catch(()=>{msg.textContent='Datei nicht erreichbar.';throw Error(n)});
+  file.onchange=async()=>{const f=file.files[0];if(f)store(n,await f.text(),msg);file.value=''};
+  let armed=false;
+  s.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
+   if(a==='load')file.click();
+   else if(a==='save'){const u=URL.createObjectURL(new Blob([await get()],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=n+'.txt';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+   else if(a==='orig'){if(!armed){armed=true;b.textContent='Wirklich löschen?';setTimeout(()=>{armed=false;b.textContent='Eigene Version löschen'},4000);return}localStorage.removeItem('echo-data-'+n);reopen()}
+   else{const text=await get(),box=s.querySelector('.ed');box.innerHTML='<textarea spellcheck="false" aria-label="Inhalt"></textarea><button>Speichern</button>';const ta=box.querySelector('textarea');ta.value=text;box.querySelector('button').onclick=()=>store(n,ta.value,msg)}
+  });
+ });
+}
+function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('data').hidden=m!=='d';$('topic').hidden=m==='p'||m==='d';$('q').hidden=m!=='a';
+ for(const x of 'qapd')$('t'+x).ariaPressed=x===m;
  io.disconnect();$('atlas').innerHTML='';
- if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else drawProbe()}}
-$('tq').onclick=()=>mode('q');$('ta').onclick=()=>mode('a');$('tp').onclick=()=>mode('p');
+ if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else if(m==='p')drawProbe();else drawData()}}
+$('tq').onclick=()=>mode('q');$('ta').onclick=()=>mode('a');$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
 let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(drawAtlas,200)};
 $('topic').onchange=()=>{fill();atlas?drawAtlas():next()};
 $('play').onclick=()=>{const v=$('vid');if(v.paused){v.play();$('play').textContent='Pause'}else{v.pause();$('play').textContent='Abspielen'}};
@@ -149,6 +175,7 @@ load().then(d=>{C=d;
  const t=[...new Set(C.map(c=>D[c.dx][1]))];
  $('topic').innerHTML=`<option value="all">Alle Themen</option>${t.map(x=>`<option>${x}</option>`).join('')}<option value="wrong">Nur meine Fehler</option>`;
  fill();next();stats();drawAtlas();
-}).catch(()=>{$('panel').textContent='Die Loops konnten nicht geladen werden. Bitte neu laden.'});
+ let tab;try{tab=sessionStorage.getItem('echo-tab');sessionStorage.removeItem('echo-tab')}catch{}if(tab)mode(tab);
+}).catch(()=>{$('atlas').textContent=$('panel').textContent='Die Loops konnten nicht geladen werden. Bitte neu laden. Hast du eigene Daten gespeichert, lösche sie unter „Daten“.'});
 }
 </script></body></html>
