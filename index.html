@@ -155,16 +155,27 @@ function check(n,t){const x=parse(t);if(!x.length)return 'Keine Blöcke „[id]�
  if(n==='loops'&&Object.keys(V).length&&!x.some(o=>V[o.schnitt]))return 'Kein Loop hat einen bekannten Schnitt.';return ''}
 const reopen=()=>{try{sessionStorage.setItem('echo-tab','d')}catch{}location.reload()};
 function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeichert. '+e;return}try{localStorage.setItem('echo-data-'+n,t)}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
+// all three files in one, each one introduced by "#=== name.txt" (a comment to the parser)
+const bundle=async()=>(await Promise.all(Object.keys(FILES).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
+function storeAll(t,msg){const part=t.replace(/\r/g,'').split(/^#=== (\w+)\.txt *$/m),got={};for(let i=1;i<part.length;i+=2)got[part[i]]=part[i+1].replace(/^\n/,'');
+ const names=Object.keys(FILES),miss=names.filter(n=>!got[n]);if(miss.length){msg.textContent='Nicht gespeichert. Es fehlt: '+miss.map(n=>'#=== '+n+'.txt').join(', ');return}
+ for(const n of names){const e=check(n,got[n]);if(e){msg.textContent=`Nicht gespeichert. ${n}.txt: ${e}`;return}}
+ try{for(const n of names)localStorage.setItem('echo-data-'+n,got[n])}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
+const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
- $('data').innerHTML='<p>Änderungen gelten nur in diesem Browser auf diesem Gerät. Das Original auf dem Server bleibt, wie es ist. Löschst du die Browserdaten, sind sie weg, also sichere sie mit „Herunterladen“. Neue Videos lassen sich hier nicht hochladen; <code>datei:</code> muss auf ein Video auf dem Server oder eine https-Adresse zeigen.</p>'+Object.entries(FILES).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Original':'Eigene Version'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Eigene Version löschen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
- $('data').querySelectorAll('section').forEach(s=>{
+ $('data').innerHTML='<p>Änderungen gelten nur in diesem Browser auf diesem Gerät. Das Original auf dem Server bleibt, wie es ist. Löschst du die Browserdaten, sind sie weg, also sichere sie mit „Herunterladen“. Neue Videos lassen sich hier nicht hochladen; <code>datei:</code> muss auf ein Video auf dem Server oder eine https-Adresse zeigen.</p>'+'<section id="all"><h2>Alles in einer Datei</h2><div class="row"><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button></div><input type="file" accept=".txt,text/plain" hidden><p role="status"></p></section>'+Object.entries(FILES).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Original':'Eigene Version'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Eigene Version löschen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ const all=$('all'),amsg=all.querySelector('[role=status]'),afile=all.querySelector('input');
+ afile.onchange=async()=>{const f=afile.files[0];if(f)storeAll(await f.text(),amsg);afile.value=''};
+ all.querySelector('[data-a=load]').onclick=()=>afile.click();
+ all.querySelector('[data-a=save]').onclick=async()=>{try{download('sono-inhalte.txt',await bundle())}catch{amsg.textContent='Datei nicht erreichbar.'}};
+ $('data').querySelectorAll('section[data-n]').forEach(s=>{
   const n=s.dataset.n,msg=s.querySelector('[role=status]'),file=s.querySelector('input');
   const get=()=>raw(n).catch(()=>{msg.textContent='Datei nicht erreichbar.';throw Error(n)});
   file.onchange=async()=>{const f=file.files[0];if(f)store(n,await f.text(),msg);file.value=''};
   let armed=false;
   s.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
    if(a==='load')file.click();
-   else if(a==='save'){const u=URL.createObjectURL(new Blob([await get()],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=n+'.txt';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+   else if(a==='save')download(n+'.txt',await get());
    else if(a==='orig'){if(!armed){armed=true;b.textContent='Wirklich löschen?';setTimeout(()=>{armed=false;b.textContent='Eigene Version löschen'},4000);return}localStorage.removeItem('echo-data-'+n);reopen()}
    else{const text=await get(),box=s.querySelector('.ed');box.innerHTML='<textarea spellcheck="false" aria-label="Inhalt"></textarea><button>Speichern</button>';const ta=box.querySelector('textarea');ta.value=text;box.querySelector('button').onclick=()=>store(n,ta.value,msg)}
   });
