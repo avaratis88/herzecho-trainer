@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herzecho-Trainer</title>
+<meta name="claude:search" content="Ein Quiz-Trainer für fokussierte transthorakale Echokardiographie mit bewegten Ultraschall-Loops aus frei lizenzierten Fallberichten. Man bestimmt Schnittebene und Befund, liest die Kriterien und wiederholt Fehler. Dazu ein Atlas zum Durchblättern.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07090a);--ink:light-dark(#101416,#e8eeec);--mut:light-dark(#566268,#96a5a0);--line:light-dark(#d5dcdd,#263033);--card:light-dark(#f1f4f4,#12181a);--acc:light-dark(#0a7a45,#4be38f);--bad:light-dark(#b3261e,#ff7b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:0 16px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:12px}
+h1{font-size:24px;line-height:1.1;margin:0;flex:1 0 auto}
+h2{font-size:20px;margin:0 0 8px}
+button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.quiz{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+@media(max-width:820px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#000;border-radius:10px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.stage video{width:100%;height:auto;aspect-ratio:4/3;max-height:70vh;object-fit:contain;display:block}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opts button{text-align:left}
+.opts button.ok{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.opts button.no{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.opts button:disabled{color:var(--ink)}
+.res{font-weight:600}.res.ok{color:var(--acc)}.res.no{color:var(--bad)}
+.mut{color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+.next{width:100%;background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
+.grid figure{margin:0}.grid video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}
+details{margin-top:6px}summary{cursor:pointer;min-height:32px}
+.probe{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:start;margin:8px 0 24px}.probe svg{width:100%;height:auto}.probe p{margin:0 0 8px}
+@media(max-width:600px){#probe .probe,#panel .probe{grid-template-columns:minmax(0,1fr)}.probe svg{max-width:240px}}
+#probe section{max-width:720px}
+figcaption .probe{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:13px;margin:6px 0}figcaption .probe p{margin:0 0 4px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important}
+#q{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;width:100%}#q:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#atlas section>h2{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body>
+<header><h1>Herzecho-Trainer</h1>
+<div class="row"><button id="ta" aria-pressed="true">Atlas</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button></div>
+<select id="topic" aria-label="Thema"></select><input id="q" type="search" placeholder="Suchen, z. B. Tamponade, PLAX, LAE" aria-label="Loops durchsuchen" autocomplete="off"></header>
+<main>
+<div id="quiz" class="quiz" hidden>
+<div><div class="stage"><video id="vid" muted loop playsinline></video></div>
+<div class="row" style="margin-top:8px"><button id="play">Pause</button><button id="slow" aria-pressed="false">Halbe Geschwindigkeit</button><button id="back" aria-label="Ein Bild zurück">◀ Bild</button><button id="fwd" aria-label="Ein Bild vor">Bild ▶</button></div>
+<p class="mut" id="meta"></p></div>
+<div id="panel" aria-live="polite">Lade Loops …</div>
+</div>
+<div id="atlas">Lade Loops …</div>
+<div id="probe" hidden></div>
+<footer class="mut"><p id="stat"></p>
+<p>Lernhilfe, kein Befundungswerkzeug. Die Diagnosen stammen aus den Bildunterschriften bzw. Fallberichten der Autoren, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p>
+<button id="reset">Lernstand löschen</button></footer>
+</main>
+<script>
+{
+function sketch(k){
+ const [x,y,c]=P[k],a=c*Math.PI/6,dx=Math.sin(a),dy=-Math.cos(a),rot=c*30-90;
+ const ribs=[88,110,132,154,176].map(r=>`<path d="M93 ${r}Q55 ${r-8} 42 ${r+22}M107 ${r}Q145 ${r-8} 158 ${r+22}"/>`).join('');
+ return `<svg viewBox="0 0 200 250" role="img" aria-label="Schallkopfposition am Thorax, Marker auf ${c} Uhr"><g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"><path d="M80 20Q78 45 45 55Q22 62 20 110L30 245M120 20Q122 45 155 55Q178 62 180 110L170 245M93 66Q70 55 42 62M107 66Q130 55 158 62M93 68V180L100 196L107 180V68Z"/>${ribs}<path d="M100 196Q70 196 40 230M100 196Q130 196 160 230"/></g><g transform="translate(${x} ${y})"><rect x="-13" y="-7" width="26" height="14" rx="4" fill="var(--acc)" transform="rotate(${rot})"/><line x1="0" y1="0" x2="${dx*30}" y2="${dy*30}" stroke="var(--acc)" stroke-width="3"/><circle cx="${dx*30}" cy="${dy*30}" r="6" fill="var(--acc)"/></g><g fill="currentColor" font-size="11" opacity=".7"><text x="8" y="14">rechts</text><text x="168" y="14">links</text></g></svg>`;
+}
+const probe=k=>`<div class="probe">${sketch(k)}<div><p><b>Position:</b> ${P[k][3]}</p><p><b>Marker:</b> ${P[k][4]}</p><p><b>Führung:</b> ${P[k][5]}</p></div></div>`;
+const probeNote='<p class="mut">Kardiologische Konvention (Bildschirmmarker rechts), nach Mitchell et al., ASE-Leitlinie TTE, J Am Soc Echocardiogr 2019. Sonografiert dein Gerät im Abdomen-/Notfallmodus (Bildschirmmarker links), erscheint das Bild gespiegelt. Die Skizze ist schematisch.</p>';
+function drawProbe(){$('probe').innerHTML=probeNote+Object.keys(P).map(k=>`<section><h2>${h(V[k])}</h2>${probe(k)}</section>`).join('')}
+// content lives in inhalt/*.txt: "[id]" starts a block, then one "key: value" per line, "#" is a comment
+const V={},D={},P={},S={},VS={};
+function parse(t){const out=[];let o;for(const raw of t.split('\n')){const l=raw.trim();if(!l||l[0]==='#')continue;const m=l.match(/^\[(.+)\]$/);if(m){out.push(o={id:m[1]});continue}const i=l.indexOf(':');if(o&&i>0)o[l.slice(0,i).trim()]=l.slice(i+1).trim()}return out}
+const txt=n=>fetch('inhalt/'+n+'.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(n);return r.text()}).then(parse);
+async function load(){
+ const [b,s,l]=await Promise.all(['befunde','schnitte','loops'].map(txt));
+ for(const d of b){D[d.id]=[d.name,d.thema,d.kriterien,d.quelle,(d.falsch||'').split(',').map(x=>x.trim()).filter(Boolean)];S[d.id]=d.suche||''}
+ for(const p of s){V[p.id]=p.name;VS[p.id]=p.suche||'';P[p.id]=[...p.skizze.split(',').map(Number),p.position,p.marker,p.fuehrung]}
+ D.fehlt=['Unbekannter Befund','Sonstiges','','',[]];
+ // a typo in loops.txt drops that loop instead of breaking the page
+ return l.filter(c=>V[c.schnitt]&&P[c.schnitt]).map(c=>({id:c.id,f:c.datei,view:c.schnitt,dx:D[c.befund]?c.befund:'fehlt',m:c.markiert==='ja',note:c.notiz||'',cap:c.bildunterschrift||'',title:c.titel||'',au:c.autor||'',cit:c.zitat||'',lic:c.lizenz||'',licurl:c.lizenzurl||'',pmc:c.pmc||''}));
+}
+const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let C=[],st={},cur,queue=[],n=0,good=0,atlas=true;
+try{st=JSON.parse(localStorage.getItem('echo1'))||{}}catch{}
+const save=()=>{try{localStorage.setItem('echo1',JSON.stringify(st))}catch{}};
+const pool=()=>{const t=$('topic').value;return C.filter(c=>t==='all'||(t==='wrong'?st[c.id]?.b===0:D[c.dx][1]===t))};
+// never seen and wrong first, then by box
+const fill=()=>{queue=shuf(pool()).sort((a,b)=>(st[a.id]?.b??.5)-(st[b.id]?.b??.5))};
+const src=c=>`<p class="mut">${h(c.au)}: <a href="https://pmc.ncbi.nlm.nih.gov/articles/${h(c.pmc)}/" target="_blank" rel="noopener">${h(c.title)}</a>. ${h(c.cit)} Lizenz: ${/^https?:/.test(c.licurl)?`<a href="${h(c.licurl)}" target="_blank" rel="noopener">${h(c.lic)}</a>`:h(c.lic)}. Bearbeitet (gekürzt, neu komprimiert, teils zugeschnitten oder geschwärzt).</p>`;
+const expl=c=>`<h2>So setzt du den Schallkopf an</h2>${probe(c.view)}${probeNote}<p>${h(c.note)}</p><p>${h(D[c.dx][2])}</p><p class="mut">Quelle Kriterien: ${h(D[c.dx][3])}</p>${c.cap?`<details><summary>Originale Bildunterschrift</summary><p class="mut" lang="en">${h(c.cap)}</p></details>`:''}${src(c)}`;
+const stats=()=>{const s=C.filter(c=>st[c.id]),w=s.filter(c=>st[c.id].b===0).length;$('stat').textContent=`${C.length} Loops. Gesehen: ${s.length}, offen aus Fehlern: ${w}. In dieser Sitzung: ${good} von ${n} Befunden richtig.`};
+function next(){
+ if(!queue.length)fill();
+ cur=queue.shift();
+ const v=$('vid');
+ if(!cur){v.removeAttribute('src');v.load();$('meta').textContent='';$('panel').innerHTML='<p>Hier ist nichts offen. Wähle ein anderes Thema.</p>';return}
+ v.src=cur.f;v.playbackRate=$('slow').ariaPressed==='true'?.5:1;if(!atlas)v.play().catch(()=>{});$('play').textContent='Pause';
+ $('meta').textContent=cur.m?'Dieser Loop enthält Markierungen oder Beschriftungen der Autoren.':'';
+ ask(1);
+}
+function ask(step){
+ let keys,label,right;
+ if(step===1){right=cur.view;keys=shuf([right,...shuf(Object.keys(V).filter(k=>k!==right)).slice(0,3)]);label=k=>V[k]}
+ else{right=cur.dx;keys=shuf([right,...shuf([...D[right][4]]).slice(0,3)]);label=k=>D[k][0]}
+ const box=document.createElement('div');
+ box.innerHTML=`<h2>${step===1?'Welcher Schnitt?':'Was siehst du?'}</h2><div class="opts">${keys.map((k,i)=>`<button data-k="${k}">${i+1}. ${h(label(k))}</button>`).join('')}</div>`;
+ if(step===1)$('panel').replaceChildren(box);else $('panel').append(box);
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.k===right)x.classList.add('ok')});
+  const ok=b.dataset.k===right;if(!ok)b.classList.add('no');
+  if(step===1){ask(2);return}
+  n++;if(ok)good++;
+  st[cur.id]={b:ok?Math.min((st[cur.id]?.b??0)+1,5):0};save();
+  if(!ok)queue.splice(Math.min(5,queue.length),0,cur);
+  box.insertAdjacentHTML('beforeend',`<p class="res ${ok?'ok':'no'}">${ok?'Richtig':'Falsch'}: ${h(D[right][0])}</p><button class="next">Weiter</button>${expl(cur)}`);
+  const nx=box.querySelector('.next');nx.onclick=next;nx.focus({preventScroll:true});stats();
+ });
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}));
+const hay=c=>[D[c.dx][0],D[c.dx][1],D[c.dx][2],V[c.view],VS[c.view],S[c.dx],c.note,c.cap,c.title].join(' ').toLowerCase();
+// short terms (as, mi, ef) must match a whole word
+// English captions and titles would turn "as" into noise, so short terms skip them
+const match=(c,q)=>{const t=hay(c),w=new Set(hay({...c,cap:'',title:''}).split(/[^a-z0-9äöüß]+/));return q.every(x=>x.length<4?w.has(x):t.includes(x))};
+function drawAtlas(){
+ io.disconnect();
+ const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),hits=pool().filter(c=>!q.length||match(c,q));
+ const g={};hits.forEach(c=>(g[c.dx]??=[]).push(c));
+ $('atlas').innerHTML=Object.keys(D).filter(k=>g[k]).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption><b>${h(V[c.view])}</b>${probe(c.view)}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')||'<p>Keine Loops in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length} Treffer</p>`:'')+probeNote);
+ $('atlas').querySelectorAll('video').forEach(v=>io.observe(v));
+}
+function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('topic').hidden=m==='p';$('q').hidden=m!=='a';
+ for(const x of 'qap')$('t'+x).ariaPressed=x===m;
+ io.disconnect();$('atlas').innerHTML='';
+ if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else drawProbe()}}
+$('tq').onclick=()=>mode('q');$('ta').onclick=()=>mode('a');$('tp').onclick=()=>mode('p');
+let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(drawAtlas,200)};
+$('topic').onchange=()=>{fill();atlas?drawAtlas():next()};
+$('play').onclick=()=>{const v=$('vid');if(v.paused){v.play();$('play').textContent='Pause'}else{v.pause();$('play').textContent='Abspielen'}};
+$('slow').onclick=()=>{const b=$('slow'),on=b.ariaPressed!=='true';b.ariaPressed=on;$('vid').playbackRate=on?.5:1};
+const step=d=>{const v=$('vid');v.pause();$('play').textContent='Abspielen';v.currentTime=Math.max(0,v.currentTime+d/25)};
+$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
+let armed=false;$('reset').onclick=()=>{const b=$('reset');if(!armed){armed=true;b.textContent='Wirklich löschen?';setTimeout(()=>{armed=false;b.textContent='Lernstand löschen'},4000);return}armed=false;b.textContent='Lernstand löschen';st={};save();good=n=0;stats();fill()};
+addEventListener('keydown',e=>{if(atlas||e.target.id==='q'||e.ctrlKey||e.metaKey||!/^[1-4]$/.test(e.key))return;const o=[...$('panel').querySelectorAll('.opts')].pop();o?.children[e.key-1]?.click()});
+load().then(d=>{C=d;
+ const t=[...new Set(C.map(c=>D[c.dx][1]))];
+ $('topic').innerHTML=`<option value="all">Alle Themen</option>${t.map(x=>`<option>${x}</option>`).join('')}<option value="wrong">Nur meine Fehler</option>`;
+ fill();next();stats();drawAtlas();
+}).catch(()=>{$('panel').textContent='Die Loops konnten nicht geladen werden. Bitte neu laden.'});
+}
+</script></body></html>

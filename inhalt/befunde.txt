@@ -1,0 +1,205 @@
+# Befunde. Ein Block pro [kürzel], dann "feld: wert" in einer Zeile.
+# falsch = Kürzel der falschen Antworten im Quiz (mindestens 3). suche = Zusatzbegriffe.
+
+[normal]
+name: Kein pathologischer Befund
+thema: Normal
+kriterien: Vorgehen: Perikard, Größenverhältnis RV/LV (normal RV deutlich kleiner), LV-Funktion (Einwärtsbewegung und Dickenzunahme aller Segmente, MAPSE), Klappenmorphologie.
+quelle: Via et al., J Am Soc Echocardiogr 2014 (FoCUS-Empfehlungen)
+falsch: lv_global, rv, effusion, as_severe, takotsubo
+suche: normalbefund gesund
+
+[lv_global]
+name: Global reduzierte LV-Funktion
+thema: LV
+kriterien: Geringe Einwärtsbewegung und Wandverdickung in allen Segmenten, kleiner MAPSE, großer Abstand zwischen E-Zacke des vorderen Mitralsegels und Septum. Normale LVEF biplan: 52–72 % (m), 54–74 % (w).
+quelle: Lang et al., ASE/EACVI Chamber Quantification 2015
+falsch: normal, takotsubo, hypovol, effusion
+suche: ef ejektionsfraktion herzinsuffizienz kardiomyopathie myokarditis hfref
+
+[takotsubo]
+name: Regionale Störung mit apikaler A-/Dyskinesie (Takotsubo-Muster)
+thema: LV
+kriterien: Basis kontrahiert, Spitze und oft mittlere Segmente stehen oder ballonieren. Ein LAD-Infarkt kann identisch aussehen, die Koronarien entscheiden. Auf apikale Thromben und LVOT-Obstruktion achten.
+quelle: Ghadri et al., Internationales Expertenkonsensus zum Takotsubo-Syndrom, Eur Heart J 2018
+falsch: lv_global, normal, mcconnell, lv_thrombus
+suche: wandbewegungsstörung infarkt ami ballooning sam lvot
+
+[lv_thrombus]
+name: Thrombus im linken Ventrikel
+thema: Raumforderung
+kriterien: Abgrenzbare Struktur, meist apikal über einem a- oder dyskinetischen Areal. In mindestens zwei Ebenen bestätigen, um Artefakte und Trabekel auszuschließen.
+quelle: Levine et al., AHA Scientific Statement LV-Thrombus, Circulation 2022
+falsch: vegetation, myxoma, takotsubo, transit
+
+[rv]
+name: RV-Dilatation / RV-Belastung
+thema: RV
+kriterien: RV/LV-Verhältnis basal ≥ 1,0, D-förmiger LV in der kurzen Achse, TAPSE < 17 mm (ESC-LAE: < 16 mm), RV basal > 41 mm. Allein nicht beweisend für eine Lungenembolie.
+quelle: Rudski et al. 2010 / Lang et al. 2015; Konstantinides et al., ESC-Leitlinie LAE 2019
+falsch: normal, lv_global, effusion, hypovol, tamponade
+suche: lungenembolie lae pulmonalembolie d-zeichen rechtsherz cor pulmonale
+
+[mcconnell]
+name: McConnell-Zeichen
+thema: RV
+kriterien: Hypo- bis akinetische mittlere freie RV-Wand bei erhaltener Spitze. Spricht für akute RV-Belastung, ist aber nicht spezifisch für die Lungenembolie (auch RV-Infarkt).
+quelle: McConnell et al., Am J Cardiol 1996; ESC-Leitlinie LAE 2019
+falsch: normal, takotsubo, tamponade, lv_global
+suche: lungenembolie lae pulmonalembolie rv rechtsherz
+
+[transit]
+name: Thrombus im rechten Herzen (in transit)
+thema: RV
+kriterien: Mobile, wurmartige Struktur in RA oder RV, oft durch die Trikuspidalklappe prolabierend. Hohe Frühletalität; bei hämodynamischer Instabilität Reperfusion.
+quelle: ESC-Leitlinie LAE 2019
+falsch: vegetation, myxoma, lv_thrombus, iasa
+suche: lungenembolie lae thrombus in transit
+
+[effusion]
+name: Perikarderguss
+thema: Perikard
+kriterien: Echofreier Saum. In der PLAX liegt er vor der Aorta descendens (Pleuraerguss dahinter). Größe enddiastolisch: < 10 mm klein, 10–20 mm mäßig, > 20 mm groß.
+quelle: Adler et al., ESC-Leitlinie Perikarderkrankungen 2015
+falsch: normal, tamponade, rv, lv_global
+suche: perikard pericardial effusion
+
+[tamponade]
+name: Perikarderguss mit Tamponadezeichen
+thema: Perikard
+kriterien: Systolischer RA-Kollaps, diastolischer RV-Kollaps, gestaute VCI, „swinging heart“, respiratorische Flussvariation. Die Tamponade bleibt eine klinische Diagnose. Vorsicht bei Narkoseeinleitung und Überdruckbeatmung.
+quelle: Adler et al., ESC-Leitlinie Perikarderkrankungen 2015
+falsch: effusion, rv, hypovol, lv_global
+suche: perikard erguss pericardial effusion swinging
+
+[hypovol]
+name: Hyperdyne, kleine Ventrikel (z. B. Hypovolämie)
+thema: Volumen
+kriterien: Kleine enddiastolische Fläche, fast vollständige systolische Obliteration. Differenzial: Vasoplegie (normales EDV, kleines ESV), Katecholamine.
+quelle: Via et al., J Am Soc Echocardiogr 2014
+falsch: normal, tamponade, lv_global, rv
+suche: volumenmangel schock hyperdyn
+
+[ivc_full]
+name: Dilatierte, gestaute V. cava inferior
+thema: Volumen
+kriterien: Spontanatmung: > 2,1 cm mit < 50 % Kollaps spricht für RAP um 15 mmHg. Unter Beatmung nicht so verwertbar.
+quelle: Rudski et al., ASE Right Heart 2010
+falsch: ivc_flat, normal, dissection, hypovol
+suche: vci ivc stauung volumenstatus
+
+[ivc_flat]
+name: Schmale V. cava inferior
+thema: Volumen
+kriterien: Spontanatmung: ≤ 2,1 cm mit > 50 % Kollaps spricht für RAP um 3 mmHg. Die VCI allein sagt Volumenreagibilität nur begrenzt voraus.
+quelle: Rudski et al., ASE Right Heart 2010
+falsch: ivc_full, normal, dissection, effusion
+suche: vci ivc hypovolämie volumenstatus
+
+[as_severe]
+name: Schwere Aortenstenose (morphologisch)
+thema: Klappen
+kriterien: Massiv verkalkte, kaum bewegliche Taschen. Graduierung nur mit Doppler: Vmax ≥ 4 m/s, mittlerer Gradient ≥ 40 mmHg, AÖF < 1,0 cm².
+quelle: Baumgartner et al., EACVI/ASE Aortenstenose 2017
+falsch: normal, vegetation, mac, dissection
+suche: as aortenklappenstenose
+
+[as_mod]
+name: Verkalkte Aortenklappe, nicht schwere Stenose
+thema: Klappen
+kriterien: Verdickte, verkalkte Taschen mit erhaltener Restbeweglichkeit. Mittelgradig: Vmax 3,0–3,9 m/s, AÖF 1,0–1,5 cm². Der 2D-Eindruck ersetzt keine Dopplermessung.
+quelle: Baumgartner et al., EACVI/ASE Aortenstenose 2017
+falsch: normal, vegetation, mac, myxoma
+suche: as aortenklappenstenose
+
+[vegetation]
+name: Vegetation (Endokarditis)
+thema: Klappen
+kriterien: Oszillierende Struktur an Klappe oder Fremdmaterial, typisch auf der Niederdruckseite. TTE schließt eine Endokarditis nicht aus, bei Verdacht TEE.
+quelle: Delgado et al., ESC-Endokarditis-Leitlinie 2023
+falsch: mac, myxoma, transit, normal, as_severe
+suche: endokarditis
+
+[mr]
+name: Hochgradige Mitralinsuffizienz
+thema: Klappen
+kriterien: Breiter, exzentrischer Jet, große Vena contracta (schwer ≥ 7 mm), Flusskonvergenz. Die Jetfläche allein ist unzuverlässig.
+quelle: Zoghbi et al., ASE Native Valvular Regurgitation 2017
+falsch: normal, vegetation, tof, as_severe
+suche: mi mitralinsuffizienz regurgitation farbdoppler
+
+[mac]
+name: Mitralanulusverkalkung
+thema: Klappen
+kriterien: Echoreicher, wenig beweglicher Herd am Ansatz des posterioren Segels, mit Schallschatten.
+quelle: Lancellotti et al., EACVI Klappeninsuffizienz 2013
+falsch: vegetation, myxoma, la_thrombus, as_severe
+
+[myxoma]
+name: Myxom im linken Vorhof
+thema: Raumforderung
+kriterien: Gestielte Masse, meist am Vorhofseptum, prolabiert diastolisch in die Mitralöffnung. Sicher ist erst die Histologie.
+quelle: Fallbericht der Autoren
+falsch: la_thrombus, vegetation, mac, iasa
+suche: tumor masse
+
+[la_thrombus]
+name: Kugelthrombus im linken Vorhof
+thema: Raumforderung
+kriterien: Frei bewegliche runde Masse ohne Stiel. Gefahr der Mitralobstruktion und Embolie.
+quelle: Fallbericht der Autoren
+falsch: myxoma, vegetation, hernia, mac
+suche: masse
+
+[mass_lvot]
+name: Raumforderung im LV-Ausflusstrakt
+thema: Raumforderung
+kriterien: Echoreiche Masse zwischen Aortenwurzel und LV. Dignität echokardiographisch nicht sicher bestimmbar.
+quelle: Fallbericht der Autoren
+falsch: as_severe, dissection, mac, normal
+suche: tumor masse
+
+[dissection]
+name: Dissektionsmembran der Aorta ascendens
+thema: Notfall
+kriterien: Flottierende Membran in Wurzel oder Aszendens; nach Aorteninsuffizienz und Perikarderguss suchen. Ein unauffälliges TTE schließt nichts aus: CT oder TEE.
+quelle: Mazzolai et al., ESC-Aortenleitlinie 2024
+falsch: as_severe, vegetation, normal, mass_lvot
+suche: aortendissektion
+
+[pea_motion]
+name: Organisierte Herzaktion trotz Pulslosigkeit (Pseudo-PEA)
+thema: Notfall
+kriterien: Kontraktionen und Klappenbewegung sichtbar. Reversible Ursachen suchen. Echofenster nur während der Rhythmuskontrolle, Pause ≤ 10 s.
+quelle: ERC-Leitlinie Advanced Life Support 2021
+falsch: standstill, tamponade, normal, lv_global
+suche: reanimation cpr arrest
+
+[standstill]
+name: Kardialer Stillstand ohne Wandbewegung
+thema: Notfall
+kriterien: Keine koordinierte Myokardbewegung. Schlechtes prognostisches Zeichen, aber nie alleiniges Abbruchkriterium.
+quelle: ERC-Leitlinie Advanced Life Support 2021
+falsch: pea_motion, hypovol, lv_global, tamponade
+suche: reanimation cpr arrest asystolie
+
+[hernia]
+name: Extrakardiale Struktur (Hiatushernie)
+thema: Normal
+kriterien: Inhomogene Struktur hinter dem LA außerhalb des Herzens. Trinktest (Schluck Wasser mit Bläschen) hilft.
+quelle: Fallbericht der Autoren
+falsch: myxoma, dissection, effusion, la_thrombus
+
+[iasa]
+name: Vorhofseptumaneurysma
+thema: Raumforderung
+kriterien: Ausgebuchtetes, mobiles Septum. Häufig mit PFO oder ASD assoziiert.
+quelle: Fallbericht der Autoren
+falsch: myxoma, transit, vegetation, normal
+
+[tof]
+name: VSD mit reitender Aorta (Fallot)
+thema: Klappen
+kriterien: Septumlücke direkt unter der Aortenklappe, Aorta über dem Septum, RV-Hypertrophie.
+quelle: Fallbericht der Autoren
+falsch: dissection, mr, rv, normal
