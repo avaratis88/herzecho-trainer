@@ -43,6 +43,7 @@ figcaption .probe{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:13
 #q{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;width:100%}#q:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #atlas section>h2{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 #data section{max-width:720px;margin-bottom:24px}#data button:disabled{opacity:.4;cursor:default}#data textarea{width:100%;height:50vh;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+#jump{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0006}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header><h1>Herzecho-Trainer</h1>
@@ -62,6 +63,7 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <p>Lernhilfe, kein Befundungswerkzeug. Die Diagnosen stammen aus den Bildunterschriften bzw. Fallberichten der Autoren, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p>
 <button id="reset">Lernstand löschen</button></footer>
 </main>
+<button id="jump" aria-label="Nach unten springen" hidden>▼</button>
 <script>
 {
 function sketch(k){
@@ -171,6 +173,11 @@ const step=d=>{const v=$('vid');v.pause();$('play').textContent='Abspielen';v.cu
 $('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
 let armed=false;$('reset').onclick=()=>{const b=$('reset');if(!armed){armed=true;b.textContent='Wirklich löschen?';setTimeout(()=>{armed=false;b.textContent='Lernstand löschen'},4000);return}armed=false;b.textContent='Lernstand löschen';st={};save();good=n=0;stats();fill()};
 addEventListener('keydown',e=>{if(atlas||e.target.id==='q'||e.ctrlKey||e.metaKey||!/^[1-4]$/.test(e.key))return;const o=[...$('panel').querySelectorAll('.opts')].pop();o?.children[e.key-1]?.click()});
+const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-80;
+const jumpShow=()=>$('jump').hidden=atEnd();
+addEventListener('scroll',jumpShow,{passive:true});addEventListener('resize',jumpShow);new ResizeObserver(jumpShow).observe(document.body);
+// loops load lazily and change the page height, so aim at the end a second time
+$('jump').onclick=()=>{const go=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});go();setTimeout(go,400)};
 load().then(d=>{C=d;
  const t=[...new Set(C.map(c=>D[c.dx][1]))];
  $('topic').innerHTML=`<option value="all">Alle Themen</option>${t.map(x=>`<option>${x}</option>`).join('')}<option value="wrong">Nur meine Fehler</option>`;
