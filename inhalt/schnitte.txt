@@ -1,10 +1,11 @@
 # Schnitte und Anlotung (nach Mitchell et al., ASE 2019).
-# skizze = x, y, Markerrichtung als Uhrzeit (Skizze 200 x 250, Sicht von vorn).
+# skizze = x, y, Markerrichtung als Uhrzeit, Strahlrichtung als Uhrzeit, Kippung (0 senkrecht bis unter 1 flach).
+# Feld 200 x 250, Sicht von vorn. Die letzten beiden Zahlen dürfen fehlen.
 
 [plax]
 name: Parasternal lange Achse (PLAX)
 suche: plax lax
-skizze: 112, 128, 10.5
+skizze: 113, 128, 10.5, 12, 0
 position: Linksseitenlage. 3.–4. ICR direkt links parasternal.
 marker: Zur rechten Schulter (ca. 10–11 Uhr).
 fuehrung: Senkrecht zur Brustwand. Ziel: Septum und Hinterwand fast horizontal, Apex nicht im Bild. Bei Bedarf einen ICR höher oder tiefer.
@@ -12,7 +13,7 @@ fuehrung: Senkrecht zur Brustwand. Ziel: Septum und Hinterwand fast horizontal, 
 [psax]
 name: Parasternale kurze Achse, Ventrikelebene
 suche: psax sax
-skizze: 112, 128, 1.5
+skizze: 113, 128, 1.5, 4.5, 0.2
 position: Wie PLAX.
 marker: Zur linken Schulter (ca. 1–2 Uhr), also aus der PLAX 90° im Uhrzeigersinn drehen.
 fuehrung: Auf Papillarmuskelhöhe kippen, bis der LV kreisrund ist.
@@ -20,7 +21,7 @@ fuehrung: Auf Papillarmuskelhöhe kippen, bis der LV kreisrund ist.
 [psax_av]
 name: Parasternale kurze Achse, Aortenklappenebene
 suche: psax sax aortenklappe
-skizze: 112, 128, 1.5
+skizze: 113, 128, 1.5, 10.5, 0.3
 position: Wie PLAX.
 marker: Zur linken Schulter (ca. 1–2 Uhr).
 fuehrung: Aus der Ventrikelebene nach kranial Richtung rechte Schulter kippen, bis die drei Taschen zu sehen sind.
@@ -28,7 +29,7 @@ fuehrung: Aus der Ventrikelebene nach kranial Richtung rechte Schulter kippen, b
 [a4c]
 name: Apikaler 4-Kammerblick
 suche: a4c 4ch apikal vierkammer
-skizze: 150, 176, 3
+skizze: 150, 165, 3, 10.5, 0.85
 position: Linksseitenlage, linker Arm über den Kopf. Am Herzspitzenstoß, meist 5. ICR zwischen Medioklavikular- und vorderer Axillarlinie.
 marker: Zur linken Flanke (ca. 3 Uhr).
 fuehrung: Schallstrahl Richtung rechte Schulter. Septum senkrecht in Bildmitte. Wirkt der Apex rund und dick: verkürzt, dann tiefer und lateraler ansetzen.
@@ -36,7 +37,7 @@ fuehrung: Schallstrahl Richtung rechte Schulter. Septum senkrecht in Bildmitte. 
 [a5c]
 name: Apikaler 5-Kammerblick
 suche: a5c apikal fünfkammer
-skizze: 150, 176, 3
+skizze: 150, 165, 3, 10.5, 0.92
 position: Wie 4-Kammerblick.
 marker: Zur linken Flanke (ca. 3 Uhr).
 fuehrung: Aus dem 4-Kammerblick leicht nach ventral kippen (Sondenende senken), bis LVOT und Aortenklappe erscheinen.
@@ -44,7 +45,7 @@ fuehrung: Aus dem 4-Kammerblick leicht nach ventral kippen (Sondenende senken), 
 [sub]
 name: Subkostaler 4-Kammerblick
 suche: subxiphoidal subcostal
-skizze: 96, 200, 3
+skizze: 96, 194, 3, 1.2, 0.9
 position: Rückenlage, Beine angewinkelt. Knapp unter dem Xiphoid, leicht rechts davon, Sonde von oben gefasst.
 marker: Zur linken Seite der Person (ca. 3 Uhr).
 fuehrung: Sonde flach auf den Bauch, Richtung linke Schulter, Leber als Schallfenster. Inspiration halten lassen hilft.
@@ -52,7 +53,7 @@ fuehrung: Sonde flach auf den Bauch, Richtung linke Schulter, Leber als Schallfe
 [ivc]
 name: Subkostal, V. cava inferior
 suche: vci ivc subcostal
-skizze: 96, 200, 12
+skizze: 96, 194, 12, 12, 0.5
 position: Wie subkostaler 4-Kammerblick.
 marker: Nach kranial (12 Uhr), also 90° gegen den Uhrzeigersinn drehen.
 fuehrung: Sonde steiler stellen. VCI bis zur Mündung in den RA darstellen, Messung 1–2 cm davor.
@@ -60,7 +61,7 @@ fuehrung: Sonde steiler stellen. VCI bis zur Mündung in den RA darstellen, Mess
 [rvin]
 name: RV-Einflusstrakt
 suche: rv inflow
-skizze: 112, 128, 10.5
+skizze: 113, 128, 10.5, 7, 0.35
 position: Wie PLAX.
 marker: Zur rechten Schulter, unverändert.
 fuehrung: Aus der PLAX nach medial-kaudal Richtung rechte Hüfte kippen, bis RA, Trikuspidalklappe und RV erscheinen.
