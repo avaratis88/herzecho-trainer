@@ -98,7 +98,7 @@ ${seg(0,'#39434f')}${[1,2,3,4,5,6].map(i=>seg(i,`url(#${id})`)).join('')}<path d
 }
 const probe=k=>`<div class="probe"><button class="zoom" aria-label="Skizze vergrößern">${sketch(k)}</button><div><p><b>Position:</b> ${h(P[k].pos)}</p><p><b>Marker:</b> ${h(P[k].mark)}</p><p><b>Führung:</b> ${h(P[k].lead)}</p></div></div>`;
 const probeNote='<p class="mut">Kardiologische Konvention (Bildschirmmarker rechts), nach Mitchell et al., ASE-Leitlinie TTE, J Am Soc Echocardiogr 2019. Sonografiert dein Gerät im Abdomen-/Notfallmodus (Bildschirmmarker links), erscheint das Bild gespiegelt. Die Skizze ist schematisch: türkis die Schallebene, grün der Marker, MCL Medioklavikularlinie, VAL vordere Axillarlinie.</p>';
-function drawProbe(){$('probe').innerHTML=!Object.keys(P).length?'<p>Noch keine Inhalte. Füge unter „Daten“ deine .txt ein.</p>':probeNote+Object.keys(P).map(k=>`<section><h2>${h(V[k])}</h2>${probe(k)}</section>`).join('')}
+function drawProbe(){$('probe').innerHTML=!Object.keys(P).length?'<p>Noch keine Inhalte. Füge unter „Daten“ deine Datei ein.</p>':probeNote+Object.keys(P).map(k=>`<section><h2>${h(V[k])}</h2>${probe(k)}</section>`).join('')}
 // the app is an empty shell, all content comes from the inserted .txt: "[id]" starts a block, then one "key: value" per line, "#" is a comment
 const V={},D={},P={},S={},VS={};
 function parse(t){const out=[];let o;for(const raw of t.split('\n')){const l=raw.trim();if(!l||l[0]==='#')continue;const m=l.match(/^\[(.+)\]$/);if(m){out.push(o={id:m[1]});continue}const i=l.indexOf(':');if(o&&i>0)o[l.slice(0,i).trim()]=l.slice(i+1).trim()}return out}
@@ -168,19 +168,45 @@ const db=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('echo-bilder',1)
  o.onsuccess=()=>{const t=o.result.transaction('satz',mode),q=f(t.objectStore('satz')),end=g=>()=>{o.result.close();g()};t.oncomplete=end(()=>ok(q.result));t.onabort=end(()=>no(t.error))}});
 const loadK=async()=>{try{[K,T,VID]=[await db('readonly',z=>z.get(1))||null,await db('readonly',z=>z.get('texte'))||{},await db('readonly',z=>z.get('videos'))||{}]}catch{}};
 const media=s=>{const m=s.match(/^data:(image\/(?:jpeg|png|webp|gif)|video\/mp4);base64,(.+)$/);if(!m)return null;try{return new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})}catch{return null}};
-// reads line by line, because a file full of pictures is too large for one string on a phone
+const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',mp4:'video/mp4'};
+// lists a ZIP: path -> position of its entry
+async function unzip(z){
+ const view=async(a,b)=>new DataView(await z.slice(a,b).arrayBuffer()),t=await view(Math.max(0,z.size-65557),z.size);
+ let e=t.byteLength-22;while(e>=0&&t.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw Error('Die ZIP-Datei ist unvollständig.');
+ const size=t.getUint32(e+12,true),at=t.getUint32(e+16,true),out=new Map();
+ if(at===0xffffffff||t.getUint16(e+10,true)===0xffff)throw Error('Die ZIP-Datei ist zu groß (ZIP64).');
+ const d=await view(at,at+size);
+ for(let i=0;i+46<=d.byteLength&&d.getUint32(i,true)===0x02014b50;){
+  const n=d.getUint16(i+28,true),name=new TextDecoder().decode(new Uint8Array(d.buffer,i+46,n)).normalize();
+  if(d.getUint16(i+8,true)&1)throw Error('Die ZIP-Datei ist verschlüsselt.');
+  if(!/(^|\/)(__MACOSX\/|\.)|\/$/.test(name))out.set(name,{at:d.getUint32(i+42,true),len:d.getUint32(i+20,true),zip:d.getUint16(i+10,true),type:MIME[name.split('.').pop().toLowerCase()]||''});
+  i+=46+n+d.getUint16(i+30,true)+d.getUint16(i+32,true)}
+ return out}
+async function entry(z,{at,len,zip,type}){
+ const d=new DataView(await z.slice(at,at+30).arrayBuffer()),a=at+30+d.getUint16(26,true)+d.getUint16(28,true),b=z.slice(a,a+len);
+ if(zip&&zip!==8)throw Error('Die ZIP-Datei nutzt eine unbekannte Kompression.');
+ return new Blob([await (zip?new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))):b).arrayBuffer()],{type})}
+// a ZIP holds one or more .txt; their "bild:" and "video:" lines may name files in the ZIP instead of data:
 async function insert(file){
- const set={quelle:'',items:[]},text={},vids={};let sec='',rest='',o=null,bad=0,id='';
+ if(await file.slice(0,2).text()!=='PK')return read([file],()=>null);
+ const list=await unzip(file),txts=[...list.keys()].filter(n=>/\.txt$/i.test(n));
+ if(!txts.length)throw Error('In der ZIP-Datei ist keine .txt.');
+ const root=txts[0].replace(/[^/]*$/,''),parts=[];for(const n of txts)parts.push(await entry(file,list.get(n)));
+ return read(parts,v=>{const e=list.get(root+v.normalize());return e?.type?()=>entry(file,e):null})}
+// reads line by line, because a file full of pictures is too large for one string on a phone
+async function read(files,find){
+ const get=v=>media(v)||find(v),set={quelle:'',items:[]},text={},vids={};let sec='',rest='',o=null,bad=0,id='';
  const done=()=>{if(!o)return;if(o.id==='quelle')set.quelle=o.name||'';else if(o.blob)set.items.push({blob:o.blob,titel:o.titel||o.id,kapitel:o.kapitel||'Ohne Kapitel',seite:o.seite||'',text:o.text||'',suche:o.suche||''});else bad++;o=null};
  const line=raw=>{const l=raw.replace(/\r$/,''),m=l.match(/^\uFEFF?#=== (\w+)\.txt *$/);
   if(m){done();sec=m[1];if(sec!=='bilder')text[sec]=[];return}
   if(!sec)return;
-  if(sec!=='bilder'){const b=l.match(/^\s*\[(.+)\]\s*$/),v=sec==='loops'&&l.match(/^\s*video:\s*(data:.*?)\s*$/);if(b)id=b[1];if(v){const x=media(v[1]);if(x)vids[id]=x;else bad++}else text[sec].push(l);return}
+  if(sec!=='bilder'){const b=l.match(/^\s*\[(.+)\]\s*$/),v=sec==='loops'&&l.match(/^\s*video:\s*(.+?)\s*$/);if(b)id=b[1];if(v){const x=get(v[1]);if(x)vids[id]=x;else bad++}else text[sec].push(l);return}
   const t=l.trim(),b=t.match(/^\[(.+)\]$/),i=t.indexOf(':');
-  if(!t||t[0]==='#')return;if(b){done();o={id:b[1]}}else if(o&&i>0){const k=t.slice(0,i).trim(),v=t.slice(i+1).trim();if(k==='bild')o.blob=media(v);else o[k]=v}};
- const rd=file.stream().getReader(),dec=new TextDecoder();
+  if(!t||t[0]==='#')return;if(b){done();o={id:b[1]}}else if(o&&i>0){const k=t.slice(0,i).trim(),v=t.slice(i+1).trim();if(k==='bild')o.blob=get(v);else o[k]=v}};
+ for(const file of files){const rd=file.stream().getReader(),dec=new TextDecoder();rest='';
  for(;;){const {done:end,value}=await rd.read();const a=(rest+dec.decode(value,{stream:!end})).split('\n');rest=a.pop();a.forEach(line);if(end)break}
- line(rest);done();
+ line(rest);done()}
  if(sec==='')throw Error('Keine Inhalte gefunden. Die Datei muss Zeilen wie „#=== bilder.txt“ enthalten.');
  if(bad&&!set.items.length&&!Object.keys(vids).length)throw Error('Kein Bild oder Video in der Datei ist lesbar.');
  const texts={...T};for(const n in text)texts[n]=text[n].join('\n').trim()+'\n';
@@ -189,6 +215,9 @@ async function insert(file){
   for(const n of FILENAMES)if(text[n]){const e=check(n,texts[n]);if(e)throw Error(`${n}.txt: ${e}`)}}
  // a text without videos keeps the videos that are already stored
  const videos={};for(const o of parse(texts.loops||'')){const v=vids[o.id]||VID[o.id];if(v)videos[o.id]=v}
+ // files from a ZIP are read only now, after the texts have passed
+ for(const i of set.items)if(typeof i.blob==='function')i.blob=await i.blob();
+ for(const n in videos)if(typeof videos[n]==='function')videos[n]=await videos[n]();
  navigator.storage?.persist?.().catch(()=>{});
  await db('readwrite',z=>{if(set.items.length)z.put(set,1);z.put(videos,'videos');return z.put(texts,'texte')});
  for(const n in text)try{localStorage.removeItem('echo-data-'+n)}catch{}
@@ -230,7 +259,7 @@ function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeich
 const bundle=async()=>(await Promise.all(Object.keys(FILES).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
 const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
- $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .txt-Datei.</p>')+`<section id="own"><h2>.txt einfügen</h2><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button>${C.length?'<button data-a="save">Texte herunterladen</button>':''}</div><input type="file" accept=".txt,text/plain" hidden>${C.length||K?`<p>Auf diesem Gerät: ${C.length} Loops, ${K?K.items.length:0} Bilder</p><button data-a="del">Alle Inhalte löschen</button>`:''}<p role="status"></p></section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>.txt oder .zip einfügen</h2><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button>${C.length?'<button data-a="save">Texte herunterladen</button>':''}</div><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<p>Auf diesem Gerät: ${C.length} Loops, ${K?K.items.length:0} Bilder</p><button data-a="del">Alle Inhalte löschen</button>`:''}<p role="status"></p></section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
  const own1=$('own'),file1=own1.querySelector('input'),say=t=>{$('own').querySelector('[role=status]').textContent=t},on=(a,f)=>{const b=own1.querySelector(`[data-a=${a}]`);if(b)b.onclick=()=>f(b)};
  const take=async f=>{say('Lade …');let r;try{r=await insert(f)}catch(e){say('Nicht gespeichert. '+(e.name==='QuotaExceededError'?'Der Speicher im Browser reicht nicht.':e.name==='Error'?e.message:'Die Datei ist nicht lesbar oder der Browser lässt keinen Speicher zu.'));return}
   reopen(r)};
@@ -278,7 +307,7 @@ loadK().then(load).then(d=>{C=d;
  fill();next();stats();drawAtlas();
  let tab;try{tab=sessionStorage.getItem('echo-tab');sessionStorage.removeItem('echo-tab')}catch{}if(tab||!C.length&&!K)mode(tab||'d');
  let m;try{m=sessionStorage.getItem('echo-msg');sessionStorage.removeItem('echo-msg')}catch{}if(m&&tab)$('own').querySelector('[role=status]').textContent=m;
-}).catch(()=>{$('atlas').textContent=$('panel').textContent='Die Inhalte konnten nicht geladen werden. Füge die .txt unter „Daten“ neu ein.'});
+}).catch(()=>{$('atlas').textContent=$('panel').textContent='Die Inhalte konnten nicht geladen werden. Füge die Datei unter „Daten“ neu ein.'});
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
