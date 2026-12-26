@@ -47,10 +47,16 @@ figcaption .probe{grid-template-columns:128px minmax(0,1fr);gap:10px;font-size:1
 #jump{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0006}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px;margin-bottom:8px}.cats button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:56px}#atlas h3{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}
 #atlas .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}#big img{display:block;width:100%;max-height:90vh;object-fit:contain;background:#000;cursor:zoom-out}
+#read>*{max-width:760px}#read>.cats,#read>.list{max-width:none}#read h3{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}#read section{padding-top:4px;margin-bottom:28px;scroll-margin-top:8px}#read section h2{margin-top:0}#read p{margin:0 0 10px}#read li{margin-bottom:6px}#read ul,#read ol{margin:0 0 12px;padding-left:22px}
+#read .toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 24px}#read .toc button{min-height:36px;padding:4px 10px;font-size:14px}
+#read .key{border-left:4px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 12px}
+#read .tab{overflow-x:auto;margin:0 0 12px}#atlas #up,#atlas #more{margin:0 8px 8px 0}.cats .mut{white-space:nowrap;flex:none}#read table{hyphens:auto;border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}#read th,#read td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+#read .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:0 0 12px}#read figure{margin:0}#read .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}#read figcaption{font-size:13px;line-height:1.4}#read .test{background:var(--card);border-radius:8px;padding:8px 12px;margin:0 0 8px}#read .test p{margin:6px 0 4px}
+@media(max-width:480px){header button{padding:8px 7px;font-size:15px}header .row{gap:5px}}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header><h1>Sono-Trainer</h1>
-<div class="row"><button id="ta" aria-pressed="true">Atlas</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button><button id="td" aria-pressed="false">Daten</button></div>
+<div class="row"><button id="ta" aria-pressed="true">Atlas</button><button id="tr" aria-pressed="false">Lesen</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button><button id="td" aria-pressed="false">Daten</button></div>
 <select id="topic" aria-label="Thema"></select><input id="q" type="search" placeholder="Suchen, z. B. Tamponade, PLAX, LAE" aria-label="Inhalte durchsuchen" autocomplete="off"></header>
 <main>
 <div id="quiz" class="quiz" hidden>
@@ -60,6 +66,7 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <div id="panel" aria-live="polite">Lade …</div>
 </div>
 <div id="atlas">Lade …</div>
+<div id="read" hidden></div>
 <div id="probe" hidden></div>
 <div id="data" hidden></div>
 <footer class="mut"><p id="stat"></p>
@@ -235,7 +242,7 @@ async function read(files,find){
  navigator.storage?.persist?.().catch(()=>{});
  await db('readwrite',z=>{if(set.items.length)z.put(set,1);z.put(videos,'videos');return z.put(texts,'texte')});
  for(const n in text)try{localStorage.removeItem('echo-data-'+n)}catch{}
- const got=[];if(text.loops)got.push(Object.keys(videos).length+' Loops');if(set.items.length)got.push(set.items.length+' Bilder');
+ const got=[];if(text.loops)got.push(Object.keys(videos).length+' Loops');if(set.items.length)got.push(set.items.length+' Bilder');if(text.lesen)got.push(chapters(texts.lesen).length+' Lesekapitel');
  return 'Gespeichert: '+(got.join(', ')||'Texte')+'.'+(bad?` Nicht lesbar: ${bad}.`:'')}
 const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target,u=URL.createObjectURL(K.items[x.dataset.i].blob);lazy.unobserve(x);urls.push(u);x.src=u}),{rootMargin:'400px'});
 const free=()=>{lazy.disconnect();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};
@@ -248,6 +255,48 @@ function groupsK(q,skip=new Set()){
   const id='own:'+x.kapitel;if(!g.has(id))g.set(id,{name:x.kapitel,list:[]});g.get(id).list.push(i)});
  return g}
 const figK=({name,list})=>`<section class="own"><h2>${h(name)}</h2>${K.quelle?`<p class="mut">Quelle: ${h(K.quelle)}</p>`:''}<div class="grid">${list.map(i=>{const x=K.items[i];return `<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${i}" alt="${h(x.titel)}"></button><figcaption><b>${h(x.titel)}</b>${x.seite?` <span class="mut">S. ${h(x.seite)}</span>`:''}${x.text?`<br>${h(x.text)}`:''}</figcaption></figure>`}).join('')}</div></section>`;
+// chapters to read ("lesen.txt"): "== title | pages" starts a part, then one line each: "- " list, "1. " step, "| a | b" table row (first one is the head),
+// "! " key point, "? question | answer", "b: " pictures, "f: " findings, anything else is a paragraph
+function chapters(t){const out=[];let c,p;
+ for(const raw of (t||'').split('\n')){const l=raw.trim(),m=l.match(/^\[(.+)\]$/);if(!l||l[0]==='#')continue;
+  if(m){out.push(c={id:m[1],name:m[1],parts:[]});p=null;continue}
+  if(!c)continue;
+  if(l.startsWith('==')){const [a,b]=l.slice(2).split('|');c.parts.push(p={name:a.trim(),seite:(b||'').trim(),b:[],f:[],rows:[]});continue}
+  const i=l.indexOf(':');if(!p){if(i>0)c[l.slice(0,i).trim()]=l.slice(i+1).trim();continue}
+  if(/^[bf]:/.test(l))p[l[0]].push(...l.slice(2).split(/\s+/).filter(Boolean));else p.rows.push(l)}
+ return out}
+let L=[],open=null,from=null; // open: index of the chapter on screen, from: where a finding was opened
+const show=(i,j)=>{open=i;from=null;$('q').value='';mode('r');const s=j>0&&$('read').querySelector(`[data-p="${j}"]`);s?s.scrollIntoView():scrollTo(0,0)};
+function rowsHtml(rows){let out='',kind='',buf=[];
+ const cells=(l,t)=>'<tr>'+l.slice(1).split('|').map(x=>`<${t}>${h(x.trim())}</${t}>`).join('')+'</tr>';
+ const flush=()=>{if(kind==='ul'||kind==='ol')out+=`<${kind}>${buf.map(x=>`<li>${h(x)}</li>`).join('')}</${kind}>`;else if(kind==='tab')out+=`<div class="tab"><table><thead>${cells(buf[0],'th')}</thead><tbody>${buf.slice(1).map(x=>cells(x,'td')).join('')}</tbody></table></div>`;buf=[];kind=''};
+ for(const l of rows){const n=l.match(/^\d+\.\s+(.*)/),k=l.startsWith('- ')?'ul':n?'ol':l[0]==='|'?'tab':'';if(k!==kind)flush();kind=k;
+  if(k)buf.push(n?n[1]:k==='ul'?l.slice(2):l);
+  else if(l[0]==='!')out+=`<p class="key"><b>Merke:</b> ${h(l.slice(1).trim())}</p>`;
+  else if(l[0]==='?'){const [a,...b]=l.slice(1).split('|');out+=`<details class="test"><summary>${h(a.trim())}</summary><p>${h(b.join('|').trim())}</p></details>`}
+  else out+=`<p>${h(l)}</p>`}
+ flush();return out}
+function drawRead(){
+ free();const R=$('read'),q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+ if(!L.length){R.innerHTML=`<p>${C.length||K?'Deine gespeicherte Datei enthält noch keine Lesekapitel. Füge die neue Datei ein.':'Noch keine Inhalte. Füge deine Datei ein.'}</p><button class="main" id="toData">Neue Datei auswählen</button>`;$('toData').onclick=$('anew').onclick;return}
+ const c=L[open];
+ if(!c){
+  const hits=q.length?L.flatMap((c,i)=>c.parts.map((p,j)=>({c,i,p,j}))).filter(({c,p})=>{const t=[c.name,p.name,...p.rows].join(' ').toLowerCase(),w=new Set(t.split(/[^a-z0-9äöüß]+/));return q.every(x=>x.length<4?w.has(x):t.includes(x))}):null;
+  R.innerHTML=hits?`<p role="status">${hits.length} Abschnitte</p><div class="cats">${hits.map(x=>`<button data-i="${x.i}" data-j="${x.j}"><span>${h(x.p.name)}</span><span class="mut">${h(x.c.name)}</span></button>`).join('')}</div>`
+   :[...new Set(L.map(c=>c.gruppe||'Organe'))].map(g=>`<h3>${h(g)}</h3><div class="cats">${L.map((c,i)=>(c.gruppe||'Organe')===g?`<button data-i="${i}" data-j="0"><span>${h(c.name)}</span><span class="mut">${c.parts.length} Abschnitte</span></button>`:'').join('')}</div>`).join('');
+  R.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>show(+b.dataset.i,+b.dataset.j));return}
+ const at=new Map((K?.items||[]).map((x,i)=>[x.id,i])),themes=list(c.thema).filter(t=>C.some(x=>!x.nur&&D[x.dx][1]===t));
+ const nav=`<div class="row">${open?`<button data-i="${open-1}">← ${h(L[open-1].name)}</button>`:''}${L[open+1]?`<button data-i="${open+1}">${h(L[open+1].name)} →</button>`:''}</div>`;
+ R.innerHTML=`<button id="all">← Alle Kapitel</button><h2 style="font-size:26px;margin:14px 0 4px">${h(c.name)}</h2><p class="mut">${c.quelle?h(c.quelle):`Eigene Zusammenfassung nach dem Buch, S. ${h(c.buch||'')}.${K?.quelle?' '+h(K.quelle)+'.':''} Neuere Leitlinien können abweichen.`}</p>
+<div class="toc">${c.parts.map((p,j)=>`<button data-to="${j}">${h(p.name)}</button>`).join('')}</div>`+c.parts.map((p,j)=>`<section data-p="${j}"><h2>${h(p.name)}${p.seite?` <span class="mut" style="font-weight:400">S. ${h(p.seite)}</span>`:''}</h2>${rowsHtml(p.rows)}${p.b.some(x=>at.has(x))?`<div class="pics">${p.b.filter(x=>at.has(x)).map(x=>{const i=at.get(x),y=K.items[i];return `<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${i}" alt="${h(y.titel)}"></button><figcaption>${y.text?`<details><summary>${h(y.titel)}</summary>${h(y.text)}</details>`:h(y.titel)}</figcaption></figure>`}).join('')}</div>`:''}${p.f.some(k=>C.some(x=>x.dx===k))?`<div class="row">${p.f.filter(k=>C.some(x=>x.dx===k)).map(k=>`<button data-f="${h(k)}" data-j="${j}">Atlas: ${h(D[k][0])}</button>`).join('')}</div>`:''}</section>`).join('')
+  +(themes.length?`<section><h2>Im Quiz üben</h2><div class="row">${themes.map(t=>`<button class="main" data-t="${h(t)}">Quiz: ${h(t)}</button>`).join('')}</div></section>`:'')+nav;
+ $('all').onclick=()=>{open=null;drawRead();scrollTo(0,0)};
+ R.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>R.querySelector(`[data-p="${b.dataset.to}"]`).scrollIntoView({behavior:'smooth'}));
+ R.querySelectorAll('.row>[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i,0));
+ R.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{from={i:open,j:+b.dataset.j};$('topic').value='all';fill();sel=b.dataset.f;mode('a');scrollTo(0,0)});
+ R.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('topic').value=b.dataset.t;fill();next();mode('q');scrollTo(0,0)});
+ R.querySelectorAll('img[data-i]').forEach(x=>lazy.observe(x));
+}
 let sel=null; // no category chosen: the atlas is a short overview
 function drawAtlas(){
  io.disconnect();free();
@@ -261,17 +310,19 @@ function drawAtlas(){
   $('atlas').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;drawAtlas();scrollTo(0,0)});
   return}
  $('atlas').innerHTML=(q.length?keys:keys.filter(k=>k===sel)).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>c.bild?`<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${c.i}" alt="${h(c.title)}"></button><figcaption>${capK(c)}</figcaption></figure>`:`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption>${c.view?`<b>${h(V[c.view])}</b>${probe(c.view)}`:''}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')+[...mine].filter(([id])=>q.length||id===sel).map(([,x])=>figK(x)).join('')||'<p>Nichts in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length+[...mine.values()].reduce((a,x)=>a+x.list.length,0)} Treffer</p>`:'')+((q.length?hits:g[sel]||[]).some(c=>c.view)?probeNote:''));
- if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=null;drawAtlas();scrollTo(0,0)}}
+ if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=from=null;drawAtlas();scrollTo(0,0)};
+  const c=from||L.flatMap((c,i)=>c.parts.map((p,j)=>({i,j,p}))).find(x=>x.p.f.includes(sel));
+  if(c){$('up').insertAdjacentHTML('afterend',`<button id="more">${from?'← Zurück zum Kapitel':'Nachlesen'}: ${h(L[c.i].name)}</button>`);$('more').onclick=()=>show(c.i,c.j)}}
  $('atlas').querySelectorAll('video[data-src]').forEach(v=>io.observe(v));$('atlas').querySelectorAll('[data-i]').forEach(x=>lazy.observe(x));
 }
-const FILES={loops:['Loops',['befund']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
+const FILES={loops:['Loops',['befund']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']],lesen:['Lesekapitel',['name']]};
 function check(n,t){const x=parse(t);if(!x.length)return 'Keine Blöcke „[id]“ gefunden.';
  for(const o of x){const miss=FILES[n][1].filter(k=>!o[k]);if(miss.length)return `[${o.id}]: es fehlt ${miss.join(', ')}.`;const z=n==='schnitte'?o.skizze.split(',').map(x=>x.trim()&&isFinite(x)):[];if(n==='schnitte'&&(![3,5].includes(z.length)||z.includes(false)||z.includes('')))return `[${o.id}]: skizze braucht drei oder fünf Zahlen.`}
  if(n==='loops'&&Object.keys(V).length&&!x.some(o=>!o.schnitt||V[o.schnitt]))return 'Kein Loop hat einen bekannten Schnitt.';return ''}
 const reopen=(m='')=>{try{sessionStorage.setItem('echo-tab','d');sessionStorage.setItem('echo-msg',m)}catch{}location.reload()};
 function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeichert. '+e;return}try{localStorage.setItem('echo-data-'+n,t)}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
-// all three files in one, each one introduced by "#=== name.txt" (a comment to the parser)
-const bundle=async()=>(await Promise.all(Object.keys(FILES).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
+// all texts in one, each one introduced by "#=== name.txt" (a comment to the parser)
+const bundle=async()=>(await Promise.all(Object.keys(FILES).filter(n=>(own(n)??T[n])!=null).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
 const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
  $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>${C.length||K?'Neue .zip oder .txt einfügen':'.zip oder .txt einfügen'}</h2>${C.length||K?`<p>Auf diesem Gerät: ${count()}, ${K?K.items.length:0} Bilder insgesamt</p>`:''}<div class="row"><button class="main" data-a="load">${C.length||K?'Neue Datei auswählen':'Datei auswählen'}</button><button data-a="paste">Aus Zwischenablage einfügen</button></div><p role="status"></p><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<div class="row">${C.length?'<button data-a="save">Texte herunterladen</button>':''}<button data-a="del">Alle Inhalte löschen</button></div>`:''}</section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
@@ -297,14 +348,14 @@ function drawData(){
   });
  });
 }
-function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('data').hidden=m!=='d';$('topic').hidden=m==='p'||m==='d';$('q').hidden=m!=='a';
- for(const x of 'qapd')$('t'+x).ariaPressed=x===m;
- io.disconnect();free();$('atlas').innerHTML='';
- if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else if(m==='p')drawProbe();else drawData()}}
-$('tq').onclick=()=>mode('q');$('ta').onclick=()=>{sel=null;mode('a');scrollTo(0,0)};$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
+function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('data').hidden=m!=='d';$('read').hidden=m!=='r';$('topic').hidden='pdr'.includes(m);$('q').hidden=m!=='a'&&m!=='r';
+ for(const x of 'qapdr')$('t'+x).ariaPressed=x===m;
+ io.disconnect();free();$('atlas').innerHTML=$('read').innerHTML='';
+ if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else if(m==='r')drawRead();else if(m==='p')drawProbe();else drawData()}}
+$('tq').onclick=()=>mode('q');$('tr').onclick=()=>{open=null;mode('r');scrollTo(0,0)};$('ta').onclick=()=>{sel=from=null;mode('a');scrollTo(0,0)};$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
 // reachable from every tab: opens "Daten" and the file picker
 $('anew').onclick=()=>{mode('d');scrollTo(0,0);$('own').querySelector('input').click()};
-let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(drawAtlas,200)};
+let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout($('read').hidden?drawAtlas:()=>{open=null;drawRead()},200)};
 $('topic').onchange=()=>{sel=null;fill();atlas?drawAtlas():next()};
 $('play').onclick=()=>{const v=$('vid');if(v.paused){v.play();$('play').textContent='Pause'}else{v.pause();$('play').textContent='Abspielen'}};
 $('slow').onclick=()=>{const b=$('slow'),on=b.ariaPressed!=='true';b.ariaPressed=on;$('vid').playbackRate=on?.5:1};
@@ -318,7 +369,7 @@ const jumpShow=()=>$('jump').hidden=atEnd();
 addEventListener('scroll',jumpShow,{passive:true});addEventListener('resize',jumpShow);new ResizeObserver(jumpShow).observe(document.body);
 // loops load lazily and change the page height, so aim at the end a second time
 $('jump').onclick=()=>{const go=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});go();setTimeout(go,400)};
-loadK().then(load).then(d=>{C=d;
+loadK().then(load).then(d=>{C=d;L=chapters(own('lesen')??T.lesen);
  const t=[...new Set(C.map(c=>D[c.dx][1]))];
  $('topic').innerHTML=`<option value="all">Alle Themen</option>${t.map(x=>`<option>${h(x)}</option>`).join('')}<option value="wrong">Nur meine Fehler</option>`;
  fill();next();stats();drawAtlas();
