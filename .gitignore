@@ -1,5 +1,6 @@
 # Inhalte gehören nicht ins Repo
 *.txt
 *.mp4
+*.zip
 v/
 inhalt/
