@@ -45,6 +45,7 @@ figcaption .probe{grid-template-columns:128px minmax(0,1fr);gap:10px;font-size:1
 #data section{max-width:720px;margin-bottom:24px}#data button:disabled{opacity:.4;cursor:default}#data textarea{width:100%;height:50vh;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
 #jump{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0006}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px;margin-bottom:8px}.cats button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:56px}#atlas h3{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}
+#atlas .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}#big img{display:block;width:100%;max-height:90vh;object-fit:contain;background:#000;cursor:zoom-out}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header><h1>Herzecho-Trainer</h1>
@@ -156,21 +157,53 @@ const hay=c=>[D[c.dx][0],D[c.dx][1],D[c.dx][2],V[c.view],VS[c.view],S[c.dx],c.no
 // short terms (as, mi, ef) must match a whole word
 // English captions and titles would turn "as" into noise, so short terms skip them
 const match=(c,q)=>{const t=hay(c),w=new Set(hay({...c,cap:'',title:''}).split(/[^a-z0-9äöüß]+/));return q.every(x=>x.length<4?w.has(x):t.includes(x))};
+// own pictures: section "#=== bilder.txt" of the inserted file, one block per picture with "bild: data:image/…". Kept in IndexedDB, never uploaded
+let K=null,urls=[];
+const db=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('echo-bilder',1);o.onupgradeneeded=()=>o.result.createObjectStore('satz');o.onerror=()=>no(o.error);
+ o.onsuccess=()=>{const t=o.result.transaction('satz',mode),q=f(t.objectStore('satz')),end=g=>()=>{o.result.close();g()};t.oncomplete=end(()=>ok(q.result));t.onabort=end(()=>no(t.error))}});
+const loadK=async()=>{try{K=await db('readonly',z=>z.get(1))||null}catch{K=null}};
+const picture=s=>{const m=s.match(/^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/);if(!m)return null;try{return new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})}catch{return null}};
+// reads line by line, because a file full of pictures is too large for one string on a phone
+async function insert(file){
+ const set={quelle:'',items:[]},text={};let sec='',rest='',o=null,bad=0;
+ const done=()=>{if(!o)return;if(o.id==='quelle')set.quelle=o.name||'';else if(o.blob)set.items.push({blob:o.blob,titel:o.titel||o.id,kapitel:o.kapitel||'Ohne Kapitel',seite:o.seite||'',text:o.text||'',suche:o.suche||''});else bad++;o=null};
+ const line=raw=>{const l=raw.replace(/\r$/,''),m=l.match(/^\uFEFF?#=== (\w+)\.txt *$/);
+  if(m){done();sec=m[1];if(sec!=='bilder')text[sec]=[l.replace('\uFEFF','')];return}
+  if(sec!=='bilder'){if(sec)text[sec].push(l);return}
+  const t=l.trim(),b=t.match(/^\[(.+)\]$/),i=t.indexOf(':');
+  if(!t||t[0]==='#')return;if(b){done();o={id:b[1]}}else if(o&&i>0){const k=t.slice(0,i).trim(),v=t.slice(i+1).trim();if(k==='bild')o.blob=picture(v);else o[k]=v}};
+ const rd=file.stream().getReader(),dec=new TextDecoder();
+ for(;;){const {done:end,value}=await rd.read();const a=(rest+dec.decode(value,{stream:!end})).split('\n');rest=a.pop();a.forEach(line);if(end)break}
+ line(rest);done();
+ if(sec==='')throw Error('Keine Inhalte gefunden. Die Datei muss Zeilen wie „#=== bilder.txt“ enthalten.');
+ if(bad&&!set.items.length)throw Error('Kein Bild in der Datei ist lesbar.');
+ if(set.items.length){navigator.storage?.persist?.().catch(()=>{});await db('readwrite',z=>z.put(set,1));await loadK()}
+ return {text:Object.values(text).map(x=>x.join('\n')).join('\n'),n:set.items.length,bad}}
+const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target,u=URL.createObjectURL(K.items[x.dataset.i].blob);lazy.unobserve(x);urls.push(u);x.src=u}),{rootMargin:'400px'});
+const free=()=>{lazy.disconnect();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};
+// own pictures of the current view, grouped by chapter
+function groupsK(q){
+ const g=new Map();if(!K||$('topic').value!=='all')return g;
+ K.items.forEach((x,i)=>{
+  if(q.length){const t=[x.titel,x.kapitel,x.text,x.suche].join(' ').toLowerCase(),w=new Set(t.split(/[^a-z0-9äöüß]+/));if(!q.every(y=>y.length<4?w.has(y):t.includes(y)))return}
+  const id='own:'+x.kapitel;if(!g.has(id))g.set(id,{name:x.kapitel,list:[]});g.get(id).list.push(i)});
+ return g}
+const figK=({name,list})=>`<section class="own"><h2>${h(name)}</h2>${K.quelle?`<p class="mut">Quelle: ${h(K.quelle)}</p>`:''}<div class="grid">${list.map(i=>{const x=K.items[i];return `<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${i}" alt="${h(x.titel)}"></button><figcaption><b>${h(x.titel)}</b>${x.seite?` <span class="mut">S. ${h(x.seite)}</span>`:''}${x.text?`<br>${h(x.text)}`:''}</figcaption></figure>`}).join('')}</div></section>`;
 let sel=null; // no category chosen: the atlas is a short overview
 function drawAtlas(){
- io.disconnect();
+ io.disconnect();free();
  const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),hits=pool().filter(c=>!q.length||match(c,q));
  const g={};hits.forEach(c=>(g[c.dx]??=[]).push(c));
- const keys=Object.keys(D).filter(k=>g[k]);
- if(!g[sel])sel=null;
+ const keys=Object.keys(D).filter(k=>g[k]),mine=groupsK(q);
+ if(!g[sel]&&!mine.has(sel))sel=null;
  if(!q.length&&!sel){
   const themes=[...new Set(keys.map(k=>D[k][1]))];
-  $('atlas').innerHTML=themes.map(x=>`<h3>${h(x)}</h3><div class="cats">${keys.filter(k=>D[k][1]===x).map(k=>`<button data-k="${h(k)}"><span>${h(D[k][0])}</span><span class="mut">${g[k].length}</span></button>`).join('')}</div>`).join('')||'<p>Keine Loops in dieser Auswahl.</p>';
+  $('atlas').innerHTML=themes.map(x=>`<h3>${h(x)}</h3><div class="cats">${keys.filter(k=>D[k][1]===x).map(k=>`<button data-k="${h(k)}"><span>${h(D[k][0])}</span><span class="mut">${g[k].length}</span></button>`).join('')}</div>`).join('')+(mine.size?`<h3>Eigene Bilder</h3><div class="cats">${[...mine].map(([id,x])=>`<button data-k="${h(id)}"><span>${h(x.name)}</span><span class="mut">${x.list.length}</span></button>`).join('')}</div>`:'')||'<p>Keine Loops in dieser Auswahl.</p>';
   $('atlas').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;drawAtlas();scrollTo(0,0)});
   return}
- $('atlas').innerHTML=(q.length?keys:[sel]).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption><b>${h(V[c.view])}</b>${probe(c.view)}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')||'<p>Keine Loops in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length} Treffer</p>`:'')+probeNote);
+ $('atlas').innerHTML=(q.length?keys:keys.filter(k=>k===sel)).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption><b>${h(V[c.view])}</b>${probe(c.view)}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')+[...mine].filter(([id])=>q.length||id===sel).map(([,x])=>figK(x)).join('')||'<p>Keine Loops in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length+[...mine.values()].reduce((a,x)=>a+x.list.length,0)} Treffer</p>`:'')+(mine.has(sel)&&!q.length?'':probeNote));
  if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=null;drawAtlas();scrollTo(0,0)}}
- $('atlas').querySelectorAll('video').forEach(v=>io.observe(v));
+ $('atlas').querySelectorAll('video[data-src]').forEach(v=>io.observe(v));$('atlas').querySelectorAll('[data-i]').forEach(x=>lazy.observe(x));
 }
 const FILES={loops:['Loops',['datei','schnitt']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
 function check(n,t){const x=parse(t);if(!x.length)return 'Keine Blöcke „[id]“ gefunden.';
@@ -186,11 +219,16 @@ function storeAll(t,msg){const part=t.replace(/\r/g,'').split(/^#=== (\w+)\.txt 
  try{for(const n of names)localStorage.setItem('echo-data-'+n,got[n])}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
 const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
- $('data').innerHTML='<p>Änderungen gelten nur in diesem Browser auf diesem Gerät. Das Original auf dem Server bleibt, wie es ist. Löschst du die Browserdaten, sind sie weg, also sichere sie mit „Herunterladen“. Neue Videos lassen sich hier nicht hochladen; <code>datei:</code> muss auf ein Video auf dem Server oder eine https-Adresse zeigen.</p>'+'<section id="all"><h2>Alles in einer Datei</h2><div class="row"><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button></div><input type="file" accept=".txt,text/plain" hidden><p role="status"></p></section>'+Object.entries(FILES).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Original':'Eigene Version'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Eigene Version löschen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
- const all=$('all'),amsg=all.querySelector('[role=status]'),afile=all.querySelector('input');
- afile.onchange=async()=>{const f=afile.files[0];if(f)storeAll(await f.text(),amsg);afile.value=''};
- all.querySelector('[data-a=load]').onclick=()=>afile.click();
- all.querySelector('[data-a=save]').onclick=async()=>{try{download('sono-inhalte.txt',await bundle())}catch{amsg.textContent='Datei nicht erreichbar.'}};
+ $('data').innerHTML='<p>Änderungen gelten nur in diesem Browser auf diesem Gerät. Das Original auf dem Server bleibt, wie es ist. Löschst du die Browserdaten, sind sie weg, also sichere sie mit „Herunterladen“. Neue Videos lassen sich hier nicht hochladen; <code>datei:</code> muss auf ein Video auf dem Server oder eine https-Adresse zeigen.</p>'+`<section id="own"><h2>.txt einfügen</h2><p class="mut">Datei mit Texten oder eigenen Bildern auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Eigene Bilder stehen danach unten im Atlas und in der Suche.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button><button data-a="save">Texte herunterladen</button></div><input type="file" accept=".txt,text/plain" hidden>${K?`<p>${K.items.length} eigene Bilder gespeichert</p><button data-a="del">Eigene Bilder löschen</button>`:''}<p role="status"></p></section>`+Object.entries(FILES).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Original':'Eigene Version'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Eigene Version löschen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ const own1=$('own'),file1=own1.querySelector('input'),say=t=>{$('own').querySelector('[role=status]').textContent=t},on=(a,f)=>{const b=own1.querySelector(`[data-a=${a}]`);if(b)b.onclick=()=>f(b)};
+ const take=async f=>{say('Lade …');let r;try{r=await insert(f)}catch(e){say('Nicht gespeichert. '+(e.name==='QuotaExceededError'?'Der Speicher im Browser reicht nicht.':e.name==='Error'?e.message:'Die Datei ist nicht lesbar oder der Browser lässt keinen Speicher zu.'));return}
+  drawData();say(r.n?`${r.n} Bilder gespeichert.`+(r.bad?` Nicht lesbar: ${r.bad}.`:''):'');if(r.text)storeAll(r.text,$('own').querySelector('[role=status]'))};
+ file1.onchange=()=>{const f=file1.files[0];if(f)take(f);file1.value=''};
+ on('load',()=>file1.click());
+ on('paste',async()=>{let t;try{t=await navigator.clipboard.readText()}catch{say('Kein Zugriff auf die Zwischenablage. Nimm „Datei auswählen“.');return}take(new Blob([t]))});
+ on('save',async()=>{try{download('sono-inhalte.txt',await bundle())}catch{say('Datei nicht erreichbar.')}});
+ let sure=false;on('del',async b=>{if(!sure){sure=true;b.textContent='Wirklich löschen?';setTimeout(()=>{sure=false;b.textContent='Eigene Bilder löschen'},4000);return}
+  try{await db('readwrite',z=>z.delete(1))}catch{say('Löschen hat nicht geklappt.');return}await loadK();drawData();say('Eigene Bilder gelöscht.')});
  $('data').querySelectorAll('section[data-n]').forEach(s=>{
   const n=s.dataset.n,msg=s.querySelector('[role=status]'),file=s.querySelector('input');
   const get=()=>raw(n).catch(()=>{msg.textContent='Datei nicht erreichbar.';throw Error(n)});
@@ -206,7 +244,7 @@ function drawData(){
 }
 function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('data').hidden=m!=='d';$('topic').hidden=m==='p'||m==='d';$('q').hidden=m!=='a';
  for(const x of 'qapd')$('t'+x).ariaPressed=x===m;
- io.disconnect();$('atlas').innerHTML='';
+ io.disconnect();free();$('atlas').innerHTML='';
  if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else if(m==='p')drawProbe();else drawData()}}
 $('tq').onclick=()=>mode('q');$('ta').onclick=()=>{sel=null;mode('a');scrollTo(0,0)};$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
 let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(drawAtlas,200)};
@@ -223,11 +261,12 @@ const jumpShow=()=>$('jump').hidden=atEnd();
 addEventListener('scroll',jumpShow,{passive:true});addEventListener('resize',jumpShow);new ResizeObserver(jumpShow).observe(document.body);
 // loops load lazily and change the page height, so aim at the end a second time
 $('jump').onclick=()=>{const go=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});go();setTimeout(go,400)};
-load().then(d=>{C=d;
+Promise.all([load(),loadK()]).then(([d])=>{C=d;
  const t=[...new Set(C.map(c=>D[c.dx][1]))];
  $('topic').innerHTML=`<option value="all">Alle Themen</option>${t.map(x=>`<option>${x}</option>`).join('')}<option value="wrong">Nur meine Fehler</option>`;
  fill();next();stats();drawAtlas();
  let tab;try{tab=sessionStorage.getItem('echo-tab');sessionStorage.removeItem('echo-tab')}catch{}if(tab)mode(tab);
 }).catch(()=>{$('atlas').textContent=$('panel').textContent='Die Loops konnten nicht geladen werden. Bitte neu laden. Hast du eigene Daten gespeichert, lösche sie unter „Daten“.'});
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
