@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="version" content="9 (26.12.2026)">
 <title>Sono-Trainer</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -52,6 +53,7 @@ figcaption .probe{grid-template-columns:128px minmax(0,1fr);gap:10px;font-size:1
 #read .tab{overflow-x:auto;margin:0 0 12px}#atlas #up,#atlas #more{margin:0 8px 8px 0}.cats .mut{white-space:nowrap;flex:none}#read table{hyphens:auto;border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}#read th,#read td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
 #read .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:0 0 12px}#read figure{margin:0}#read .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}#read figcaption{font-size:13px;line-height:1.4}#read .test{background:var(--card);border-radius:8px;padding:8px 12px;margin:0 0 8px}#read .test p{margin:6px 0 4px}
 #read section h2 .mut{white-space:nowrap}#read .hits button{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}#read .hits .mut{white-space:normal}
+#fresh{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;max-width:480px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border:2px solid var(--acc);border-radius:10px;padding:8px 8px 8px 14px;box-shadow:0 4px 16px #0006}
 /* contents of a chapter: folded on a phone, a sticky column on a wide screen */
 #read .toc{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0 20px}#read .toc summary{font-weight:600;min-height:32px;align-content:center}#read .toc button{display:block;width:100%;text-align:left;border:0;background:none;min-height:40px;padding:6px 0}
 @media(min-width:900px){#read .chap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 40px;max-width:none}#read .toc{grid-column:2;grid-row:1;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}#read .text{grid-column:1;grid-row:1}}
@@ -61,7 +63,7 @@ figcaption .probe{grid-template-columns:128px minmax(0,1fr);gap:10px;font-size:1
 /* phone: tabs are a bar at the bottom, always in reach */
 @media(max-width:600px){header{gap:8px;padding-block:10px}h1{font-size:20px;flex:1 1 auto}#topic{flex:0 1 58%}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:4;gap:0;flex-wrap:nowrap;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}#nav button{flex:1 1 auto;padding:8px 4px;font-size:15px;border-color:transparent;background:none}#nav button[aria-pressed=true]{background:var(--ink)}
-body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}#jump{bottom:calc(70px + env(safe-area-inset-bottom))!important}#ctl{flex-wrap:nowrap}#ctl button{flex:1 1 auto;padding:8px 6px;white-space:nowrap}}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}#jump{bottom:calc(70px + env(safe-area-inset-bottom))!important}#fresh{bottom:calc(68px + env(safe-area-inset-bottom))}#ctl{flex-wrap:nowrap}#ctl button{flex:1 1 auto;padding:8px 6px;white-space:nowrap}}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header><h1>Sono-Trainer</h1>
@@ -80,8 +82,9 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <div id="data" hidden></div>
 <footer class="mut"><p id="stat" hidden></p>
 <p>Lernhilfe, kein Befundungswerkzeug.</p><details class="fold"><summary>Herkunft und Prüfung der Inhalte</summary><p>Die Diagnosen stammen aus den Bildunterschriften, Fallberichten oder dem angegebenen Buch, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p></details>
-<div class="row"><button id="anew">Neue .zip oder .txt einfügen</button><button id="reset">Lernstand löschen</button></div></footer>
+<div class="row"><button id="anew">Neue .zip oder .txt einfügen</button><button id="reset">Lernstand löschen</button></div><p>Version <span id="ver"></span> <button id="look">Nach neuer Version suchen</button> </p><p id="found" role="status"></p></footer>
 </main>
+<div id="fresh" role="status" hidden><span>Neue Version verfügbar.</span><button class="main">Jetzt laden</button></div>
 <button id="jump" aria-label="Nach unten springen" hidden>▼</button>
 <svg id="art" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <dialog id="big"></dialog>
@@ -393,5 +396,14 @@ loadK().then(load).then(d=>{C=d;L=chapters(own('lesen')??T.lesen);
  let m;try{m=sessionStorage.getItem('echo-msg');sessionStorage.removeItem('echo-msg')}catch{}if(m&&tab)$('own').querySelector('[role=status]').textContent=m;
 }).catch(()=>{$('atlas').textContent=$('panel').textContent='Die Inhalte konnten nicht geladen werden. Füge die Datei unter „Daten“ neu ein.'});
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+{
+// an installed app on the iPhone is resumed instead of reloaded, so it has to look for a new version itself
+const $=i=>document.getElementById(i),of=d=>d.querySelector('meta[name=version]')?.content,mine=of(document);let last=0;
+$('ver').textContent=mine;
+const look=async()=>{last=Date.now();const r=await fetch('./',{cache:'no-store'});if(!r.ok)throw Error();const v=of(new DOMParser().parseFromString(await r.text(),'text/html'));$('fresh').hidden=!v||v===mine;return $('fresh').hidden};
+$('fresh').querySelector('button').onclick=()=>location.reload();
+$('look').onclick=async()=>{$('found').textContent='Suche …';try{$('found').textContent=await look()?'Du hast die neueste Version.':''}catch{$('found').textContent='Keine Verbindung.'}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000)look().catch(()=>{})});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+}
 </script></body></html>

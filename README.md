@@ -70,3 +70,5 @@ Als ZIP: die .txt und die Medien in einer Datei, `video:` und `bild:` nennen dan
 Statt `video` geht auch `datei: https://...`. Fehlt beim erneuten Einfügen das Video, bleibt das gespeicherte erhalten.
 
 Lokal testen: `python3 -m http.server`, dann http://localhost:8000. Lernhilfe, kein Befundungswerkzeug, nicht fachärztlich geprüft.
+
+Bei jeder Änderung an `index.html` die Nummer in `<meta name="version">` erhöhen. Daran erkennt eine schon geöffnete App die neue Fassung.
