@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sono-Trainer</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -11,7 +11,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-header,main{max-width:1100px;margin:0 auto;padding:0 16px}
+header,main{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:12px}
 h1{font-size:24px;line-height:1.1;margin:0;flex:1 0 auto}
 h2{font-size:20px;margin:0 0 8px}
@@ -38,30 +38,39 @@ a{color:var(--acc)}
 .grid figure{margin:0}.grid video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}
 details{margin-top:6px}summary{cursor:pointer;min-height:32px}
 .probe{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start;margin:8px 0 24px}.probe svg{width:100%;height:auto}.probe p{margin:0 0 8px}
-@media(max-width:600px){#probe .probe,#panel .probe{grid-template-columns:minmax(0,1fr)}.probe svg{max-width:420px}}.zoom{padding:0;border:0;background:none;min-height:0;display:block;width:100%;cursor:zoom-in}.sk{display:block;border-radius:10px}figcaption .sk .lab{display:none}#big{padding:0;border:0;border-radius:12px;background:none;width:min(94vw,82vh);max-width:none}#big::backdrop{background:#000b}#big svg{width:100%;height:auto;cursor:zoom-out}
+@media(max-width:600px){#probe .probe,#panel .probe{grid-template-columns:minmax(0,1fr)}.probe svg{max-width:420px}}.zoom{padding:0;border:0;background:none;min-height:0;display:block;width:100%;cursor:zoom-in}.sk{display:block;border-radius:10px}figcaption .sk .lab{display:none}#big{padding:0;border:0;background:#000f;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto}#big::backdrop{background:none}#big[open]{display:grid}#big .pic{margin:auto;width:min(100vw,calc(82vh * 1.3))}#big .pic>*{display:block;width:100%;height:auto;cursor:zoom-in}#big.x2 .pic{width:min(220vw,2000px)}#big.x2 .pic>*{cursor:zoom-out}#big .shut{position:fixed;z-index:1;top:calc(10px + env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
 #probe section{max-width:860px}
 figcaption .probe{grid-template-columns:128px minmax(0,1fr);gap:10px;font-size:13px;margin:6px 0}figcaption .probe p{margin:0 0 4px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important}
 #q{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;width:100%}#q:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #atlas section>h2{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 #data section{max-width:720px;margin-bottom:24px}#data button:disabled{opacity:.4;cursor:default}#data textarea{width:100%;height:50vh;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
-#jump{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0006}
+#jump{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;width:44px;height:44px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0006}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px;margin-bottom:8px}.cats button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:56px}#atlas h3{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}
-#atlas .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}#big img{display:block;width:100%;max-height:90vh;object-fit:contain;background:#000;cursor:zoom-out}
+#atlas .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}
 #read>*{max-width:760px}#read>.cats,#read>.list{max-width:none}#read h3{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}#read section{padding-top:4px;margin-bottom:28px;scroll-margin-top:8px}#read section h2{margin-top:0}#read p{margin:0 0 10px}#read li{margin-bottom:6px}#read ul,#read ol{margin:0 0 12px;padding-left:22px}
-#read .toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 24px}#read .toc button{min-height:36px;padding:4px 10px;font-size:14px}
 #read .key{border-left:4px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 12px}
 #read .tab{overflow-x:auto;margin:0 0 12px}#atlas #up,#atlas #more{margin:0 8px 8px 0}.cats .mut{white-space:nowrap;flex:none}#read table{hyphens:auto;border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}#read th,#read td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
 #read .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:0 0 12px}#read figure{margin:0}#read .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}#read figcaption{font-size:13px;line-height:1.4}#read .test{background:var(--card);border-radius:8px;padding:8px 12px;margin:0 0 8px}#read .test p{margin:6px 0 4px}
-@media(max-width:480px){header button{padding:8px 7px;font-size:15px}header .row{gap:5px}}
+#read section h2 .mut{white-space:nowrap}#read .hits button{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}#read .hits .mut{white-space:normal}
+/* contents of a chapter: folded on a phone, a sticky column on a wide screen */
+#read .toc{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0 20px}#read .toc summary{font-weight:600;min-height:32px;align-content:center}#read .toc button{display:block;width:100%;text-align:left;border:0;background:none;min-height:40px;padding:6px 0}
+@media(min-width:900px){#read .chap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 40px;max-width:none}#read .toc{grid-column:2;grid-row:1;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}#read .text{grid-column:1;grid-row:1}}
+/* overview of the atlas: one fold per topic */
+#atlas .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px;align-items:start}.themes details{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--card)}.themes details[open]{grid-column:1/-1;background:none;padding-bottom:8px}.themes summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:6px 14px;font-weight:600}.themes summary::-webkit-details-marker{display:none}.themes summary .mut{font-weight:400;white-space:nowrap;flex:none}.themes summary{hyphens:auto}.themes .cats{margin:0;padding:0 8px}
+.fold>summary{color:var(--mut);font-size:14px}.fold{margin:0 0 12px}
+/* phone: tabs are a bar at the bottom, always in reach */
+@media(max-width:600px){header{gap:8px;padding-block:10px}h1{font-size:20px;flex:1 1 auto}#topic{flex:0 1 58%}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:4;gap:0;flex-wrap:nowrap;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}#nav button{flex:1 1 auto;padding:8px 4px;font-size:15px;border-color:transparent;background:none}#nav button[aria-pressed=true]{background:var(--ink)}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}#jump{bottom:calc(70px + env(safe-area-inset-bottom))!important}#ctl{flex-wrap:nowrap}#ctl button{flex:1 1 auto;padding:8px 6px;white-space:nowrap}}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header><h1>Sono-Trainer</h1>
-<div class="row"><button id="ta" aria-pressed="true">Atlas</button><button id="tr" aria-pressed="false">Lesen</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button><button id="td" aria-pressed="false">Daten</button></div>
+<div class="row" id="nav" role="group" aria-label="Bereiche"><button id="ta" aria-pressed="true">Atlas</button><button id="tr" aria-pressed="false">Lesen</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button><button id="td" aria-pressed="false">Daten</button></div>
 <select id="topic" aria-label="Thema"></select><input id="q" type="search" placeholder="Suchen, z. B. Tamponade, PLAX, LAE" aria-label="Inhalte durchsuchen" autocomplete="off"></header>
 <main>
 <div id="quiz" class="quiz" hidden>
 <div><div class="stage"><video id="vid" muted loop playsinline></video><button class="zoom" id="pic" aria-label="Bild vergrößern" hidden></button></div>
-<div class="row" id="ctl" style="margin-top:8px"><button id="play">Pause</button><button id="slow" aria-pressed="false">Halbe Geschwindigkeit</button><button id="back" aria-label="Ein Bild zurück">◀ Bild</button><button id="fwd" aria-label="Ein Bild vor">Bild ▶</button></div>
+<div class="row" id="ctl" style="margin-top:8px"><button id="play">Pause</button><button id="slow" aria-pressed="false" aria-label="Halbe Geschwindigkeit">½ Tempo</button><button id="back" aria-label="Ein Bild zurück">◀ Bild</button><button id="fwd" aria-label="Ein Bild vor">Bild ▶</button></div>
 <p class="mut" id="meta"></p></div>
 <div id="panel" aria-live="polite">Lade …</div>
 </div>
@@ -69,8 +78,8 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <div id="read" hidden></div>
 <div id="probe" hidden></div>
 <div id="data" hidden></div>
-<footer class="mut"><p id="stat"></p>
-<p>Lernhilfe, kein Befundungswerkzeug. Die Diagnosen stammen aus den Bildunterschriften, Fallberichten oder dem angegebenen Buch, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p>
+<footer class="mut"><p id="stat" hidden></p>
+<p>Lernhilfe, kein Befundungswerkzeug.</p><details class="fold"><summary>Herkunft und Prüfung der Inhalte</summary><p>Die Diagnosen stammen aus den Bildunterschriften, Fallberichten oder dem angegebenen Buch, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p></details>
 <div class="row"><button id="anew">Neue .zip oder .txt einfügen</button><button id="reset">Lernstand löschen</button></div></footer>
 </main>
 <button id="jump" aria-label="Nach unten springen" hidden>▼</button>
@@ -105,7 +114,7 @@ ${seg(0,'#39434f')}${[1,2,3,4,5,6].map(i=>seg(i,`url(#${id})`)).join('')}<path d
 <g class="lab" font-size="7" font-weight="600" text-anchor="middle" fill="#eaf2fb" stroke="#0d1728" stroke-width="2.200" paint-order="stroke" stroke-linejoin="round"><text x="14" y="41">rechts</text><text x="187" y="41">links</text>${[[48,101,2],[43,120,3],[38,140,4],[34,162,5]].map(q=>`<text x="${q[0]}" y="${q[1]}">${q[2]}. ICR</text>`).join('')}<text x="140" y="49">MCL</text><text x="168" y="49">VAL</text><text x="${n(lab[0])}" y="${n(lab[1])}" fill="#7df2b3">Marker</text></g></svg>`;
 }
 const probe=k=>`<div class="probe"><button class="zoom" aria-label="Skizze vergrößern">${sketch(k)}</button><div><p><b>Position:</b> ${h(P[k].pos)}</p><p><b>Marker:</b> ${h(P[k].mark)}</p><p><b>Führung:</b> ${h(P[k].lead)}</p></div></div>`;
-const probeNote='<p class="mut">Kardiologische Konvention (Bildschirmmarker rechts), nach Mitchell et al., ASE-Leitlinie TTE, J Am Soc Echocardiogr 2019. Sonografiert dein Gerät im Abdomen-/Notfallmodus (Bildschirmmarker links), erscheint das Bild gespiegelt. Die Skizze ist schematisch: türkis die Schallebene, grün der Marker, MCL Medioklavikularlinie, VAL vordere Axillarlinie.</p>';
+const probeNote='<details class="fold"><summary>Zur Ausrichtung von Bild und Skizze</summary><p class="mut">Kardiologische Konvention (Bildschirmmarker rechts), nach Mitchell et al., ASE-Leitlinie TTE, J Am Soc Echocardiogr 2019. Sonografiert dein Gerät im Abdomen-/Notfallmodus (Bildschirmmarker links), erscheint das Bild gespiegelt. Die Skizze ist schematisch: türkis die Schallebene, grün der Marker, MCL Medioklavikularlinie, VAL vordere Axillarlinie.</p></details>';
 function drawProbe(){$('probe').innerHTML=!Object.keys(P).length?'<p>Noch keine Inhalte. Füge unter „Daten“ deine Datei ein.</p>':'<p>Anlotung am Herzen.</p>'+probeNote+Object.keys(P).map(k=>`<section><h2>${h(V[k])}</h2>${probe(k)}</section>`).join('')}
 // the app is an empty shell, all content comes from the inserted .txt: "[id]" starts a block, then one "key: value" per line, "#" is a comment
 const V={},D={},P={},S={},VS={},B={},Z={},list=t=>(t||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -174,8 +183,8 @@ function ask(step){
   n++;if(ok)good++;
   st[cur.id]={b:ok?Math.min((st[cur.id]?.b??0)+1,5):0};save();
   if(!ok)queue.splice(Math.min(5,queue.length),0,cur);
-  box.insertAdjacentHTML('beforeend',`<p class="res ${ok?'ok':'no'}">${ok?'Richtig':'Falsch'}: ${h(D[right][0])}</p><button class="next">Weiter</button>${expl(cur)}`);
-  const nx=box.querySelector('.next');nx.onclick=next;nx.focus({preventScroll:true});stats();
+  box.insertAdjacentHTML('beforeend',`<p class="res ${ok?'ok':'no'}">${ok?'Richtig':'Falsch. Richtig ist'}: ${h(D[right][0])}</p><button class="next">Weiter</button>${expl(cur)}`);
+  const nx=box.querySelector('.next');nx.onclick=()=>{next();scrollTo(0,0)};nx.focus({preventScroll:true});stats();
  });
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}));
@@ -282,14 +291,14 @@ function drawRead(){
  const c=L[open];
  if(!c){
   const hits=q.length?L.flatMap((c,i)=>c.parts.map((p,j)=>({c,i,p,j}))).filter(({c,p})=>{const t=[c.name,p.name,...p.rows].join(' ').toLowerCase(),w=new Set(t.split(/[^a-z0-9äöüß]+/));return q.every(x=>x.length<4?w.has(x):t.includes(x))}):null;
-  R.innerHTML=hits?`<p role="status">${hits.length} Abschnitte</p><div class="cats">${hits.map(x=>`<button data-i="${x.i}" data-j="${x.j}"><span>${h(x.p.name)}</span><span class="mut">${h(x.c.name)}</span></button>`).join('')}</div>`
+  R.innerHTML=hits?`<p role="status">${hits.length} Abschnitte</p><div class="cats hits">${hits.map(x=>`<button data-i="${x.i}" data-j="${x.j}"><span>${h(x.p.name)}</span><span class="mut">${h(x.c.name)}</span></button>`).join('')}</div>`
    :[...new Set(L.map(c=>c.gruppe||'Organe'))].map(g=>`<h3>${h(g)}</h3><div class="cats">${L.map((c,i)=>(c.gruppe||'Organe')===g?`<button data-i="${i}" data-j="0"><span>${h(c.name)}</span><span class="mut">${c.parts.length} Abschnitte</span></button>`:'').join('')}</div>`).join('');
   R.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>show(+b.dataset.i,+b.dataset.j));return}
  const at=new Map((K?.items||[]).map((x,i)=>[x.id,i])),themes=list(c.thema).filter(t=>C.some(x=>!x.nur&&D[x.dx][1]===t));
  const nav=`<div class="row">${open?`<button data-i="${open-1}">← ${h(L[open-1].name)}</button>`:''}${L[open+1]?`<button data-i="${open+1}">${h(L[open+1].name)} →</button>`:''}</div>`;
  R.innerHTML=`<button id="all">← Alle Kapitel</button><h2 style="font-size:26px;margin:14px 0 4px">${h(c.name)}</h2><p class="mut">${c.quelle?h(c.quelle):`Eigene Zusammenfassung nach dem Buch, S. ${h(c.buch||'')}.${K?.quelle?' '+h(K.quelle)+'.':''} Neuere Leitlinien können abweichen.`}</p>
-<div class="toc">${c.parts.map((p,j)=>`<button data-to="${j}">${h(p.name)}</button>`).join('')}</div>`+c.parts.map((p,j)=>`<section data-p="${j}"><h2>${h(p.name)}${p.seite?` <span class="mut" style="font-weight:400">S. ${h(p.seite)}</span>`:''}</h2>${rowsHtml(p.rows)}${p.b.some(x=>at.has(x))?`<div class="pics">${p.b.filter(x=>at.has(x)).map(x=>{const i=at.get(x),y=K.items[i];return `<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${i}" alt="${h(y.titel)}"></button><figcaption>${y.text?`<details><summary>${h(y.titel)}</summary>${h(y.text)}</details>`:h(y.titel)}</figcaption></figure>`}).join('')}</div>`:''}${p.f.some(k=>C.some(x=>x.dx===k))?`<div class="row">${p.f.filter(k=>C.some(x=>x.dx===k)).map(k=>`<button data-f="${h(k)}" data-j="${j}">Atlas: ${h(D[k][0])}</button>`).join('')}</div>`:''}</section>`).join('')
-  +(themes.length?`<section><h2>Im Quiz üben</h2><div class="row">${themes.map(t=>`<button class="main" data-t="${h(t)}">Quiz: ${h(t)}</button>`).join('')}</div></section>`:'')+nav;
+<div class="chap"><details class="toc"${matchMedia('(min-width:900px)').matches?' open':''}><summary>Inhalt (${c.parts.length} Abschnitte)</summary>${c.parts.map((p,j)=>`<button data-to="${j}">${h(p.name)}</button>`).join('')}</details><div class="text">`+c.parts.map((p,j)=>`<section data-p="${j}"><h2>${h(p.name)}${p.seite?` <span class="mut" style="font-weight:400">S. ${h(p.seite)}</span>`:''}</h2>${rowsHtml(p.rows)}${p.b.some(x=>at.has(x))?`<div class="pics">${p.b.filter(x=>at.has(x)).map(x=>{const i=at.get(x),y=K.items[i];return `<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${i}" alt="${h(y.titel)}"></button><figcaption>${y.text?`<details><summary>${h(y.titel)}</summary>${h(y.text)}</details>`:h(y.titel)}</figcaption></figure>`}).join('')}</div>`:''}${p.f.some(k=>C.some(x=>x.dx===k))?`<div class="row">${p.f.filter(k=>C.some(x=>x.dx===k)).map(k=>`<button data-f="${h(k)}" data-j="${j}">Atlas: ${h(D[k][0])}</button>`).join('')}</div>`:''}</section>`).join('')
+  +(themes.length?`<section><h2>Im Quiz üben</h2><div class="row">${themes.map(t=>`<button class="main" data-t="${h(t)}">Quiz: ${h(t)}</button>`).join('')}</div></section>`:'')+nav+'</div></div>';
  $('all').onclick=()=>{open=null;drawRead();scrollTo(0,0)};
  R.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>R.querySelector(`[data-p="${b.dataset.to}"]`).scrollIntoView({behavior:'smooth'}));
  R.querySelectorAll('.row>[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i,0));
@@ -297,6 +306,7 @@ function drawRead(){
  R.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('topic').value=b.dataset.t;fill();next();mode('q');scrollTo(0,0)});
  R.querySelectorAll('img[data-i]').forEach(x=>lazy.observe(x));
 }
+let back=0;const unfolded=new Set(); // scroll position and open topics of the overview
 let sel=null; // no category chosen: the atlas is a short overview
 function drawAtlas(){
  io.disconnect();free();
@@ -306,11 +316,15 @@ function drawAtlas(){
  if(!g[sel]&&!mine.has(sel))sel=null;
  if(!q.length&&!sel){
   const themes=[...new Set(keys.map(k=>D[k][1]))];
-  $('atlas').innerHTML=themes.map(x=>`<h3>${h(x)}</h3><div class="cats">${keys.filter(k=>D[k][1]===x).map(k=>`<button data-k="${h(k)}"><span>${h(D[k][0])}</span><span class="mut">${g[k].length}</span></button>`).join('')}</div>`).join('')+(mine.size?`<h3>Eigene Bilder</h3><div class="cats">${[...mine].map(([id,x])=>`<button data-k="${h(id)}"><span>${h(x.name)}</span><span class="mut">${x.list.length}</span></button>`).join('')}</div>`:'')||'<p>Nichts in dieser Auswahl.</p>';
-  $('atlas').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;drawAtlas();scrollTo(0,0)});
+  // topics with loops are the heart, the others come from the book. A chosen topic is shown open
+  const loops=new Set(C.filter(c=>!c.bild).map(c=>D[c.dx][1])),fold=x=>{const ks=keys.filter(k=>D[k][1]===x);return `<details data-x="${h(x)}"${themes.length===1||unfolded.has(x)?' open':''}><summary><span>${h(x)}</span><span class="mut">${ks.length} ${ks.length===1?'Befund':'Befunde'}</span></summary><div class="cats">${ks.map(k=>`<button data-k="${h(k)}"><span>${h(D[k][0])}</span><span class="mut">${g[k].length}</span></button>`).join('')}</div></details>`};
+  const group=(name,xs)=>xs.length?`<h3>${name}</h3><div class="themes">${xs.map(fold).join('')}</div>`:'';
+  $('atlas').innerHTML=group('Herz',themes.filter(x=>loops.has(x)))+group('Organe',themes.filter(x=>!loops.has(x)))+(mine.size?`<h3>Weitere Bilder</h3><div class="themes"><details data-x=" "${unfolded.has(' ')?' open':''}><summary><span>Nach Buchkapitel</span><span class="mut">${mine.size} Kapitel</span></summary><div class="cats">${[...mine].map(([id,x])=>`<button data-k="${h(id)}"><span>${h(x.name)}</span><span class="mut">${x.list.length}</span></button>`).join('')}</div></details></div>`:'')||'<p>Nichts in dieser Auswahl.</p>';
+  $('atlas').querySelectorAll('[data-x]').forEach(d=>d.ontoggle=()=>unfolded[d.open?'add':'delete'](d.dataset.x));
+  $('atlas').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;back=scrollY;drawAtlas();scrollTo(0,0)});
   return}
  $('atlas').innerHTML=(q.length?keys:keys.filter(k=>k===sel)).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>c.bild?`<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${c.i}" alt="${h(c.title)}"></button><figcaption>${capK(c)}</figcaption></figure>`:`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption>${c.view?`<b>${h(V[c.view])}</b>${probe(c.view)}`:''}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')+[...mine].filter(([id])=>q.length||id===sel).map(([,x])=>figK(x)).join('')||'<p>Nichts in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length+[...mine.values()].reduce((a,x)=>a+x.list.length,0)} Treffer</p>`:'')+((q.length?hits:g[sel]||[]).some(c=>c.view)?probeNote:''));
- if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=from=null;drawAtlas();scrollTo(0,0)};
+ if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=from=null;drawAtlas();scrollTo(0,back)};
   const c=from||L.flatMap((c,i)=>c.parts.map((p,j)=>({i,j,p}))).find(x=>x.p.f.includes(sel));
   if(c){$('up').insertAdjacentHTML('afterend',`<button id="more">${from?'← Zurück zum Kapitel':'Nachlesen'}: ${h(L[c.i].name)}</button>`);$('more').onclick=()=>show(c.i,c.j)}}
  $('atlas').querySelectorAll('video[data-src]').forEach(v=>io.observe(v));$('atlas').querySelectorAll('[data-i]').forEach(x=>lazy.observe(x));
@@ -325,7 +339,7 @@ function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeich
 const bundle=async()=>(await Promise.all(Object.keys(FILES).filter(n=>(own(n)??T[n])!=null).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
 const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
- $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>${C.length||K?'Neue .zip oder .txt einfügen':'.zip oder .txt einfügen'}</h2>${C.length||K?`<p>Auf diesem Gerät: ${count()}, ${K?K.items.length:0} Bilder insgesamt</p>`:''}<div class="row"><button class="main" data-a="load">${C.length||K?'Neue Datei auswählen':'Datei auswählen'}</button><button data-a="paste">Aus Zwischenablage einfügen</button></div><p role="status"></p><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<div class="row">${C.length?'<button data-a="save">Texte herunterladen</button>':''}<button data-a="del">Alle Inhalte löschen</button></div>`:''}</section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>${C.length||K?'Neue .zip oder .txt einfügen':'.zip oder .txt einfügen'}</h2>${C.length||K?`<p>Auf diesem Gerät: ${count()}, ${K?K.items.length:0} Bilder insgesamt</p>`:''}<div class="row"><button class="main" data-a="load">${C.length||K?'Neue Datei auswählen':'Datei auswählen'}</button><button data-a="paste">Aus Zwischenablage einfügen</button></div><p role="status"></p><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<div class="row">${C.length?'<button data-a="save">Texte herunterladen</button>':''}<button data-a="del">Alle Inhalte löschen</button></div>`:''}</section>`+(C.length?'<details class="fold"><summary>Texte bearbeiten</summary><p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('')+(C.length?'</details>':'');
  const own1=$('own'),file1=own1.querySelector('input'),say=t=>{$('own').querySelector('[role=status]').textContent=t},on=(a,f)=>{const b=own1.querySelector(`[data-a=${a}]`);if(b)b.onclick=()=>f(b)};
  const take=async f=>{say('Lade …');let r;try{r=await insert(f)}catch(e){say('Nicht gespeichert. '+(e.name==='QuotaExceededError'?'Der Speicher im Browser reicht nicht.':e.name==='Error'?e.message:'Die Datei ist nicht lesbar oder der Browser lässt keinen Speicher zu.'));return}
   reopen(r)};
@@ -348,11 +362,11 @@ function drawData(){
   });
  });
 }
-function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('data').hidden=m!=='d';$('read').hidden=m!=='r';$('topic').hidden='pdr'.includes(m);$('q').hidden=m!=='a'&&m!=='r';
+function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a';$('probe').hidden=m!=='p';$('stat').hidden=m!=='q';$('anew').hidden=m==='d';$('q').placeholder=m==='r'?'In den Kapiteln suchen':'Suchen, z. B. Gallenstein, PLAX, LAE';$('data').hidden=m!=='d';$('read').hidden=m!=='r';$('topic').hidden='pdr'.includes(m);$('q').hidden=m!=='a'&&m!=='r';
  for(const x of 'qapdr')$('t'+x).ariaPressed=x===m;
  io.disconnect();free();$('atlas').innerHTML=$('read').innerHTML='';
  if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else if(m==='r')drawRead();else if(m==='p')drawProbe();else drawData()}}
-$('tq').onclick=()=>mode('q');$('tr').onclick=()=>{open=null;mode('r');scrollTo(0,0)};$('ta').onclick=()=>{sel=from=null;mode('a');scrollTo(0,0)};$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
+$('tq').onclick=()=>{mode('q');scrollTo(0,0)};$('tr').onclick=()=>{open=null;mode('r');scrollTo(0,0)};$('ta').onclick=()=>{sel=from=null;mode('a');scrollTo(0,0)};$('tp').onclick=()=>{mode('p');scrollTo(0,0)};$('td').onclick=()=>{mode('d');scrollTo(0,0)};
 // reachable from every tab: opens "Daten" and the file picker
 $('anew').onclick=()=>{mode('d');scrollTo(0,0);$('own').querySelector('input').click()};
 let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout($('read').hidden?drawAtlas:()=>{open=null;drawRead()},200)};
@@ -363,9 +377,11 @@ const step=d=>{const v=$('vid');v.pause();$('play').textContent='Abspielen';v.cu
 $('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
 let armed=false;$('reset').onclick=()=>{const b=$('reset');if(!armed){armed=true;b.textContent='Wirklich löschen?';setTimeout(()=>{armed=false;b.textContent='Lernstand löschen'},4000);return}armed=false;b.textContent='Lernstand löschen';st={};save();good=n=0;stats();fill()};
 addEventListener('keydown',e=>{if(atlas||e.target.id==='q'||e.ctrlKey||e.metaKey||!/^[1-4]$/.test(e.key))return;const o=[...$('panel').querySelectorAll('.opts')].pop();o?.children[e.key-1]?.click()});
-addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){$('big').innerHTML=z.innerHTML;$('big').showModal()}else if(e.target.closest('#big'))$('big').close()});
+addEventListener('click',e=>{const z=e.target.closest('.zoom');const big=$('big');if(z){big.className='';big.innerHTML=`<button class="shut">Schließen</button><div class="pic">${z.innerHTML}</div>`;big.showModal()}
+ // a tap on the picture enlarges it, a tap beside it closes
+ else if(e.target.closest('#big .pic')){big.classList.toggle('x2');if(big.className)big.scrollTo((big.scrollWidth-big.clientWidth)/2,(big.scrollHeight-big.clientHeight)/2)}else if(e.target.closest('#big'))big.close()});
 const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-80;
-const jumpShow=()=>$('jump').hidden=atEnd();
+const jumpShow=()=>$('jump').hidden=!atlas||atEnd();
 addEventListener('scroll',jumpShow,{passive:true});addEventListener('resize',jumpShow);new ResizeObserver(jumpShow).observe(document.body);
 // loops load lazily and change the page height, so aim at the end a second time
 $('jump').onclick=()=>{const go=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});go();setTimeout(go,400)};
