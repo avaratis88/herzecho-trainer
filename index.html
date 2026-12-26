@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Herzecho">
-<meta name="claude:search" content="Ein Quiz-Trainer für fokussierte transthorakale Echokardiographie mit bewegten Ultraschall-Loops aus frei lizenzierten Fallberichten. Man bestimmt Schnittebene und Befund, liest die Kriterien und wiederholt Fehler. Dazu ein Atlas zum Durchblättern.">
+<meta name="claude:search" content="Leere Hülle für einen Quiz-Trainer zur fokussierten transthorakalen Echokardiographie. Loops, Bilder und Texte fügt man als Textdatei ein, sie bleiben lokal im Browser.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#07090a);--ink:light-dark(#101416,#e8eeec);--mut:light-dark(#566268,#96a5a0);--line:light-dark(#d5dcdd,#263033);--card:light-dark(#f1f4f4,#12181a);--acc:light-dark(#0a7a45,#4be38f);--bad:light-dark(#b3261e,#ff7b70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -56,9 +56,9 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <div><div class="stage"><video id="vid" muted loop playsinline></video></div>
 <div class="row" style="margin-top:8px"><button id="play">Pause</button><button id="slow" aria-pressed="false">Halbe Geschwindigkeit</button><button id="back" aria-label="Ein Bild zurück">◀ Bild</button><button id="fwd" aria-label="Ein Bild vor">Bild ▶</button></div>
 <p class="mut" id="meta"></p></div>
-<div id="panel" aria-live="polite">Lade Loops …</div>
+<div id="panel" aria-live="polite">Lade …</div>
 </div>
-<div id="atlas">Lade Loops …</div>
+<div id="atlas">Lade …</div>
 <div id="probe" hidden></div>
 <div id="data" hidden></div>
 <footer class="mut"><p id="stat"></p>
@@ -66,7 +66,7 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <button id="reset">Lernstand löschen</button></footer>
 </main>
 <button id="jump" aria-label="Nach unten springen" hidden>▼</button>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33486a"/><stop offset="1" stop-color="#22314c"/></linearGradient><radialGradient id="tTrunk" cx=".5" cy=".45" r=".62"><stop offset="0" stop-color="#4a6288"/><stop offset=".7" stop-color="#374c6e"/><stop offset="1" stop-color="#2c3e5e" stop-opacity="0"/></radialGradient><linearGradient id="tBone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2ad89"/><stop offset=".4" stop-color="#f3e8d0"/><stop offset="1" stop-color="#bda682"/></linearGradient><linearGradient id="tVein" gradientUnits="userSpaceOnUse" x1="82" y1="0" x2="98" y2="0"><stop offset="0" stop-color="#3a5696"/><stop offset=".45" stop-color="#7c9ddb"/><stop offset="1" stop-color="#34508e"/></linearGradient><linearGradient id="tLiver" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#a5595a"/><stop offset="1" stop-color="#6f3436"/></linearGradient><radialGradient id="tRV" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#ee7880"/><stop offset="1" stop-color="#a92c40"/></radialGradient><radialGradient id="tLV" cx=".6" cy=".4" r=".8"><stop offset="0" stop-color="#d95263"/><stop offset="1" stop-color="#851d30"/></radialGradient><radialGradient id="tRA" cx=".35" cy=".4" r=".8"><stop offset="0" stop-color="#d0626f"/><stop offset="1" stop-color="#8d2538"/></radialGradient><symbol id="thorax" viewBox="0 0 200 250" overflow="visible"><path d="M84 0V30C84 42 78 47 66 50C46 55 26 58 14 68C4 77 -2 92 -6 112V250H206V112C202 92 196 77 186 68C174 58 154 55 134 50C122 47 116 42 116 30V0Z" fill="url(#tSkin)"/><path d="M22 84C24 110 16 132 16 158C16 190 22 214 24 250H176C178 214 184 190 184 158C184 132 176 110 178 84" fill="url(#tTrunk)" stroke="#8fa6c4" stroke-opacity=".35" stroke-width=".8"/><g fill="none" stroke="#9fb6d3" stroke-opacity=".3" stroke-width=".9" stroke-linecap="round"><path d="M86 34Q89 52 96 62M114 34Q111 52 104 62"/><path d="M28 124Q44 150 82 146M172 124Q156 150 118 146"/><path d="M22 92Q27 104 24 118M178 92Q173 104 176 118"/></g><g fill="#4a5f7e" opacity=".55"><rect x="94" y="36" width="12" height="9.5" rx="2.4"/><rect x="94" y="48" width="12" height="9.5" rx="2.4"/><rect x="94" y="60" width="12" height="9.5" rx="2.4"/><rect x="94" y="72" width="12" height="9.5" rx="2.4"/><rect x="94" y="84" width="12" height="9.5" rx="2.4"/><rect x="94" y="96" width="12" height="9.5" rx="2.4"/><rect x="94" y="108" width="12" height="9.5" rx="2.4"/><rect x="94" y="120" width="12" height="9.5" rx="2.4"/><rect x="94" y="132" width="12" height="9.5" rx="2.4"/><rect x="94" y="144" width="12" height="9.5" rx="2.4"/><rect x="94" y="156" width="12" height="9.5" rx="2.4"/><rect x="94" y="168" width="12" height="9.5" rx="2.4"/><rect x="94" y="180" width="12" height="9.5" rx="2.4"/><rect x="94" y="192" width="12" height="9.5" rx="2.4"/><rect x="94" y="204" width="12" height="9.5" rx="2.4"/><rect x="94" y="216" width="12" height="9.5" rx="2.4"/><rect x="94" y="228" width="12" height="9.5" rx="2.4"/><rect x="94" y="240" width="12" height="9.5" rx="2.4"/></g><g fill="none" stroke-linecap="round"><path d="M94 44C82 34 62 44 60 66M94 57C75.2 47 47.8 57 45 79M94 75C70.3 65 37.3 75 34 97M94 95C67.2 85 30.7 95 27 117M94 116C64.9 106 25.9 116 22 138M94 136C63.5 126 23 136 19 158M94 156C63.1 146 22.1 156 18 178M94 174C63.5 164 23 174 19 196M94 190C64.4 180 25 190 21 212M94 204C65.8 194 27.8 204 24 226M106 44C118 34 138 44 140 66M106 57C124.8 47 152.2 57 155 79M106 75C129.7 65 162.7 75 166 97M106 95C132.8 85 169.3 95 173 117M106 116C135.1 106 174.1 116 178 138M106 136C136.4 126 176.9 136 181 158M106 156C136.9 146 177.9 156 182 178M106 174C136.4 164 176.9 174 181 196M106 190C135.6 180 175.1 190 179 212M106 204C134.2 194 172.2 204 176 226" stroke="#1b2940" stroke-width="6.2" opacity=".5"/><path d="M94 44C82 34 62 44 60 66M94 57C75.2 47 47.8 57 45 79M94 75C70.3 65 37.3 75 34 97M94 95C67.2 85 30.7 95 27 117M94 116C64.9 106 25.9 116 22 138M94 136C63.5 126 23 136 19 158M94 156C63.1 146 22.1 156 18 178M94 174C63.5 164 23 174 19 196M94 190C64.4 180 25 190 21 212M94 204C65.8 194 27.8 204 24 226M106 44C118 34 138 44 140 66M106 57C124.8 47 152.2 57 155 79M106 75C129.7 65 162.7 75 166 97M106 95C132.8 85 169.3 95 173 117M106 116C135.1 106 174.1 116 178 138M106 136C136.4 126 176.9 136 181 158M106 156C136.9 146 177.9 156 182 178M106 174C136.4 164 176.9 174 181 196M106 190C135.6 180 175.1 190 179 212M106 204C134.2 194 172.2 204 176 226" stroke="#8394ad" stroke-width="4.8" opacity=".5"/></g><path d="M87 62C74 46 60 54 50 76C34 104 25 140 24 184C40 166 68 158 83 160Z" fill="#7fa3cf" opacity=".13"/><path d="M113 62C126 46 140 54 150 76C166 104 175 140 176 184C168 176 158 172 150 170C146 140 130 116 124 96Z" fill="#7fa3cf" opacity=".13"/><path d="M138 176C150 172 166 178 170 194C172 212 156 224 142 218C132 212 128 190 138 176Z" fill="#8d6a86" opacity=".4"/><path d="M101 252V166" stroke="#c23b4b" stroke-width="6.5" opacity=".45" transform="translate(6 0)"/><path d="M92 252C92 220 91 190 90 150" stroke="url(#tVein)" stroke-width="8.5" fill="none"/><path d="M20 200C20 174 38 161 62 160C86 159 108 166 134 172C130 182 116 190 102 194C80 201 54 212 30 222C23 218 20 210 20 200Z" fill="url(#tLiver)" stroke="#5c2a2c" stroke-width=".8" opacity=".78"/><path d="M97 166C96 176 97 186 99 194" stroke="#5c2a2c" stroke-width=".8" fill="none" opacity=".7"/><g fill="none" stroke-linecap="round"><path d="M87 116V72" stroke="url(#tVein)" stroke-width="9"/><path d="M88 78L74 60M89 76Q104 68 126 60" stroke="#4f6fb0" stroke-width="6"/><path d="M97 110C93 92 95 78 106 77C117 77 118 86 118 100" stroke="#7c1f30" stroke-width="12"/><path d="M97 110C93 92 95 78 106 77C117 77 118 86 118 100" stroke="#d8485a" stroke-width="10"/><path d="M99 75L95 58M105 73V56M111 74L117 58" stroke="#d8485a" stroke-width="4.4"/><path d="M108 116C108 104 112 96 121 91" stroke="#2c437c" stroke-width="12"/><path d="M108 116C108 104 112 96 121 91" stroke="#5f82c9" stroke-width="10"/></g><path d="M84 110C76 118 74 136 80 150C86 158 96 158 101 152L102 112C97 106 90 106 84 110Z" fill="url(#tRA)" stroke="#6b1420" stroke-width=".9"/><path d="M113 104C126 100 137 116 145 134C151 147 154 160 149 166C143 172 126 170 112 165Z" fill="url(#tLV)" stroke="#6b1420" stroke-width=".9"/><path d="M97 116C102 108 113 104 119 107C126 118 136 142 143 165C128 170 106 166 90 156C94 146 95 128 97 116Z" fill="url(#tRV)" stroke="#6b1420" stroke-width=".9"/><path d="M118 104C122 98 131 100 130 107C129 112 122 113 119 110Z" fill="#c9485a" stroke="#6b1420" stroke-width=".7"/><path d="M119 108C126 118 136 142 144 166M97 117C94 130 94 146 90 156M124 118Q133 122 138 131M130 132Q140 137 144 146M124 120Q116 126 112 136M131 136Q122 140 118 150M95 134Q104 136 108 144" fill="none" stroke="#ffd08a" stroke-width="1.1" stroke-linecap="round" opacity=".75"/><path d="M102 118Q112 114 118 122" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".18"/><g fill="none" stroke-linecap="round"><path d="M76 77C82.7 74.7 89.2 72.3 92 71M71 94C79.1 90.8 87 87 92 85M67 113C76.2 109.5 85.2 105.2 92 103M63 134C73.4 129.3 83.3 123.1 92 120M58 154C69.8 148.1 81.1 140 92 136M53 174C66.2 166.3 78.8 155.3 92 150M49 193C63.3 182.9 77 168 92 161M44 208Q53 202 59 186M37 221Q46 215 51 204M124 77C117.3 74.7 110.8 72.3 108 71M129 94C120.9 90.8 113 87 108 85M133 113C123.8 109.5 114.8 105.2 108 103M137 134C126.6 129.3 116.7 123.1 108 120M142 154C130.2 148.1 118.9 140 108 136M147 174C133.8 166.3 121.2 155.3 108 150M151 193C136.7 182.9 123 168 108 161M156 208Q147 202 141 186M163 221Q154 215 149 204" stroke="#22334d" stroke-width="6.6" opacity=".75"/><path d="M76 77C82.7 74.7 89.2 72.3 92 71M71 94C79.1 90.8 87 87 92 85M67 113C76.2 109.5 85.2 105.2 92 103M63 134C73.4 129.3 83.3 123.1 92 120M58 154C69.8 148.1 81.1 140 92 136M53 174C66.2 166.3 78.8 155.3 92 150M49 193C63.3 182.9 77 168 92 161M44 208Q53 202 59 186M37 221Q46 215 51 204M124 77C117.3 74.7 110.8 72.3 108 71M129 94C120.9 90.8 113 87 108 85M133 113C123.8 109.5 114.8 105.2 108 103M137 134C126.6 129.3 116.7 123.1 108 120M142 154C130.2 148.1 118.9 140 108 136M147 174C133.8 166.3 121.2 155.3 108 150M151 193C136.7 182.9 123 168 108 161M156 208Q147 202 141 186M163 221Q154 215 149 204" stroke="#a9c0d2" stroke-width="5.2"/><path d="M76 77C82.7 74.7 89.2 72.3 92 71M71 94C79.1 90.8 87 87 92 85M67 113C76.2 109.5 85.2 105.2 92 103M63 134C73.4 129.3 83.3 123.1 92 120M58 154C69.8 148.1 81.1 140 92 136M53 174C66.2 166.3 78.8 155.3 92 150M49 193C63.3 182.9 77 168 92 161M44 208Q53 202 59 186M37 221Q46 215 51 204M124 77C117.3 74.7 110.8 72.3 108 71M129 94C120.9 90.8 113 87 108 85M133 113C123.8 109.5 114.8 105.2 108 103M137 134C126.6 129.3 116.7 123.1 108 120M142 154C130.2 148.1 118.9 140 108 136M147 174C133.8 166.3 121.2 155.3 108 150M151 193C136.7 182.9 123 168 108 161M156 208Q147 202 141 186M163 221Q154 215 149 204" stroke="#d6e6f0" stroke-width="1.5" opacity=".6" transform="translate(0 -1.1)"/><path d="M60 66C61 75 68.8 80 76 77M45 79C46 90.2 59.3 97 71 94M34 97C35 108.8 52.1 116 67 113M27 117C28 129.3 46.8 137 63 134M22 138C23 149.8 41.8 157 58 154M19 158C20 169.8 37.7 177 53 174M18 178C19 189.2 35 196 49 193M19 196C20 206 32 212 44 208M21 212C22 220 28 224 37 221M24 226Q26 233 32 232M140 66C139 75 131.2 80 124 77M155 79C154 90.2 140.7 97 129 94M166 97C165 108.8 147.8 116 133 113M173 117C172 129.3 153.2 137 137 134M178 138C177 149.8 158.2 157 142 154M181 158C180 169.8 162.3 177 147 174M182 178C181 189.2 164.9 196 151 193M181 196C180 206 168 212 156 208M179 212C178 220 172 224 163 221M176 226Q174 233 168 232" stroke="#2a2a30" stroke-width="7.4" opacity=".8"/><path d="M60 66C61 75 68.8 80 76 77M45 79C46 90.2 59.3 97 71 94M34 97C35 108.8 52.1 116 67 113M27 117C28 129.3 46.8 137 63 134M22 138C23 149.8 41.8 157 58 154M19 158C20 169.8 37.7 177 53 174M18 178C19 189.2 35 196 49 193M19 196C20 206 32 212 44 208M21 212C22 220 28 224 37 221M24 226Q26 233 32 232M140 66C139 75 131.2 80 124 77M155 79C154 90.2 140.7 97 129 94M166 97C165 108.8 147.8 116 133 113M173 117C172 129.3 153.2 137 137 134M178 138C177 149.8 158.2 157 142 154M181 158C180 169.8 162.3 177 147 174M182 178C181 189.2 164.9 196 151 193M181 196C180 206 168 212 156 208M179 212C178 220 172 224 163 221M176 226Q174 233 168 232" stroke="#cdb997" stroke-width="6"/><path d="M60 66C61 75 68.8 80 76 77M45 79C46 90.2 59.3 97 71 94M34 97C35 108.8 52.1 116 67 113M27 117C28 129.3 46.8 137 63 134M22 138C23 149.8 41.8 157 58 154M19 158C20 169.8 37.7 177 53 174M18 178C19 189.2 35 196 49 193M19 196C20 206 32 212 44 208M21 212C22 220 28 224 37 221M24 226Q26 233 32 232M140 66C139 75 131.2 80 124 77M155 79C154 90.2 140.7 97 129 94M166 97C165 108.8 147.8 116 133 113M173 117C172 129.3 153.2 137 137 134M178 138C177 149.8 158.2 157 142 154M181 158C180 169.8 162.3 177 147 174M182 178C181 189.2 164.9 196 151 193M181 196C180 206 168 212 156 208M179 212C178 220 172 224 163 221M176 226Q174 233 168 232" stroke="#efe2c8" stroke-width="3" transform="translate(0 -.9)"/><path d="M60 66C61 75 68.8 80 76 77M45 79C46 90.2 59.3 97 71 94M34 97C35 108.8 52.1 116 67 113M27 117C28 129.3 46.8 137 63 134M22 138C23 149.8 41.8 157 58 154M19 158C20 169.8 37.7 177 53 174M18 178C19 189.2 35 196 49 193M19 196C20 206 32 212 44 208M21 212C22 220 28 224 37 221M24 226Q26 233 32 232M140 66C139 75 131.2 80 124 77M155 79C154 90.2 140.7 97 129 94M166 97C165 108.8 147.8 116 133 113M173 117C172 129.3 153.2 137 137 134M178 138C177 149.8 158.2 157 142 154M181 158C180 169.8 162.3 177 147 174M182 178C181 189.2 164.9 196 151 193M181 196C180 206 168 212 156 208M179 212C178 220 172 224 163 221M176 226Q174 233 168 232" stroke="#fffaf0" stroke-width="1" opacity=".7" transform="translate(0 -1.7)"/></g><g stroke="#3a3530" stroke-width=".9" stroke-linejoin="round"><path d="M96 168Q95 176 99 182Q100 184 101 182Q105 176 104 168Z" fill="#a9c0d2"/><path d="M92 86C91 100 90 118 90.500 134C91 148 92 160 95 168H105C108 160 109 148 109.500 134C110 118 109 100 108 86Z" fill="url(#tBone)"/><path d="M84 64Q90 60 93 63Q100 67 107 63Q110 60 116 64Q114 74 108.500 85H91.500Q86 74 84 64Z" fill="url(#tBone)"/></g><path d="M91.500 85.500H108.500M92 103H108M91 120H109M91 136H109M92 150H108" stroke="#7a6a50" stroke-width=".8" opacity=".6"/><circle cx="16" cy="70" r="9.500" fill="#6c81a0" stroke="#22334d" stroke-width=".8" opacity=".6"/><g fill="none" stroke-linecap="round"><path d="M89 64C76 56 66 62 52 58S34 49 22 56" stroke="#2a2a30" stroke-width="8"/><path d="M89 64C76 56 66 62 52 58S34 49 22 56" stroke="#cdb997" stroke-width="6.600"/><path d="M89 64C76 56 66 62 52 58S34 49 22 56" stroke="#f5ead3" stroke-width="2.600" transform="translate(0 -1.200)"/></g><circle cx="184" cy="70" r="9.500" fill="#6c81a0" stroke="#22334d" stroke-width=".8" opacity=".6"/><g fill="none" stroke-linecap="round"><path d="M111 64C124 56 134 62 148 58S166 49 178 56" stroke="#2a2a30" stroke-width="8"/><path d="M111 64C124 56 134 62 148 58S166 49 178 56" stroke="#cdb997" stroke-width="6.600"/><path d="M111 64C124 56 134 62 148 58S166 49 178 56" stroke="#f5ead3" stroke-width="2.600" transform="translate(0 -1.200)"/></g></symbol></defs></svg>
+<svg id="art" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <dialog id="big"></dialog>
 <script>
 {
@@ -98,21 +98,26 @@ ${seg(0,'#39434f')}${[1,2,3,4,5,6].map(i=>seg(i,`url(#${id})`)).join('')}<path d
 }
 const probe=k=>`<div class="probe"><button class="zoom" aria-label="Skizze vergrößern">${sketch(k)}</button><div><p><b>Position:</b> ${h(P[k].pos)}</p><p><b>Marker:</b> ${h(P[k].mark)}</p><p><b>Führung:</b> ${h(P[k].lead)}</p></div></div>`;
 const probeNote='<p class="mut">Kardiologische Konvention (Bildschirmmarker rechts), nach Mitchell et al., ASE-Leitlinie TTE, J Am Soc Echocardiogr 2019. Sonografiert dein Gerät im Abdomen-/Notfallmodus (Bildschirmmarker links), erscheint das Bild gespiegelt. Die Skizze ist schematisch: türkis die Schallebene, grün der Marker, MCL Medioklavikularlinie, VAL vordere Axillarlinie.</p>';
-function drawProbe(){$('probe').innerHTML=probeNote+Object.keys(P).map(k=>`<section><h2>${h(V[k])}</h2>${probe(k)}</section>`).join('')}
-// content lives in inhalt/*.txt: "[id]" starts a block, then one "key: value" per line, "#" is a comment
+function drawProbe(){$('probe').innerHTML=!Object.keys(P).length?'<p>Noch keine Inhalte. Füge unter „Daten“ deine .txt ein.</p>':probeNote+Object.keys(P).map(k=>`<section><h2>${h(V[k])}</h2>${probe(k)}</section>`).join('')}
+// the app is an empty shell, all content comes from the inserted .txt: "[id]" starts a block, then one "key: value" per line, "#" is a comment
 const V={},D={},P={},S={},VS={};
 function parse(t){const out=[];let o;for(const raw of t.split('\n')){const l=raw.trim();if(!l||l[0]==='#')continue;const m=l.match(/^\[(.+)\]$/);if(m){out.push(o={id:m[1]});continue}const i=l.indexOf(':');if(o&&i>0)o[l.slice(0,i).trim()]=l.slice(i+1).trim()}return out}
-// an own version saved under "Daten" replaces the file from the server, in this browser only
+// an own version saved under "Daten" replaces the inserted text, in this browser only
 const own=n=>{try{return localStorage.getItem('echo-data-'+n)}catch{return null}};
-const raw=async n=>own(n)??fetch('inhalt/'+n+'.txt',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(n);return r.text()});
+const FILENAMES=['befunde','schnitte','loops'];
+const raw=async n=>{const t=own(n)??T[n];if(t==null)throw Error(n);return t};
 const txt=n=>raw(n).then(parse);
+let T={},VID={};
 async function load(){
- const [b,s,l]=await Promise.all(['befunde','schnitte','loops'].map(txt));
+ if(!FILENAMES.every(n=>(own(n)??T[n])!=null))return [];
+ const art=parse(T.zeichnung||'')[0]?.svg||'';if(!/<script|<foreignobject|\son\w+\s*=|javascript:/i.test(art))$('art').innerHTML=art;
+ const [b,s,l]=await Promise.all(FILENAMES.map(txt));
  for(const d of b){D[d.id]=[d.name,d.thema,d.kriterien,d.quelle,(d.falsch||'').split(',').map(x=>x.trim()).filter(Boolean)];S[d.id]=d.suche||''}
  for(const p of s){V[p.id]=p.name;VS[p.id]=p.suche||'';P[p.id]={s:p.skizze.split(',').map(Number),pos:p.position,mark:p.marker||'',lead:p.fuehrung||''}}
  D.fehlt=['Unbekannter Befund','Sonstiges','','',[]];
- // a typo in loops.txt drops that loop instead of breaking the page
- return l.filter(c=>V[c.schnitt]&&P[c.schnitt]).map(c=>({id:c.id,f:c.datei,view:c.schnitt,dx:D[c.befund]?c.befund:'fehlt',m:c.markiert==='ja',note:c.notiz||'',cap:c.bildunterschrift||'',title:c.titel||'',au:c.autor||'',cit:c.zitat||'',lic:c.lizenz||'',licurl:c.lizenzurl||'',pmc:c.pmc||''}));
+ // a typo or a missing video drops that loop instead of breaking the page
+ for(const c of l)c.f=VID[c.id]?URL.createObjectURL(VID[c.id]):/^https:/.test(c.datei)?c.datei:'';
+ return l.filter(c=>c.f&&V[c.schnitt]&&P[c.schnitt]).map(c=>({id:c.id,f:c.f,view:c.schnitt,dx:D[c.befund]?c.befund:'fehlt',m:c.markiert==='ja',note:c.notiz||'',cap:c.bildunterschrift||'',title:c.titel||'',au:c.autor||'',cit:c.zitat||'',lic:c.lizenz||'',licurl:c.lizenzurl||'',pmc:c.pmc||''}));
 }
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -157,28 +162,38 @@ const hay=c=>[D[c.dx][0],D[c.dx][1],D[c.dx][2],V[c.view],VS[c.view],S[c.dx],c.no
 // short terms (as, mi, ef) must match a whole word
 // English captions and titles would turn "as" into noise, so short terms skip them
 const match=(c,q)=>{const t=hay(c),w=new Set(hay({...c,cap:'',title:''}).split(/[^a-z0-9äöüß]+/));return q.every(x=>x.length<4?w.has(x):t.includes(x))};
-// own pictures: section "#=== bilder.txt" of the inserted file, one block per picture with "bild: data:image/…". Kept in IndexedDB, never uploaded
+// the inserted file has sections "#=== name.txt". Pictures ("bild:") and loops ("video:") are embedded as data: lines. Kept in IndexedDB, never uploaded
 let K=null,urls=[];
 const db=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('echo-bilder',1);o.onupgradeneeded=()=>o.result.createObjectStore('satz');o.onerror=()=>no(o.error);
  o.onsuccess=()=>{const t=o.result.transaction('satz',mode),q=f(t.objectStore('satz')),end=g=>()=>{o.result.close();g()};t.oncomplete=end(()=>ok(q.result));t.onabort=end(()=>no(t.error))}});
-const loadK=async()=>{try{K=await db('readonly',z=>z.get(1))||null}catch{K=null}};
-const picture=s=>{const m=s.match(/^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/);if(!m)return null;try{return new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})}catch{return null}};
+const loadK=async()=>{try{[K,T,VID]=[await db('readonly',z=>z.get(1))||null,await db('readonly',z=>z.get('texte'))||{},await db('readonly',z=>z.get('videos'))||{}]}catch{}};
+const media=s=>{const m=s.match(/^data:(image\/(?:jpeg|png|webp|gif)|video\/mp4);base64,(.+)$/);if(!m)return null;try{return new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})}catch{return null}};
 // reads line by line, because a file full of pictures is too large for one string on a phone
 async function insert(file){
- const set={quelle:'',items:[]},text={};let sec='',rest='',o=null,bad=0;
+ const set={quelle:'',items:[]},text={},vids={};let sec='',rest='',o=null,bad=0,id='';
  const done=()=>{if(!o)return;if(o.id==='quelle')set.quelle=o.name||'';else if(o.blob)set.items.push({blob:o.blob,titel:o.titel||o.id,kapitel:o.kapitel||'Ohne Kapitel',seite:o.seite||'',text:o.text||'',suche:o.suche||''});else bad++;o=null};
  const line=raw=>{const l=raw.replace(/\r$/,''),m=l.match(/^\uFEFF?#=== (\w+)\.txt *$/);
-  if(m){done();sec=m[1];if(sec!=='bilder')text[sec]=[l.replace('\uFEFF','')];return}
-  if(sec!=='bilder'){if(sec)text[sec].push(l);return}
+  if(m){done();sec=m[1];if(sec!=='bilder')text[sec]=[];return}
+  if(!sec)return;
+  if(sec!=='bilder'){const b=l.match(/^\s*\[(.+)\]\s*$/),v=sec==='loops'&&l.match(/^\s*video:\s*(data:.*?)\s*$/);if(b)id=b[1];if(v){const x=media(v[1]);if(x)vids[id]=x;else bad++}else text[sec].push(l);return}
   const t=l.trim(),b=t.match(/^\[(.+)\]$/),i=t.indexOf(':');
-  if(!t||t[0]==='#')return;if(b){done();o={id:b[1]}}else if(o&&i>0){const k=t.slice(0,i).trim(),v=t.slice(i+1).trim();if(k==='bild')o.blob=picture(v);else o[k]=v}};
+  if(!t||t[0]==='#')return;if(b){done();o={id:b[1]}}else if(o&&i>0){const k=t.slice(0,i).trim(),v=t.slice(i+1).trim();if(k==='bild')o.blob=media(v);else o[k]=v}};
  const rd=file.stream().getReader(),dec=new TextDecoder();
  for(;;){const {done:end,value}=await rd.read();const a=(rest+dec.decode(value,{stream:!end})).split('\n');rest=a.pop();a.forEach(line);if(end)break}
  line(rest);done();
  if(sec==='')throw Error('Keine Inhalte gefunden. Die Datei muss Zeilen wie „#=== bilder.txt“ enthalten.');
- if(bad&&!set.items.length)throw Error('Kein Bild in der Datei ist lesbar.');
- if(set.items.length){navigator.storage?.persist?.().catch(()=>{});await db('readwrite',z=>z.put(set,1));await loadK()}
- return {text:Object.values(text).map(x=>x.join('\n')).join('\n'),n:set.items.length,bad}}
+ if(bad&&!set.items.length&&!Object.keys(vids).length)throw Error('Kein Bild oder Video in der Datei ist lesbar.');
+ const texts={...T};for(const n in text)texts[n]=text[n].join('\n').trim()+'\n';
+ if(FILENAMES.some(n=>text[n])){
+  const miss=FILENAMES.filter(n=>!texts[n]);if(miss.length)throw Error('Es fehlt: '+miss.map(n=>'#=== '+n+'.txt').join(', ')+'.');
+  for(const n of FILENAMES)if(text[n]){const e=check(n,texts[n]);if(e)throw Error(`${n}.txt: ${e}`)}}
+ // a text without videos keeps the videos that are already stored
+ const videos={};for(const o of parse(texts.loops||'')){const v=vids[o.id]||VID[o.id];if(v)videos[o.id]=v}
+ navigator.storage?.persist?.().catch(()=>{});
+ await db('readwrite',z=>{if(set.items.length)z.put(set,1);z.put(videos,'videos');return z.put(texts,'texte')});
+ for(const n in text)try{localStorage.removeItem('echo-data-'+n)}catch{}
+ const got=[];if(text.loops)got.push(Object.keys(videos).length+' Loops');if(set.items.length)got.push(set.items.length+' Bilder');
+ return 'Gespeichert: '+(got.join(', ')||'Texte')+'.'+(bad?` Nicht lesbar: ${bad}.`:'')}
 const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target,u=URL.createObjectURL(K.items[x.dataset.i].blob);lazy.unobserve(x);urls.push(u);x.src=u}),{rootMargin:'400px'});
 const free=()=>{lazy.disconnect();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};
 // own pictures of the current view, grouped by chapter
@@ -205,30 +220,26 @@ function drawAtlas(){
  if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=null;drawAtlas();scrollTo(0,0)}}
  $('atlas').querySelectorAll('video[data-src]').forEach(v=>io.observe(v));$('atlas').querySelectorAll('[data-i]').forEach(x=>lazy.observe(x));
 }
-const FILES={loops:['Loops',['datei','schnitt']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
+const FILES={loops:['Loops',['schnitt']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
 function check(n,t){const x=parse(t);if(!x.length)return 'Keine Blöcke „[id]“ gefunden.';
  for(const o of x){const miss=FILES[n][1].filter(k=>!o[k]);if(miss.length)return `[${o.id}]: es fehlt ${miss.join(', ')}.`;const z=n==='schnitte'?o.skizze.split(',').map(x=>x.trim()&&isFinite(x)):[];if(n==='schnitte'&&(![3,5].includes(z.length)||z.includes(false)||z.includes('')))return `[${o.id}]: skizze braucht drei oder fünf Zahlen.`}
  if(n==='loops'&&Object.keys(V).length&&!x.some(o=>V[o.schnitt]))return 'Kein Loop hat einen bekannten Schnitt.';return ''}
-const reopen=()=>{try{sessionStorage.setItem('echo-tab','d')}catch{}location.reload()};
+const reopen=(m='')=>{try{sessionStorage.setItem('echo-tab','d');sessionStorage.setItem('echo-msg',m)}catch{}location.reload()};
 function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeichert. '+e;return}try{localStorage.setItem('echo-data-'+n,t)}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
 // all three files in one, each one introduced by "#=== name.txt" (a comment to the parser)
 const bundle=async()=>(await Promise.all(Object.keys(FILES).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
-function storeAll(t,msg){const part=t.replace(/\r/g,'').split(/^#=== (\w+)\.txt *$/m),got={};for(let i=1;i<part.length;i+=2)got[part[i]]=part[i+1].replace(/^\n/,'');
- const names=Object.keys(FILES),miss=names.filter(n=>!got[n]);if(miss.length){msg.textContent='Nicht gespeichert. Es fehlt: '+miss.map(n=>'#=== '+n+'.txt').join(', ');return}
- for(const n of names){const e=check(n,got[n]);if(e){msg.textContent=`Nicht gespeichert. ${n}.txt: ${e}`;return}}
- try{for(const n of names)localStorage.setItem('echo-data-'+n,got[n])}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
 const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
- $('data').innerHTML='<p>Änderungen gelten nur in diesem Browser auf diesem Gerät. Das Original auf dem Server bleibt, wie es ist. Löschst du die Browserdaten, sind sie weg, also sichere sie mit „Herunterladen“. Neue Videos lassen sich hier nicht hochladen; <code>datei:</code> muss auf ein Video auf dem Server oder eine https-Adresse zeigen.</p>'+`<section id="own"><h2>.txt einfügen</h2><p class="mut">Datei mit Texten oder eigenen Bildern auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Eigene Bilder stehen danach unten im Atlas und in der Suche.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button><button data-a="save">Texte herunterladen</button></div><input type="file" accept=".txt,text/plain" hidden>${K?`<p>${K.items.length} eigene Bilder gespeichert</p><button data-a="del">Eigene Bilder löschen</button>`:''}<p role="status"></p></section>`+Object.entries(FILES).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Original':'Eigene Version'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Eigene Version löschen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .txt-Datei.</p>')+`<section id="own"><h2>.txt einfügen</h2><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button>${C.length?'<button data-a="save">Texte herunterladen</button>':''}</div><input type="file" accept=".txt,text/plain" hidden>${C.length||K?`<p>Auf diesem Gerät: ${C.length} Loops, ${K?K.items.length:0} Bilder</p><button data-a="del">Alle Inhalte löschen</button>`:''}<p role="status"></p></section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
  const own1=$('own'),file1=own1.querySelector('input'),say=t=>{$('own').querySelector('[role=status]').textContent=t},on=(a,f)=>{const b=own1.querySelector(`[data-a=${a}]`);if(b)b.onclick=()=>f(b)};
  const take=async f=>{say('Lade …');let r;try{r=await insert(f)}catch(e){say('Nicht gespeichert. '+(e.name==='QuotaExceededError'?'Der Speicher im Browser reicht nicht.':e.name==='Error'?e.message:'Die Datei ist nicht lesbar oder der Browser lässt keinen Speicher zu.'));return}
-  drawData();say(r.n?`${r.n} Bilder gespeichert.`+(r.bad?` Nicht lesbar: ${r.bad}.`:''):'');if(r.text)storeAll(r.text,$('own').querySelector('[role=status]'))};
+  reopen(r)};
  file1.onchange=()=>{const f=file1.files[0];if(f)take(f);file1.value=''};
  on('load',()=>file1.click());
  on('paste',async()=>{let t;try{t=await navigator.clipboard.readText()}catch{say('Kein Zugriff auf die Zwischenablage. Nimm „Datei auswählen“.');return}take(new Blob([t]))});
  on('save',async()=>{try{download('sono-inhalte.txt',await bundle())}catch{say('Datei nicht erreichbar.')}});
- let sure=false;on('del',async b=>{if(!sure){sure=true;b.textContent='Wirklich löschen?';setTimeout(()=>{sure=false;b.textContent='Eigene Bilder löschen'},4000);return}
-  try{await db('readwrite',z=>z.delete(1))}catch{say('Löschen hat nicht geklappt.');return}await loadK();drawData();say('Eigene Bilder gelöscht.')});
+ let sure=false;on('del',async b=>{if(!sure){sure=true;b.textContent='Wirklich löschen?';setTimeout(()=>{sure=false;b.textContent='Alle Inhalte löschen'},4000);return}
+  try{await db('readwrite',z=>z.clear());for(const n in FILES)localStorage.removeItem('echo-data-'+n)}catch{say('Löschen hat nicht geklappt.');return}reopen('Alle Inhalte gelöscht.')});
  $('data').querySelectorAll('section[data-n]').forEach(s=>{
   const n=s.dataset.n,msg=s.querySelector('[role=status]'),file=s.querySelector('input');
   const get=()=>raw(n).catch(()=>{msg.textContent='Datei nicht erreichbar.';throw Error(n)});
@@ -237,7 +248,7 @@ function drawData(){
   s.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
    if(a==='load')file.click();
    else if(a==='save')download(n+'.txt',await get());
-   else if(a==='orig'){if(!armed){armed=true;b.textContent='Wirklich löschen?';setTimeout(()=>{armed=false;b.textContent='Eigene Version löschen'},4000);return}localStorage.removeItem('echo-data-'+n);reopen()}
+   else if(a==='orig'){if(!armed){armed=true;b.textContent='Wirklich verwerfen?';setTimeout(()=>{armed=false;b.textContent='Änderung verwerfen'},4000);return}localStorage.removeItem('echo-data-'+n);reopen()}
    else{const text=await get(),box=s.querySelector('.ed');box.innerHTML='<textarea spellcheck="false" aria-label="Inhalt"></textarea><button>Speichern</button>';const ta=box.querySelector('textarea');ta.value=text;box.querySelector('button').onclick=()=>store(n,ta.value,msg)}
   });
  });
@@ -261,12 +272,13 @@ const jumpShow=()=>$('jump').hidden=atEnd();
 addEventListener('scroll',jumpShow,{passive:true});addEventListener('resize',jumpShow);new ResizeObserver(jumpShow).observe(document.body);
 // loops load lazily and change the page height, so aim at the end a second time
 $('jump').onclick=()=>{const go=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});go();setTimeout(go,400)};
-Promise.all([load(),loadK()]).then(([d])=>{C=d;
+loadK().then(load).then(d=>{C=d;
  const t=[...new Set(C.map(c=>D[c.dx][1]))];
- $('topic').innerHTML=`<option value="all">Alle Themen</option>${t.map(x=>`<option>${x}</option>`).join('')}<option value="wrong">Nur meine Fehler</option>`;
+ $('topic').innerHTML=`<option value="all">Alle Themen</option>${t.map(x=>`<option>${h(x)}</option>`).join('')}<option value="wrong">Nur meine Fehler</option>`;
  fill();next();stats();drawAtlas();
- let tab;try{tab=sessionStorage.getItem('echo-tab');sessionStorage.removeItem('echo-tab')}catch{}if(tab)mode(tab);
-}).catch(()=>{$('atlas').textContent=$('panel').textContent='Die Loops konnten nicht geladen werden. Bitte neu laden. Hast du eigene Daten gespeichert, lösche sie unter „Daten“.'});
+ let tab;try{tab=sessionStorage.getItem('echo-tab');sessionStorage.removeItem('echo-tab')}catch{}if(tab||!C.length&&!K)mode(tab||'d');
+ let m;try{m=sessionStorage.getItem('echo-msg');sessionStorage.removeItem('echo-msg')}catch{}if(m&&tab)$('own').querySelector('[role=status]').textContent=m;
+}).catch(()=>{$('atlas').textContent=$('panel').textContent='Die Inhalte konnten nicht geladen werden. Füge die .txt unter „Daten“ neu ein.'});
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

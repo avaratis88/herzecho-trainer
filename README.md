@@ -1,35 +1,47 @@
 # Herzecho-Trainer
 
-`index.html` ist die App, die Inhalte liegen als Text in `inhalt/`, die Loops in `v/`.
+Leere App-Hülle. Loops, Bilder, Zeichnungen und Texte liegen nicht im Repo, sondern werden in der App unter „Daten“, „.txt einfügen“ aus einer Textdatei geladen. Sie bleiben im Browser (IndexedDB) und werden nicht hochgeladen. `sw.js` macht die App offline nutzbar.
 
-- `inhalt/befunde.txt`: Befunde, Kriterien, Quellen, falsche Antworten, Suchbegriffe
-- `inhalt/schnitte.txt`: Schnitte und Anlotung
-- `inhalt/loops.txt`: ein Block pro Video, inkl. Urheber und Lizenz
-
-In der App unter „Daten“ lassen sich die drei Dateien bearbeiten, laden und herunterladen. Das gilt nur im jeweiligen Browser.
-
-## Eigene Bilder
-
-Unter „Daten“, „.txt einfügen“ lässt sich eine Textdatei mit eigenen Bildern auswählen. Sie bleibt im Browser (IndexedDB), wird nicht hochgeladen und gehört nicht in dieses Repo. Aufbau:
+Aufbau der Datei, jeder Abschnitt darf fehlen und ersetzt beim Einfügen den alten (beim ersten Mal gehören `befunde`, `schnitte` und `loops` zusammen):
 
 ```
+#=== zeichnung.txt
+[thorax]
+svg: <defs>...</defs>
+
+#=== befunde.txt
+[normal]
+name: ...
+thema: ...
+kriterien: ...
+quelle: ...
+falsch: kürzel, kürzel, kürzel
+
+#=== schnitte.txt
+[plax]
+name: ...
+skizze: x, y, Marker-Uhrzeit, Strahl-Uhrzeit, Kippung
+position: ...
+
+#=== loops.txt
+[loop_1]
+schnitt: plax
+befund: normal
+autor: ...
+lizenz: ...
+video: data:video/mp4;base64,...
+
 #=== bilder.txt
 [quelle]
 name: Autor, Titel, Jahr
-
 [bild_1]
-titel: Pleuraerguss
-kapitel: Thorax
+titel: ...
+kapitel: ...
 seite: 12
-text: Bildunterschrift
-suche: weitere Suchbegriffe
+text: ...
 bild: data:image/webp;base64,...
 ```
 
-Pflicht ist nur `bild` (jpeg, png, webp oder gif). Dieselbe Datei darf auch die Abschnitte `#=== loops.txt`, `#=== befunde.txt` und `#=== schnitte.txt` enthalten, dann alle drei.
+Statt `video` geht auch `datei: https://...`. Fehlt beim erneuten Einfügen das Video, bleibt das gespeicherte erhalten.
 
-`sw.js` hält App und Texte offline bereit, die Loops in `v/` brauchen Netz.
-
-Lokal testen: `python3 -m http.server`, dann http://localhost:8000 (per Doppelklick geöffnet lädt der Browser die Textdateien nicht).
-
-Die Videos stehen unter den je Loop genannten Creative-Commons-Lizenzen (teils nur nicht-kommerziell) und sind gekürzt, teils zugeschnitten oder geschwärzt (Namen, IDs, Daten) und neu komprimiert. Urheber, Quelle, Lizenz und Änderungen je Video: [CREDITS.md](CREDITS.md). Lernhilfe, kein Befundungswerkzeug, nicht fachärztlich geprüft.
+Lokal testen: `python3 -m http.server`, dann http://localhost:8000. Lernhilfe, kein Befundungswerkzeug, nicht fachärztlich geprüft.

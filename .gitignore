@@ -1,1 +1,5 @@
-sono-buchbilder.txt
+# Inhalte gehören nicht ins Repo
+*.txt
+*.mp4
+v/
+inhalt/
