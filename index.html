@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Herzecho-Trainer</title>
+<title>Sono-Trainer</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Herzecho">
-<meta name="claude:search" content="Leere Hülle für einen Quiz-Trainer zur fokussierten transthorakalen Echokardiographie. Loops, Bilder und Texte fügt man als Textdatei ein, sie bleiben lokal im Browser.">
+<meta name="apple-mobile-web-app-title" content="Sono">
+<meta name="claude:search" content="Leere Hülle für einen Quiz-Trainer zur Sonografie und fokussierten Echokardiographie. Loops, Bilder und Texte fügt man als Textdatei ein, sie bleiben lokal im Browser.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#07090a);--ink:light-dark(#101416,#e8eeec);--mut:light-dark(#566268,#96a5a0);--line:light-dark(#d5dcdd,#263033);--card:light-dark(#f1f4f4,#12181a);--acc:light-dark(#0a7a45,#4be38f);--bad:light-dark(#b3261e,#ff7b70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -23,6 +23,7 @@ button:disabled{cursor:default}
 .quiz{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
 @media(max-width:820px){.quiz{grid-template-columns:minmax(0,1fr)}}
 .stage{background:#000;border-radius:10px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.stage .zoom{cursor:zoom-in}.stage .zoom img{display:block;width:100%;max-height:70vh;object-fit:contain}
 .stage video{width:100%;height:auto;aspect-ratio:4/3;max-height:70vh;object-fit:contain;display:block}
 .opts{display:grid;gap:8px;margin-bottom:16px}
 .opts button{text-align:left}
@@ -48,13 +49,13 @@ figcaption .probe{grid-template-columns:128px minmax(0,1fr);gap:10px;font-size:1
 #atlas .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}#big img{display:block;width:100%;max-height:90vh;object-fit:contain;background:#000;cursor:zoom-out}
 footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
-<header><h1>Herzecho-Trainer</h1>
+<header><h1>Sono-Trainer</h1>
 <div class="row"><button id="ta" aria-pressed="true">Atlas</button><button id="tq" aria-pressed="false">Quiz</button><button id="tp" aria-pressed="false">Anlotung</button><button id="td" aria-pressed="false">Daten</button></div>
-<select id="topic" aria-label="Thema"></select><input id="q" type="search" placeholder="Suchen, z. B. Tamponade, PLAX, LAE" aria-label="Loops durchsuchen" autocomplete="off"></header>
+<select id="topic" aria-label="Thema"></select><input id="q" type="search" placeholder="Suchen, z. B. Tamponade, PLAX, LAE" aria-label="Inhalte durchsuchen" autocomplete="off"></header>
 <main>
 <div id="quiz" class="quiz" hidden>
-<div><div class="stage"><video id="vid" muted loop playsinline></video></div>
-<div class="row" style="margin-top:8px"><button id="play">Pause</button><button id="slow" aria-pressed="false">Halbe Geschwindigkeit</button><button id="back" aria-label="Ein Bild zurück">◀ Bild</button><button id="fwd" aria-label="Ein Bild vor">Bild ▶</button></div>
+<div><div class="stage"><video id="vid" muted loop playsinline></video><button class="zoom" id="pic" aria-label="Bild vergrößern" hidden></button></div>
+<div class="row" id="ctl" style="margin-top:8px"><button id="play">Pause</button><button id="slow" aria-pressed="false">Halbe Geschwindigkeit</button><button id="back" aria-label="Ein Bild zurück">◀ Bild</button><button id="fwd" aria-label="Ein Bild vor">Bild ▶</button></div>
 <p class="mut" id="meta"></p></div>
 <div id="panel" aria-live="polite">Lade …</div>
 </div>
@@ -62,7 +63,7 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <div id="probe" hidden></div>
 <div id="data" hidden></div>
 <footer class="mut"><p id="stat"></p>
-<p>Lernhilfe, kein Befundungswerkzeug. Die Diagnosen stammen aus den Bildunterschriften bzw. Fallberichten der Autoren, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p>
+<p>Lernhilfe, kein Befundungswerkzeug. Die Diagnosen stammen aus den Bildunterschriften, Fallberichten oder dem angegebenen Buch, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p>
 <button id="reset">Lernstand löschen</button></footer>
 </main>
 <button id="jump" aria-label="Nach unten springen" hidden>▼</button>
@@ -100,7 +101,7 @@ const probe=k=>`<div class="probe"><button class="zoom" aria-label="Skizze vergr
 const probeNote='<p class="mut">Kardiologische Konvention (Bildschirmmarker rechts), nach Mitchell et al., ASE-Leitlinie TTE, J Am Soc Echocardiogr 2019. Sonografiert dein Gerät im Abdomen-/Notfallmodus (Bildschirmmarker links), erscheint das Bild gespiegelt. Die Skizze ist schematisch: türkis die Schallebene, grün der Marker, MCL Medioklavikularlinie, VAL vordere Axillarlinie.</p>';
 function drawProbe(){$('probe').innerHTML=!Object.keys(P).length?'<p>Noch keine Inhalte. Füge unter „Daten“ deine Datei ein.</p>':probeNote+Object.keys(P).map(k=>`<section><h2>${h(V[k])}</h2>${probe(k)}</section>`).join('')}
 // the app is an empty shell, all content comes from the inserted .txt: "[id]" starts a block, then one "key: value" per line, "#" is a comment
-const V={},D={},P={},S={},VS={};
+const V={},D={},P={},S={},VS={},B={};
 function parse(t){const out=[];let o;for(const raw of t.split('\n')){const l=raw.trim();if(!l||l[0]==='#')continue;const m=l.match(/^\[(.+)\]$/);if(m){out.push(o={id:m[1]});continue}const i=l.indexOf(':');if(o&&i>0)o[l.slice(0,i).trim()]=l.slice(i+1).trim()}return out}
 // an own version saved under "Daten" replaces the inserted text, in this browser only
 const own=n=>{try{return localStorage.getItem('echo-data-'+n)}catch{return null}};
@@ -112,12 +113,14 @@ async function load(){
  if(!FILENAMES.every(n=>(own(n)??T[n])!=null))return [];
  const art=parse(T.zeichnung||'')[0]?.svg||'';if(!/<script|<foreignobject|\son\w+\s*=|javascript:/i.test(art))$('art').innerHTML=art;
  const [b,s,l]=await Promise.all(FILENAMES.map(txt));
- for(const d of b){D[d.id]=[d.name,d.thema,d.kriterien,d.quelle,(d.falsch||'').split(',').map(x=>x.trim()).filter(Boolean)];S[d.id]=d.suche||''}
+ for(const d of b){D[d.id]=[d.name,d.thema,d.kriterien,d.quelle,(d.falsch||'').split(',').map(x=>x.trim()).filter(Boolean)];S[d.id]=d.suche||'';B[d.id]=(d.bilder||'').split(',').map(x=>x.trim()).filter(Boolean)}
  for(const p of s){V[p.id]=p.name;VS[p.id]=p.suche||'';P[p.id]={s:p.skizze.split(',').map(Number),pos:p.position,mark:p.marker||'',lead:p.fuehrung||''}}
  D.fehlt=['Unbekannter Befund','Sonstiges','','',[]];
  // a typo or a missing video drops that loop instead of breaking the page
  for(const c of l)c.f=VID[c.id]?URL.createObjectURL(VID[c.id]):/^https:/.test(c.datei)?c.datei:'';
- return l.filter(c=>c.f&&V[c.schnitt]&&P[c.schnitt]).map(c=>({id:c.id,f:c.f,view:c.schnitt,dx:D[c.befund]?c.befund:'fehlt',m:c.markiert==='ja',note:c.notiz||'',cap:c.bildunterschrift||'',title:c.titel||'',au:c.autor||'',cit:c.zitat||'',lic:c.lizenz||'',licurl:c.lizenzurl||'',pmc:c.pmc||''}));
+ // a finding can name pictures ("bilder: id, id"); each one becomes a card without a view question
+ const at=new Map((K?.items||[]).map((x,i)=>[x.id,i])),pics=Object.keys(B).flatMap(k=>B[k].filter(x=>at.has(x)).map(x=>{const i=at.get(x),y=K.items[i];return {id:`bild:${x}:${k}`,i,bild:x,dx:k,view:'',note:'',cap:y.text,title:y.titel,seite:y.seite}}));
+ return l.filter(c=>c.f&&(!c.schnitt||V[c.schnitt]&&P[c.schnitt])).map(c=>({id:c.id,f:c.f,view:c.schnitt||'',dx:D[c.befund]?c.befund:'fehlt',m:c.markiert==='ja',note:c.notiz||'',cap:c.bildunterschrift||'',title:c.titel||'',au:c.autor||'',cit:c.zitat||'',lic:c.lizenz||'',licurl:c.lizenzurl||'',pmc:c.pmc||''})).concat(pics);
 }
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -128,24 +131,35 @@ const pool=()=>{const t=$('topic').value;return C.filter(c=>t==='all'||(t==='wro
 // never seen and wrong first, then by box
 const fill=()=>{queue=shuf(pool()).sort((a,b)=>(st[a.id]?.b??.5)-(st[b.id]?.b??.5))};
 const src=c=>`<p class="mut">${h(c.au)}: <a href="https://pmc.ncbi.nlm.nih.gov/articles/${h(c.pmc)}/" target="_blank" rel="noopener">${h(c.title)}</a>. ${h(c.cit)} Lizenz: ${/^https?:/.test(c.licurl)?`<a href="${h(c.licurl)}" target="_blank" rel="noopener">${h(c.lic)}</a>`:h(c.lic)}. Bearbeitet (gekürzt, neu komprimiert, teils zugeschnitten oder geschwärzt).</p>`;
-const expl=c=>`<h2>So setzt du den Schallkopf an</h2>${probe(c.view)}${probeNote}<p>${h(c.note)}</p><p>${h(D[c.dx][2])}</p><p class="mut">Quelle Kriterien: ${h(D[c.dx][3])}</p>${c.cap?`<details><summary>Originale Bildunterschrift</summary><p class="mut" lang="en">${h(c.cap)}</p></details>`:''}${src(c)}`;
-const stats=()=>{const s=C.filter(c=>st[c.id]),w=s.filter(c=>st[c.id].b===0).length;$('stat').textContent=`${C.length} Loops. Gesehen: ${s.length}, offen aus Fehlern: ${w}. In dieser Sitzung: ${good} von ${n} Befunden richtig.`};
+const pageOf=c=>c.seite?` <span class="mut">S. ${h(c.seite)}</span>`:'';
+const capK=c=>`<b>${h(c.title)}</b>${pageOf(c)}${c.cap?`<br>${h(c.cap)}`:''}`;
+const expl=c=>`${c.view?`<h2>So setzt du den Schallkopf an</h2>${probe(c.view)}${probeNote}`:''}${c.note?`<p>${h(c.note)}</p>`:''}<p>${h(D[c.dx][2])}</p><p class="mut">Quelle Kriterien: ${h(D[c.dx][3])}</p>${c.bild?`<p>${capK(c)}</p>${K.quelle?`<p class="mut">Bild: ${h(K.quelle)}</p>`:''}`:(c.cap?`<details><summary>Originale Bildunterschrift</summary><p class="mut" lang="en">${h(c.cap)}</p></details>`:'')+src(c)}`;
+const count=()=>{const l=C.filter(c=>!c.bild).length;return `${l} Loops, ${C.length-l} Bilder im Quiz`};
+const stats=()=>{const s=C.filter(c=>st[c.id]),w=s.filter(c=>st[c.id].b===0).length;$('stat').textContent=`${count()}. Gesehen: ${s.length}, offen aus Fehlern: ${w}. In dieser Sitzung: ${good} von ${n} Befunden richtig.`};
+let picUrl='';
 function next(){
  if(!queue.length)fill();
  cur=queue.shift();
- const v=$('vid');
+ const v=$('vid'),pic=!!cur?.bild;
+ URL.revokeObjectURL(picUrl);picUrl='';$('pic').replaceChildren();
+ $('pic').hidden=!pic;v.hidden=$('ctl').hidden=pic;
  if(!cur){v.removeAttribute('src');v.load();$('meta').textContent='';$('panel').innerHTML='<p>Hier ist nichts offen. Wähle ein anderes Thema.</p>';return}
+ if(pic){v.pause();v.removeAttribute('src');v.load();picUrl=URL.createObjectURL(K.items[cur.i].blob);const m=new Image();m.alt='Bild zur Frage';m.src=picUrl;$('pic').append(m);$('meta').textContent='';ask(2);return}
  v.src=cur.f;v.playbackRate=$('slow').ariaPressed==='true'?.5:1;if(!atlas)v.play().catch(()=>{});$('play').textContent='Pause';
  $('meta').textContent=cur.m?'Dieser Loop enthält Markierungen oder Beschriftungen der Autoren.':'';
- ask(1);
+ ask(cur.view?1:2);
 }
+// wrong answers: the ones named in "falsch", filled up from the same topic. A finding that uses the same picture is never offered as wrong
+function wrongs(c){const ok=k=>k!==c.dx&&k!=='fehlt'&&D[k]&&!(c.bild&&B[k]?.includes(c.bild)),a=[...new Set(D[c.dx][4])].filter(ok);
+ const rest=Object.keys(D).filter(k=>ok(k)&&!a.includes(k)),same=k=>D[k][1]===D[c.dx][1];
+ return a.length>2?shuf(a):[...a,...shuf(rest.filter(same)),...shuf(rest.filter(k=>!same(k)))]}
 function ask(step){
  let keys,label,right;
  if(step===1){right=cur.view;keys=shuf([right,...shuf(Object.keys(V).filter(k=>k!==right)).slice(0,3)]);label=k=>V[k]}
- else{right=cur.dx;keys=shuf([right,...shuf([...D[right][4]]).slice(0,3)]);label=k=>D[k][0]}
+ else{right=cur.dx;keys=shuf([right,...wrongs(cur).slice(0,3)]);label=k=>D[k][0]}
  const box=document.createElement('div');
  box.innerHTML=`<h2>${step===1?'Welcher Schnitt?':'Was siehst du?'}</h2><div class="opts">${keys.map((k,i)=>`<button data-k="${k}">${i+1}. ${h(label(k))}</button>`).join('')}</div>`;
- if(step===1)$('panel').replaceChildren(box);else $('panel').append(box);
+ if(step===1||!cur.view)$('panel').replaceChildren(box);else $('panel').append(box);
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
   box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.k===right)x.classList.add('ok')});
   const ok=b.dataset.k===right;if(!ok)b.classList.add('no');
@@ -197,7 +211,7 @@ async function insert(file){
 // reads line by line, because a file full of pictures is too large for one string on a phone
 async function read(files,find){
  const get=v=>media(v)||find(v),set={quelle:'',items:[]},text={},vids={};let sec='',rest='',o=null,bad=0,id='';
- const done=()=>{if(!o)return;if(o.id==='quelle')set.quelle=o.name||'';else if(o.blob)set.items.push({blob:o.blob,titel:o.titel||o.id,kapitel:o.kapitel||'Ohne Kapitel',seite:o.seite||'',text:o.text||'',suche:o.suche||''});else bad++;o=null};
+ const done=()=>{if(!o)return;if(o.id==='quelle')set.quelle=o.name||'';else if(o.blob)set.items.push({id:o.id,blob:o.blob,titel:o.titel||o.id,kapitel:o.kapitel||'Ohne Kapitel',seite:o.seite||'',text:o.text||'',suche:o.suche||''});else bad++;o=null};
  const line=raw=>{const l=raw.replace(/\r$/,''),m=l.match(/^\uFEFF?#=== (\w+)\.txt *$/);
   if(m){done();sec=m[1];if(sec!=='bilder')text[sec]=[];return}
   if(!sec)return;
@@ -226,9 +240,10 @@ async function read(files,find){
 const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target,u=URL.createObjectURL(K.items[x.dataset.i].blob);lazy.unobserve(x);urls.push(u);x.src=u}),{rootMargin:'400px'});
 const free=()=>{lazy.disconnect();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};
 // own pictures of the current view, grouped by chapter
-function groupsK(q){
+function groupsK(q,skip=new Set()){
  const g=new Map();if(!K||$('topic').value!=='all')return g;
  K.items.forEach((x,i)=>{
+  if(skip.has(i))return;
   if(q.length){const t=[x.titel,x.kapitel,x.text,x.suche].join(' ').toLowerCase(),w=new Set(t.split(/[^a-z0-9äöüß]+/));if(!q.every(y=>y.length<4?w.has(y):t.includes(y)))return}
   const id='own:'+x.kapitel;if(!g.has(id))g.set(id,{name:x.kapitel,list:[]});g.get(id).list.push(i)});
  return g}
@@ -238,28 +253,28 @@ function drawAtlas(){
  io.disconnect();free();
  const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),hits=pool().filter(c=>!q.length||match(c,q));
  const g={};hits.forEach(c=>(g[c.dx]??=[]).push(c));
- const keys=Object.keys(D).filter(k=>g[k]),mine=groupsK(q);
+ const keys=Object.keys(D).filter(k=>g[k]),mine=groupsK(q,new Set(q.length?hits.filter(c=>c.bild).map(c=>c.i):[]));
  if(!g[sel]&&!mine.has(sel))sel=null;
  if(!q.length&&!sel){
   const themes=[...new Set(keys.map(k=>D[k][1]))];
-  $('atlas').innerHTML=themes.map(x=>`<h3>${h(x)}</h3><div class="cats">${keys.filter(k=>D[k][1]===x).map(k=>`<button data-k="${h(k)}"><span>${h(D[k][0])}</span><span class="mut">${g[k].length}</span></button>`).join('')}</div>`).join('')+(mine.size?`<h3>Eigene Bilder</h3><div class="cats">${[...mine].map(([id,x])=>`<button data-k="${h(id)}"><span>${h(x.name)}</span><span class="mut">${x.list.length}</span></button>`).join('')}</div>`:'')||'<p>Keine Loops in dieser Auswahl.</p>';
+  $('atlas').innerHTML=themes.map(x=>`<h3>${h(x)}</h3><div class="cats">${keys.filter(k=>D[k][1]===x).map(k=>`<button data-k="${h(k)}"><span>${h(D[k][0])}</span><span class="mut">${g[k].length}</span></button>`).join('')}</div>`).join('')+(mine.size?`<h3>Eigene Bilder</h3><div class="cats">${[...mine].map(([id,x])=>`<button data-k="${h(id)}"><span>${h(x.name)}</span><span class="mut">${x.list.length}</span></button>`).join('')}</div>`:'')||'<p>Nichts in dieser Auswahl.</p>';
   $('atlas').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;drawAtlas();scrollTo(0,0)});
   return}
- $('atlas').innerHTML=(q.length?keys:keys.filter(k=>k===sel)).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption><b>${h(V[c.view])}</b>${probe(c.view)}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')+[...mine].filter(([id])=>q.length||id===sel).map(([,x])=>figK(x)).join('')||'<p>Keine Loops in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length+[...mine.values()].reduce((a,x)=>a+x.list.length,0)} Treffer</p>`:'')+(mine.has(sel)&&!q.length?'':probeNote));
+ $('atlas').innerHTML=(q.length?keys:keys.filter(k=>k===sel)).map(k=>`<section><h2>${h(D[k][0])}</h2><p>${h(D[k][2])}</p><p class="mut">Quelle: ${h(D[k][3])}</p><div class="grid">${g[k].map(c=>c.bild?`<figure><button class="zoom" aria-label="Bild vergrößern"><img data-i="${c.i}" alt="${h(c.title)}"></button><figcaption>${capK(c)}</figcaption></figure>`:`<figure><video muted loop playsinline controls preload="none" data-src="${h(c.f)}"></video><figcaption>${c.view?`<b>${h(V[c.view])}</b>${probe(c.view)}`:''}${h(c.note)}<details><summary>Quelle</summary>${src(c)}</details></figcaption></figure>`).join('')}</div></section>`).join('')+[...mine].filter(([id])=>q.length||id===sel).map(([,x])=>figK(x)).join('')||'<p>Nichts in dieser Auswahl.</p>';$('atlas').insertAdjacentHTML('afterbegin',(q.length?`<p role="status">${hits.length+[...mine.values()].reduce((a,x)=>a+x.list.length,0)} Treffer</p>`:'')+((q.length?hits:g[sel]||[]).some(c=>c.view)?probeNote:''));
  if(!q.length){$('atlas').insertAdjacentHTML('afterbegin','<button id="up">← Übersicht</button>');$('up').onclick=()=>{sel=null;drawAtlas();scrollTo(0,0)}}
  $('atlas').querySelectorAll('video[data-src]').forEach(v=>io.observe(v));$('atlas').querySelectorAll('[data-i]').forEach(x=>lazy.observe(x));
 }
-const FILES={loops:['Loops',['schnitt']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
+const FILES={loops:['Loops',['befund']],befunde:['Befunde',['name','thema','kriterien']],schnitte:['Schnitte',['name','skizze','position']]};
 function check(n,t){const x=parse(t);if(!x.length)return 'Keine Blöcke „[id]“ gefunden.';
  for(const o of x){const miss=FILES[n][1].filter(k=>!o[k]);if(miss.length)return `[${o.id}]: es fehlt ${miss.join(', ')}.`;const z=n==='schnitte'?o.skizze.split(',').map(x=>x.trim()&&isFinite(x)):[];if(n==='schnitte'&&(![3,5].includes(z.length)||z.includes(false)||z.includes('')))return `[${o.id}]: skizze braucht drei oder fünf Zahlen.`}
- if(n==='loops'&&Object.keys(V).length&&!x.some(o=>V[o.schnitt]))return 'Kein Loop hat einen bekannten Schnitt.';return ''}
+ if(n==='loops'&&Object.keys(V).length&&!x.some(o=>!o.schnitt||V[o.schnitt]))return 'Kein Loop hat einen bekannten Schnitt.';return ''}
 const reopen=(m='')=>{try{sessionStorage.setItem('echo-tab','d');sessionStorage.setItem('echo-msg',m)}catch{}location.reload()};
 function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeichert. '+e;return}try{localStorage.setItem('echo-data-'+n,t)}catch{msg.textContent='Nicht gespeichert: Der Browser lässt keinen Speicher zu.';return}reopen()}
 // all three files in one, each one introduced by "#=== name.txt" (a comment to the parser)
 const bundle=async()=>(await Promise.all(Object.keys(FILES).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
 const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
- $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>.txt oder .zip einfügen</h2><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button>${C.length?'<button data-a="save">Texte herunterladen</button>':''}</div><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<p>Auf diesem Gerät: ${C.length} Loops, ${K?K.items.length:0} Bilder</p><button data-a="del">Alle Inhalte löschen</button>`:''}<p role="status"></p></section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>.txt oder .zip einfügen</h2><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button>${C.length?'<button data-a="save">Texte herunterladen</button>':''}</div><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<p>Auf diesem Gerät: ${count()}, ${K?K.items.length:0} Bilder insgesamt</p><button data-a="del">Alle Inhalte löschen</button>`:''}<p role="status"></p></section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
  const own1=$('own'),file1=own1.querySelector('input'),say=t=>{$('own').querySelector('[role=status]').textContent=t},on=(a,f)=>{const b=own1.querySelector(`[data-a=${a}]`);if(b)b.onclick=()=>f(b)};
  const take=async f=>{say('Lade …');let r;try{r=await insert(f)}catch(e){say('Nicht gespeichert. '+(e.name==='QuotaExceededError'?'Der Speicher im Browser reicht nicht.':e.name==='Error'?e.message:'Die Datei ist nicht lesbar oder der Browser lässt keinen Speicher zu.'));return}
   reopen(r)};
