@@ -33,7 +33,7 @@ button:disabled{cursor:default}
 .res{font-weight:600}.res.ok{color:var(--acc)}.res.no{color:var(--bad)}
 .mut{color:var(--mut);font-size:14px}
 a{color:var(--acc)}
-.next{width:100%;background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+.next{width:100%}.next,.main{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
 .grid figure{margin:0}.grid video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:8px}
 details{margin-top:6px}summary{cursor:pointer;min-height:32px}
@@ -64,7 +64,7 @@ footer{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
 <div id="data" hidden></div>
 <footer class="mut"><p id="stat"></p>
 <p>Lernhilfe, kein Befundungswerkzeug. Die Diagnosen stammen aus den Bildunterschriften, Fallberichten oder dem angegebenen Buch, die Erklärtexte habe ich (Claude) geschrieben. Beides ist nicht fachärztlich gegengeprüft. Die Loops sind gekürzt, teils zugeschnitten oder geschwärzt und neu komprimiert. Urheber und Lizenz stehen bei jedem Loop.</p>
-<button id="reset">Lernstand löschen</button></footer>
+<div class="row"><button id="anew">Neue .zip oder .txt einfügen</button><button id="reset">Lernstand löschen</button></div></footer>
 </main>
 <button id="jump" aria-label="Nach unten springen" hidden>▼</button>
 <svg id="art" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
@@ -274,13 +274,13 @@ function store(n,t,msg){const e=check(n,t);if(e){msg.textContent='Nicht gespeich
 const bundle=async()=>(await Promise.all(Object.keys(FILES).map(async n=>`#=== ${n}.txt\n${(await raw(n)).trimEnd()}\n`))).join('\n');
 const download=(name,text)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function drawData(){
- $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>.txt oder .zip einfügen</h2><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><div class="row"><button data-a="load">Datei auswählen</button><button data-a="paste">Aus Zwischenablage einfügen</button>${C.length?'<button data-a="save">Texte herunterladen</button>':''}</div><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<p>Auf diesem Gerät: ${count()}, ${K?K.items.length:0} Bilder insgesamt</p><button data-a="del">Alle Inhalte löschen</button>`:''}<p role="status"></p></section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
+ $('data').innerHTML=(C.length||K?'':'<p><b>Noch keine Inhalte.</b> Loops, Bilder und Texte kommen aus deiner .zip- oder .txt-Datei.</p>')+`<section id="own"><h2>${C.length||K?'Neue .zip oder .txt einfügen':'.zip oder .txt einfügen'}</h2>${C.length||K?`<p>Auf diesem Gerät: ${count()}, ${K?K.items.length:0} Bilder insgesamt</p>`:''}<div class="row"><button class="main" data-a="load">${C.length||K?'Neue Datei auswählen':'Datei auswählen'}</button><button data-a="paste">Aus Zwischenablage einfügen</button></div><p role="status"></p><p class="mut">Datei mit Loops, Bildern und Texten auswählen. Alles bleibt nur auf diesem Gerät gespeichert, neue Inhalte ersetzen die alten. Am iPhone erst die App über das Symbol auf dem Homebildschirm öffnen, Browser und Symbol haben getrennten Speicher.</p><input type="file" accept=".zip,.txt,application/zip,text/plain" hidden>${C.length||K?`<div class="row">${C.length?'<button data-a="save">Texte herunterladen</button>':''}<button data-a="del">Alle Inhalte löschen</button></div>`:''}</section>`+(C.length?'<p class="mut">Texte ändern: gilt nur auf diesem Gerät. „Texte herunterladen“ sichert die Texte ohne Videos und Bilder.</p>':'')+Object.entries(FILES).filter(([n])=>(own(n)??T[n])!=null).map(([n,[title]])=>`<section data-n="${n}"><h2>${title} (${n}.txt)</h2><p class="mut">${own(n)==null?'Eingefügte Version':'Geändert'}</p><div class="row"><button data-a="edit">Bearbeiten</button><button data-a="load">Datei laden</button><button data-a="save">Herunterladen</button><button data-a="orig"${own(n)==null?' disabled':''}>Änderung verwerfen</button></div><input type="file" accept=".txt,text/plain" hidden><div class="ed"></div><p role="status"></p></section>`).join('');
  const own1=$('own'),file1=own1.querySelector('input'),say=t=>{$('own').querySelector('[role=status]').textContent=t},on=(a,f)=>{const b=own1.querySelector(`[data-a=${a}]`);if(b)b.onclick=()=>f(b)};
  const take=async f=>{say('Lade …');let r;try{r=await insert(f)}catch(e){say('Nicht gespeichert. '+(e.name==='QuotaExceededError'?'Der Speicher im Browser reicht nicht.':e.name==='Error'?e.message:'Die Datei ist nicht lesbar oder der Browser lässt keinen Speicher zu.'));return}
   reopen(r)};
  file1.onchange=()=>{const f=file1.files[0];if(f)take(f);file1.value=''};
  on('load',()=>file1.click());
- on('paste',async()=>{let t;try{t=await navigator.clipboard.readText()}catch{say('Kein Zugriff auf die Zwischenablage. Nimm „Datei auswählen“.');return}take(new Blob([t]))});
+ on('paste',async()=>{let t;try{t=await navigator.clipboard.readText()}catch{say('Kein Zugriff auf die Zwischenablage. Wähle stattdessen die Datei aus.');return}take(new Blob([t]))});
  on('save',async()=>{try{download('sono-inhalte.txt',await bundle())}catch{say('Datei nicht erreichbar.')}});
  let sure=false;on('del',async b=>{if(!sure){sure=true;b.textContent='Wirklich löschen?';setTimeout(()=>{sure=false;b.textContent='Alle Inhalte löschen'},4000);return}
   try{await db('readwrite',z=>z.clear());for(const n in FILES)localStorage.removeItem('echo-data-'+n)}catch{say('Löschen hat nicht geklappt.');return}reopen('Alle Inhalte gelöscht.')});
@@ -302,6 +302,8 @@ function mode(m){atlas=m!=='q';$('quiz').hidden=m!=='q';$('atlas').hidden=m!=='a
  io.disconnect();free();$('atlas').innerHTML='';
  if(m==='q')$('vid').play().catch(()=>{});else{$('vid').pause();if(m==='a')drawAtlas();else if(m==='p')drawProbe();else drawData()}}
 $('tq').onclick=()=>mode('q');$('ta').onclick=()=>{sel=null;mode('a');scrollTo(0,0)};$('tp').onclick=()=>mode('p');$('td').onclick=()=>mode('d');
+// reachable from every tab: opens "Daten" and the file picker
+$('anew').onclick=()=>{mode('d');scrollTo(0,0);$('own').querySelector('input').click()};
 let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(drawAtlas,200)};
 $('topic').onchange=()=>{sel=null;fill();atlas?drawAtlas():next()};
 $('play').onclick=()=>{const v=$('vid');if(v.paused){v.play();$('play').textContent='Pause'}else{v.pause();$('play').textContent='Abspielen'}};
