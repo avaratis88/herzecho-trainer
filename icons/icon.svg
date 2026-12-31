@@ -1,14 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
 <defs>
-<radialGradient id="bg" cx="50%" cy="20%" r="95%"><stop offset="0" stop-color="#17365c"/><stop offset="1" stop-color="#060c18"/></radialGradient>
-<linearGradient id="fan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3e0" stop-opacity=".55"/><stop offset="1" stop-color="#7fe3e0" stop-opacity=".08"/></linearGradient>
-<linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a85"/><stop offset="1" stop-color="#d6244a"/></linearGradient>
-<clipPath id="s"><path d="M256 62 L456 363 A361 361 0 0 1 56 363 Z"/></clipPath>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12303f"/><stop offset="1" stop-color="#050b12"/></linearGradient>
+<linearGradient id="fan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3b0"/><stop offset=".55" stop-color="#23707a"/><stop offset="1" stop-color="#14424f"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fffc"/><stop offset="1" stop-color="#a5d8d0"/></linearGradient>
+<linearGradient id="flow" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d41f2f"/><stop offset=".5" stop-color="#ff5a2b"/><stop offset="1" stop-color="#ffc84a"/></linearGradient>
+<linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="424"><stop offset="0" stop-color="#f4fffc"/><stop offset="1" stop-color="#a5d8d0"/></linearGradient>
 </defs>
 <rect width="512" height="512" fill="url(#bg)"/>
-<path d="M256 62 L456 363 A361 361 0 0 1 56 363 Z" fill="url(#fan)"/>
-<g clip-path="url(#s)" fill="none" stroke="#b9f4f1" stroke-opacity=".28" stroke-width="5"><circle cx="256" cy="62" r="105"/><circle cx="256" cy="62" r="185"/><circle cx="256" cy="62" r="315"/></g>
-<path d="M256 368 C214 338 148 290 148 232 C148 196 174 172 207 172 C229 172 247 184 256 203 C265 184 283 172 305 172 C338 172 364 196 364 232 C364 290 298 338 256 368Z" fill="url(#heart)"/>
-<path d="M76 268 H196 L218 268 236 224 264 318 286 250 298 268 H436" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256" cy="62" r="13" fill="#d9fffd"/>
+<path d="M222 34 Q256 46 290 34 L492 346 Q500 361 486 372 A372 372 0 0 1 26 372 Q12 361 20 346 Z" fill="url(#fan)" stroke="url(#fan)" stroke-width="10" stroke-linejoin="round"/>
+<g transform="rotate(-7 256 270)">
+<path d="M270 92 C336 88 408 180 412 282 C415 362 392 424 322 424 C294 424 272 418 256 408 C240 418 220 424 194 424 C130 424 106 364 108 296 C112 206 200 98 270 92 Z" fill="url(#wall)"/>
+<g fill="#07151e">
+<path d="M282 134 C330 138 370 212 374 284 C376 300 392 316 393 336 C394 382 368 406 326 406 C288 406 270 382 270 344 C270 322 276 306 274 288 C268 236 258 176 282 134 Z"/>
+<path d="M232 172 C238 212 242 250 246 288 C248 306 250 322 250 344 C250 382 230 406 192 406 C150 406 126 382 126 340 C126 318 140 304 141 288 C146 240 186 196 232 172 Z"/>
+</g>
+<path d="M326 386 C300 386 294 362 302 338 C308 318 309 304 306 284 C300 246 292 212 304 164 C334 196 356 240 350 282 C347 304 343 318 350 340 C358 364 350 386 326 386 Z" fill="url(#flow)"/>
+<g fill="none" stroke="url(#leaf)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M272 306 Q287 292 288 268 M381 306 Q367 292 366 268 M248 306 Q232 292 229 268 M136 306 Q152 292 156 268"/>
+</g>
+</g>
 </svg>
